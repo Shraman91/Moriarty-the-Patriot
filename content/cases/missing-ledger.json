@@ -1,0 +1,19 @@
+{
+  "id": "missing-ledger",
+  "number": 1,
+  "status": "draft",
+  "title": "The Missing Ledger",
+  "location": "Aldgate",
+  "introduction": "A ledger has vanished from a locked counting house. The clerk swears the books balanced at midnight.",
+  "curriculum": [
+    { "id": "printing", "title": "Printing", "note": "Use print to show a value in the output." },
+    { "id": "variables", "title": "Variables", "note": "Assignment gives a value a name you can use again." },
+    { "id": "data-types", "title": "Data types", "note": "Text and numbers behave differently, even when they look alike." },
+    { "id": "input-output", "title": "Input and output", "note": "Input reads text. Output shows what your program produced." }
+  ],
+  "rooms": [
+    { "id": "counting-house", "title": "The Counting House" },
+    { "id": "dispatch-office", "title": "The Dispatch Office" },
+    { "id": "strongroom", "title": "The Strongroom" }
+  ]
+}

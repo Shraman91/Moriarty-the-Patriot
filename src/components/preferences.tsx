@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { KeyRound, Volume2, VolumeX } from "lucide-react";
 import { configureAudio, playSound } from "@/lib/audio";
 import { usePreferences } from "@/lib/preferences";
+import { useGame } from "@/engine/store";
 
 let interacted = false;
 
@@ -29,6 +31,7 @@ export function Preferences() {
     }
     const unsubscribe = usePreferences.subscribe(sync);
     void usePreferences.persist.rehydrate();
+    void useGame.persist.rehydrate();
     sync();
     window.addEventListener("click", activate);
     window.addEventListener("keydown", activate);
@@ -55,5 +58,9 @@ export function AudioToggle() {
 }
 
 export function ContinueInvestigation() {
+  const last = useGame((state) => state.lastRoom);
+  if (last) {
+    return <Link className="continue-button" href={`/play/${last.caseId}/${last.roomId}`}><KeyRound size={17} /> Continue</Link>;
+  }
   return <button className="continue-button" type="button" disabled><KeyRound size={17} /> Continue <small>No active case</small></button>;
 }

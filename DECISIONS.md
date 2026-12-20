@@ -8,3 +8,9 @@
 - The theme honors the system's reduced-motion setting. Players can also request reduced motion and a plain, wider-spaced reading font in Settings.
 - The Case Files and Study routes are landing pages until their gameplay systems are in place.
 - The workspace's `.git` directory rejects staging writes. Phase commits are recorded in the workspace's separate `.phase-history` Git directory. Inspect them with `git --git-dir=.phase-history --work-tree=. log --oneline`.
+
+## Phase 2
+
+- JSON case files can be drafts or playable investigations. A playable case must supply complete rooms and a separate accusation puzzle. Drafts appear as pending in Case Files.
+- The validator and game share their progression rules. To check reachability, the validator repeatedly awards clues from newly eligible puzzles and verifies that every room and puzzle can be reached.
+- Unlocks, Insight, XP, and notes persist behind the browser storage adapter. Scoring happens once per puzzle, and incorrect submissions leave collected clues in place.
