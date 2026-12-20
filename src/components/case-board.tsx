@@ -9,7 +9,7 @@ import { Dossier } from "./room/dossier";
 const limit = (number: number, min: number, max: number) => Math.min(max, Math.max(min, number));
 type Position = { x: number; y: number };
 type Card = PlayableCase["evidence"][number] & { key: string; caseId: string };
-type Drag = { key: string; pointer: number; x: number; y: number; offset: Position; moved: boolean };
+type Drag = { key: string; pointer: number; x: number; y: number; position: Position; offset: Position; moved: boolean };
 
 export function CaseBoard({ files }: { files: Case[] }) {
   const board = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function CaseBoard({ files }: { files: Case[] }) {
               const bounds = board.current?.getBoundingClientRect();
               if (!bounds) return;
               drag.current = {
-                key: clue.key, pointer: event.pointerId, x: event.clientX, y: event.clientY, moved: false,
+                key: clue.key, pointer: event.pointerId, x: event.clientX, y: event.clientY, position, moved: false,
                 offset: { x: position.x - (event.clientX - bounds.left) * 100 / bounds.width, y: position.y - (event.clientY - bounds.top) * 100 / bounds.height },
               };
               event.currentTarget.setPointerCapture(event.pointerId);
@@ -67,13 +67,14 @@ export function CaseBoard({ files }: { files: Case[] }) {
               if (!bounds || !state || state.pointer !== event.pointerId || state.key !== clue.key) return;
               if (!state.moved && Math.hypot(event.clientX - state.x, event.clientY - state.y) < 5) return;
               state.moved = true;
-              setPreview({ key: clue.key, position: {
+              state.position = {
                 x: limit((event.clientX - bounds.left) * 100 / bounds.width + state.offset.x, 16, 84),
                 y: limit((event.clientY - bounds.top) * 100 / bounds.height + state.offset.y, 8, 92),
-              } });
+              };
+              setPreview({ key: clue.key, position: state.position });
             }}
             onPointerUp={() => {
-              if (preview?.key === clue.key) movePin(clue.key, preview.position);
+              if (drag.current?.key === clue.key && drag.current.moved) movePin(clue.key, drag.current.position);
               setPreview(undefined);
             }}
             onPointerCancel={() => { drag.current = null; setPreview(undefined); }}

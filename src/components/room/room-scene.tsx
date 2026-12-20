@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Search } from "lucide-react";
 import type { Room } from "@/engine/schema";
+import { DoorTransition } from "./door-transition";
 
 const shades: Record<Room["scene"], string> = {
   "counting-house": "#453528", study: "#334238", cellar: "#34404a",
@@ -81,6 +82,7 @@ export function RoomScene({ scene, hotspots, inspect }: {
           <Search size={19} /><span aria-hidden="true">{spot.label}</span>
         </button>
       ))}
+      <DoorTransition />
     </div>
   );
 }

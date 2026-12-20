@@ -8,8 +8,14 @@ const memory = new Map<string, string>();
 
 export const localGamePersistence: GamePersistence = {
   getItem(key) {
-    try { return globalThis.localStorage?.getItem(key) ?? memory.get(key) ?? null; }
-    catch { return memory.get(key) ?? null; }
+    try {
+      const saved = globalThis.localStorage?.getItem(key);
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && "state" in parsed && parsed.state && typeof parsed.state === "object") return saved;
+      }
+    } catch { /* Disabled storage and malformed saves both fall back to memory. */ }
+    return memory.get(key) ?? null;
   },
   setItem(key, value) {
     memory.set(key, value);

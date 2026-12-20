@@ -28,6 +28,16 @@
 .deduction-grid td input { width: 1.2rem; height: 1.2rem; }
 .observations { list-style: disc; padding-left: 1.3rem; }
 .puzzle-feedback, .puzzle-solved { padding: .65rem .8rem; border-left: 3px solid #d19074; background: #542824; }
+.puzzle-feedback { animation: feedback-nudge .32s ease-out both; }
 .puzzle-solved { border-color: #d6b572; background: #443822; }
+.unlock-result { display: flex; align-items: baseline; gap: .55rem; }
+.unlock-result svg { color: #e6c37c; flex-shrink: 0; align-self: center; animation: unlock-turn .42s ease-out; }
 .calling-letter, .cipher-text { padding: .8rem; margin-top: .65rem; color: #352219; background: #decca5; font-family: var(--font-typewriter); }
 .calling-letter cite { display: block; margin-top: .65rem; font-family: var(--font-print); }
+@keyframes feedback-nudge {
+  0% { background: #69302b; transform: translateX(-3px); }
+  33% { transform: translateX(3px); }
+  66% { transform: translateX(-1px); }
+  100% { background: #542824; transform: translateX(0); }
+}
+@keyframes unlock-turn { 0% { transform: rotate(-16deg); } 55% { transform: rotate(12deg); } 100% { transform: rotate(0); } }

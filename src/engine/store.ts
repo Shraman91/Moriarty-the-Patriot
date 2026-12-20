@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { checkAnswer, isCodingPuzzle, type PaperAnswer } from "./answers";
-import { emptyProgress, hasSolved, puzzleBlock, puzzleIn, roomOpen, solve, type Progress } from "./room";
+import { caseFinished, emptyProgress, hasSolved, puzzleBlock, puzzleIn, roomOpen, solve, type Progress } from "./room";
 import { insightCosts, scoreFor, startingInsight } from "./scoring";
 import type { PlayableCase } from "./schema";
 import { localGamePersistence } from "./storage";
@@ -18,6 +18,7 @@ type Save = {
   pins: Record<string, { x: number; y: number }>;
   challenges: Record<string, number>;
   bestTimes: Record<string, number>;
+  endings: Record<string, string>;
 };
 
 type ActionResult = "solved" | "incorrect" | "blocked";
@@ -31,6 +32,7 @@ type GameStore = Save & {
   movePin: (key: string, position: { x: number; y: number }) => void;
   finishChallenge: (key: string, xp: number) => void;
   recordTime: (key: string, elapsed: number) => void;
+  chooseEnding: (file: PlayableCase, id: string) => void;
 };
 
 const newSave: Save = {
@@ -45,6 +47,7 @@ const newSave: Save = {
   pins: {},
   challenges: {},
   bestTimes: {},
+  endings: {},
 };
 
 export const useGame = create<GameStore>()(
@@ -110,12 +113,17 @@ export const useGame = create<GameStore>()(
       if (!Number.isFinite(elapsed) || elapsed <= 0 || previous !== undefined && previous <= elapsed) return state;
       return { bestTimes: { ...state.bestTimes, [key]: elapsed } };
     }),
+    chooseEnding: (file, id) => set((state) => {
+      if (state.endings[file.id] || !caseFinished(file, state.cases[file.id] ?? emptyProgress)
+        || !file.endings?.some((ending) => ending.id === id)) return state;
+      return { endings: { ...state.endings, [file.id]: id } };
+    }),
   }), {
     name: "moriarty-investigation",
     version: 1,
     storage: createJSONStorage(() => localGamePersistence),
     skipHydration: true,
-    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes }) =>
-      ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes }),
+    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes, endings }) =>
+      ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes, endings }),
   }),
 );

@@ -42,3 +42,9 @@
 - The Case Board derives relationships from evidence links in JSON. Players can drag pins or move them with arrow keys. Their placements are local saves.
 - A Daily Case depends on the browser's local calendar date. Cold Cases are remixed room challenges, and spaced review starts two days after the first successful exercise on a concept with a three-day interval between reviews.
 - Replaying a solved room leaves its investigation score and evidence intact. The optional timer records the shortest successful master-lock attempt, including replay attempts.
+
+## Phase 8
+
+- Added a skip link, explicit modal focus and restoration, route loading and recovery, door and dossier animations, and gentle incorrect-answer feedback. The operating system or the player's setting can reduce motion.
+- Checked 13 defined foreground/background pairs on the title, controls, paper, feedback, and editors. They ranged from 6.46:1 to 15.80:1 against the [WCAG 2.2 minimum contrast criteria](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Browser interaction and assistive-technology testing are still pending.
+- The case engine supports choosing an authored ending after the accusation. The finale remains a draft and has no playable ending yet.

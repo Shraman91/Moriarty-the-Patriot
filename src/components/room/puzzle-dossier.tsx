@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LockKeyhole } from "lucide-react";
+import { LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { emptyProgress, hasSolved, puzzleBlock } from "@/engine/room";
 import { checkAnswer, isCodingPuzzle, type PaperAnswer } from "@/engine/answers";
 import type { PlayableCase, Puzzle, Room } from "@/engine/schema";
@@ -28,6 +28,8 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
 }) {
   const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
   const submit = useGame((state) => state.submit);
+  const endingId = useGame((state) => state.endings[file.id]);
+  const chooseEnding = useGame((state) => state.chooseEnding);
   const [practiceSolved, setPracticeSolved] = useState(false);
   const solved = practice ? practiceSolved : hasSolved(progress, puzzle.id);
   const [active] = useState(!solved);
@@ -35,6 +37,7 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
   const barrier = puzzleBlock(file, room, puzzle, progress);
   const attempts = progress.attempted[puzzle.id] ?? 0;
   const card = room.callingCard.puzzle === puzzle.id;
+  const ending = file.endings?.find(({ id }) => id === endingId);
 
   function answer(value: PaperAnswer | boolean) {
     const correct = isCodingPuzzle(puzzle) ? value === true : typeof value !== "boolean" && checkAnswer(puzzle, value);
@@ -63,10 +66,17 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
       {wrong && !solved && <div aria-live="polite"><p className="puzzle-feedback" key={attempts}>{wrong}</p></div>}
       {solved && (
         <div role="status" className="puzzle-solved">
-          <p>{puzzle.success}</p>
+          <p className="unlock-result"><LockKeyholeOpen aria-hidden="true" size={18} /> {puzzle.success}</p>
           {card && <blockquote className="calling-letter">{room.callingCard.message}<cite>— Professor Moriarty</cite></blockquote>}
           {puzzle.id === file.accusation && <p>{file.summary}</p>}
         </div>
+      )}
+      {solved && !practice && puzzle.id === file.accusation && file.endings && (
+        ending ? <p className="calling-letter">{ending.outcome}</p> :
+          <section className="choice-list" aria-label="Choose an ending">
+            {file.endings.map(({ id, title }) => <button className="small-brass" type="button" key={id}
+              onClick={() => chooseEnding(file, id)}>{title}</button>)}
+          </section>
       )}
       {!solved && !barrier && !practice && <WatsonHelper file={file} puzzle={puzzle} />}
     </Dossier>

@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { localGamePersistence } from "@/engine/storage";
 
 type Preferences = {
   sound: boolean;
@@ -23,6 +24,6 @@ export const usePreferences = create<PreferenceStore>()(
       timer: false,
       setPreference: (key, value) => set((state) => ({ ...state, [key]: value })),
     }),
-    { name: "moriarty-preferences", skipHydration: true },
+    { name: "moriarty-preferences", storage: createJSONStorage(() => localGamePersistence), skipHydration: true },
   ),
 );

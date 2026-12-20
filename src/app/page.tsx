@@ -14,7 +14,7 @@ export default async function Home() {
   const firstCase = (await loadCaseFiles()).find((file) => file.status === "playable");
   const start = firstCase ? `/play/${firstCase.id}/${firstCase.rooms[0].id}` : "/cases";
   return (
-    <main className="menu-screen">
+    <main className="menu-screen" id="main-content" tabIndex={-1}>
       <LondonScene />
       <div className="menu-shade" />
       <div className="menu-frame" aria-hidden="true"><i /><i /><i /><i /></div>

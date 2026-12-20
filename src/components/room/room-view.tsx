@@ -42,7 +42,7 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
   }, [closed, file, ready, room.id, visit]);
 
   return (
-    <main className="play-layout">
+    <main className="play-layout" id="main-content" tabIndex={-1}>
       <header className="play-head">
         <Link href="/cases" className="back-link"><ArrowLeft size={17} /> Case Files</Link>
         <nav aria-label="Investigation tools">
