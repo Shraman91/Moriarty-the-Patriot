@@ -20,3 +20,8 @@
 - Study uses the same executor as the puzzle harness. It saves one draft per language in local storage and currently uses a plain text editor.
 - Execution creates a worker in a sandboxed frame with an opaque origin. The JavaScript frame blocks network connections. The Python frame permits only the pinned Pyodide distribution path for runtime assets. The worker loads on demand, and the startup deadline is separate from the 2.8-second execution budget shared by a submission's tests.
 - The lab report shows expected and actual values for visible tests. Sealed tests report their outcome without displaying their inputs or expected values. All case data is shipped to the browser.
+
+## Phase 4
+
+- Room coordinates use percentage positions over an original SVG scene. The object list mirrors the visual hotspots so rooms remain usable with a keyboard, screen reader, or narrow viewport.
+- The dossier uses the browser's modal dialog for focus trapping and Escape. The Notebook derives its learned concepts from completed puzzles and saves the player's notes separately.

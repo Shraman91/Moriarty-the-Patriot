@@ -1,0 +1,59 @@
+.play-layout { min-height: 100svh; max-width: 1440px; margin: auto; padding: clamp(1rem, 3vw, 2.8rem); }
+.play-head, .play-head nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.play-head nav a { display: inline-flex; min-height: 44px; align-items: center; gap: .42rem; font-family: var(--font-typewriter); font-size: .8rem; }
+.play-case-title { margin: clamp(1rem, 3vw, 2rem) 0 1rem; }
+.play-case-title h1 { color: var(--cream); font: 600 clamp(2.1rem, 5vw, 4rem)/1.12 var(--font-display); margin: .5rem 0; }
+.play-case-title > p:last-child { color: var(--muted); }
+.play-status { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: .7rem; }
+.play-status strong { color: #e4c383; margin-right: .8rem; }
+.play-status > span { margin-left: auto; }
+.play-status meter { accent-color: var(--color-brass); width: clamp(5rem, 16vw, 16rem); }
+.room-stage { position: relative; isolation: isolate; aspect-ratio: 1000 / 550; min-height: 250px; background: #281e18; border: 1px solid #a17e49; }
+.room-stage > svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+.hotspot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #edcd90;
+  border-radius: 50%;
+  background: #1b1511e8;
+  color: #f5d595;
+  box-shadow: 0 0 0 5px #d8b36c2e, 0 0 24px #feb97156;
+}
+.hotspot:not(:disabled) { cursor: zoom-in; }
+.hotspot span { position: absolute; display: none; z-index: 2; left: 50%; bottom: calc(100% + .45rem); transform: translateX(-50%); padding: .4rem .55rem; color: var(--cream); background: #17110f; border: 1px solid #ac884f; white-space: nowrap; font: .74rem/1.2 var(--font-typewriter); }
+.hotspot:hover, .hotspot:focus-visible { z-index: 1; background: #6a481f; }
+.hotspot:hover span, .hotspot:focus-visible span { display: block; }
+.room-actions, .object-index, .inventory ul { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.room-actions { margin: .8rem 0; }
+.small-brass { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .38rem .65rem; border: 1px solid #94733e; background: #2b2017; color: #eed8b0; font: .78rem/1.35 var(--font-typewriter); }
+.small-brass:hover:not(:disabled) { background: #43301c; }
+.small-brass:disabled { opacity: .66; cursor: default; }
+.inventory { padding: .85rem 1rem; border: 1px solid var(--line); background: #241b16; }
+.inventory h2, .watson-helper h3 { display: flex; align-items: center; gap: .55rem; color: var(--cream); margin: 0 0 .45rem; font: 600 1.18rem/1.2 var(--font-display); }
+.inventory small { color: #ebc57a; font: .73rem var(--font-code); }
+.inventory p { color: var(--muted); }
+.inventory ul { list-style: none; margin: 0; padding: 0; }
+.inventory li button { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; padding: .35rem .65rem; background: #36271a; border: 1px solid #917141; color: var(--cream); }
+.dossier { position: fixed; inset: 0; margin: auto; width: min(720px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; color: var(--parchment); background: #2c2018; border: 1px solid #b18b4d; box-shadow: 0 20px 70px #000c; }
+.dossier::backdrop { background: #0d0a08c9; }
+.dossier > header { display: flex; gap: .8rem; padding: .7rem 1rem; justify-content: space-between; align-items: center; background: #201710; border-bottom: 1px solid #a28049; }
+.dossier h2 { color: var(--cream); font: 600 clamp(1.35rem, 5vw, 2.15rem)/1.2 var(--font-display); }
+.dossier header button { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--cream); }
+.dossier-body { padding: clamp(.95rem, 3vw, 1.6rem); display: grid; gap: 1rem; font-size: 1.1rem; }
+.room-barrier { display: flex; gap: .5rem; align-items: center; color: #f0c97f; }
+.watson-helper { border-top: 1px solid #875f36; padding-top: .9rem; }
+.watson-helper p { margin-bottom: .5rem; }
+.notebook h2 { display: flex; gap: .5rem; align-items: center; }
+.notebook dl { display: grid; gap: .65rem; }
+.notebook dt, .notebook label { font-family: var(--font-typewriter); }
+.notebook label { display: grid; gap: .45rem; margin-top: 1rem; }
+.notebook textarea { resize: vertical; background: #e6d5b2; border: 1px solid #826647; padding: .7rem; color: #2f2318; }
+@media (max-width: 590px) {
+  .play-head, .play-head nav { gap: .35rem .7rem; }
+  .play-head .sound-button { margin-left: auto; }
+  .hotspot { transform: translate(-50%, -50%) scale(.88); }
+}

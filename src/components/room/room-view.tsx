@@ -1,0 +1,93 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen, KeyRound, LockKeyhole } from "lucide-react";
+import { AudioToggle } from "@/components/preferences";
+import { emptyProgress, hasSolved, puzzleBlock, roomOpen } from "@/engine/room";
+import type { PlayableCase, Room } from "@/engine/schema";
+import { rankFor } from "@/engine/scoring";
+import { useGame } from "@/engine/store";
+import { Dossier } from "./dossier";
+import { Inventory } from "./inventory";
+import { RoomScene } from "./room-scene";
+import { WatsonHelper } from "./watson-helper";
+import { useGameReady } from "./game-ready";
+
+const blocks = {
+  room: "The previous room’s lock is still closed.",
+  evidence: "You’re missing evidence for this line of inquiry.",
+  layer: "Examine the earlier clues in this room first.",
+  lock: "Open the master lock before examining this.",
+};
+
+export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
+  const ready = useGameReady();
+  const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
+  const insight = useGame((state) => state.insight);
+  const xp = useGame((state) => state.xp);
+  const visit = useGame((state) => state.visit);
+  const [examining, setExamining] = useState<{ type: "puzzle" | "evidence"; id: string }>();
+  const selected = examining?.type === "puzzle" ? room.puzzles.find(({ id }) => id === examining.id) : undefined;
+  const clue = examining?.type === "evidence" ? file.evidence.find(({ id }) => id === examining.id) : undefined;
+  const closed = !roomOpen(file, room.id, progress);
+  const masterOpen = hasSolved(progress, room.lock);
+  const next = file.rooms[file.rooms.findIndex(({ id }) => id === room.id) + 1];
+  const rank = rankFor(xp);
+  const barrier = selected && puzzleBlock(file, room, selected, progress);
+  const inspect = (id: string) => setExamining({ type: "puzzle", id });
+
+  useEffect(() => {
+    if (ready && !closed) visit(file, room.id);
+  }, [closed, file, ready, room.id, visit]);
+
+  return (
+    <main className="play-layout">
+      <header className="play-head">
+        <Link href="/cases" className="back-link"><ArrowLeft size={17} /> Case Files</Link>
+        <nav aria-label="Investigation tools">
+          <Link href="/notebook"><BookOpen size={17} /> Notebook</Link>
+        </nav>
+        <AudioToggle />
+      </header>
+      <section className="play-case-title">
+        <p className="title-kicker"><span /> {file.title}</p>
+        <h1>{room.title}</h1>
+        <p>{room.description}</p>
+      </section>
+      {!ready ? <p role="status">Opening the case file…</p> : closed ? (
+        <p className="paper-notice"><LockKeyhole size={17} /> {blocks.room}</p>
+      ) : (
+        <>
+          <div className="play-status">
+            <div><strong>{rank.current.name}</strong><span>{xp} XP</span></div>
+            <meter value={xp} max={rank.next?.xp ?? xp} min={0} aria-label="Experience towards next rank" />
+            <span>{insight} Insight</span>
+          </div>
+          <RoomScene scene={room.scene} hotspots={room.hotspots} inspect={inspect} />
+          <div className="room-actions">
+            <div className="object-index" role="group" aria-label="Examine room objects">
+              {room.hotspots.map((spot) => <button key={spot.id} className="small-brass" type="button" onClick={() => inspect(spot.puzzle)}>{spot.label}</button>)}
+            </div>
+            {masterOpen && <button className="small-brass" type="button" onClick={() => inspect(room.callingCard.puzzle)}>
+              <KeyRound size={15} /> {room.callingCard.title}
+            </button>}
+            {masterOpen && next && <Link className="small-brass" href={`/play/${file.id}/${next.id}`}>Next room <ArrowRight size={16} /></Link>}
+          </div>
+          <Inventory evidence={file.evidence} collected={progress.evidence} onRead={(id) => setExamining({ type: "evidence", id })} />
+        </>
+      )}
+      {selected && (
+        <Dossier title={selected.title} close={() => setExamining(undefined)}>
+          <p>{selected.prompt}</p>
+          {hasSolved(progress, selected.id)
+            ? <p role="status">{selected.success}</p>
+            : barrier
+              ? <p className="room-barrier"><LockKeyhole size={17} /> {blocks[barrier]}</p>
+              : <WatsonHelper file={file} puzzle={selected} />}
+        </Dossier>
+      )}
+      {clue && <Dossier title={clue.title} close={() => setExamining(undefined)}><p>{clue.body}</p></Dossier>}
+    </main>
+  );
+}
