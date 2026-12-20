@@ -1,0 +1,44 @@
+{
+  "id": "saboteur",
+  "number": 6,
+  "status": "draft",
+  "title": "The Saboteur",
+  "location": "Limehouse",
+  "introduction": "A faulty device implicates Moriarty. Watson.js notices that someone rewrote the failure log.",
+  "curriculum": [
+    {
+      "id": "reading-errors",
+      "title": "Reading errors",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "tracing",
+      "title": "Tracing",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "edge-cases",
+      "title": "Edge cases",
+      "note": "Lesson material is in preparation."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "the-boiler-house",
+      "title": "The Boiler House"
+    },
+    {
+      "id": "circuit-gallery",
+      "title": "Circuit Gallery"
+    },
+    {
+      "id": "the-false-control",
+      "title": "The False Control"
+    }
+  ]
+}

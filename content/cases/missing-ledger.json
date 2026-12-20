@@ -1,19 +1,901 @@
 {
   "id": "missing-ledger",
   "number": 1,
-  "status": "draft",
+  "status": "playable",
   "title": "The Missing Ledger",
   "location": "Aldgate",
   "introduction": "A ledger has vanished from a locked counting house. The clerk swears the books balanced at midnight.",
   "curriculum": [
-    { "id": "printing", "title": "Printing", "note": "Use print to show a value in the output." },
-    { "id": "variables", "title": "Variables", "note": "Assignment gives a value a name you can use again." },
-    { "id": "data-types", "title": "Data types", "note": "Text and numbers behave differently, even when they look alike." },
-    { "id": "input-output", "title": "Input and output", "note": "Input reads text. Output shows what your program produced." }
+    {
+      "id": "printing",
+      "title": "Printing",
+      "note": "Use print to show a value in the output."
+    },
+    {
+      "id": "variables",
+      "title": "Variables",
+      "note": "Assignment gives a value a name you can use again."
+    },
+    {
+      "id": "data-types",
+      "title": "Data types",
+      "note": "Quoted text and bare numbers behave differently. int converts text digits to a number."
+    },
+    {
+      "id": "input-output",
+      "title": "Input and output",
+      "note": "input reads text. print displays values, separating multiple items with a space."
+    }
+  ],
+  "briefing": {
+    "title": "The difference between a mark and a sum",
+    "passages": [
+      "Inspector Elspeth Vale has deputised you for the night. A revenue ledger vanished from a locked counting house while three witnesses watched the only door. Watson.js advises reading what the machinery actually says.",
+      "In Python, print displays what you give it. Quotation marks identify text. A name on the left side of = stores a value, ready to be used later without retyping it.",
+      "input() reads one line as text, even if it looks like a number. For arithmetic, int(input()) converts text digits into a number. Try changing the supplied input and run the example again."
+    ],
+    "snippets": [
+      {
+        "id": "marks",
+        "title": "A dispatch mark",
+        "code": "ticket = \"A17\"\nprint(ticket)\n"
+      },
+      {
+        "id": "numbers",
+        "title": "A stamp count",
+        "code": "stamps = int(input())\nprint(stamps + 2)\n",
+        "stdin": [
+          "3"
+        ]
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "fenwick",
+      "name": "Ada Fenwick",
+      "description": "Night clerk. Keeps a precise desk and an imprecise account of the midnight dispatch."
+    },
+    {
+      "id": "pike",
+      "name": "Owen Pike",
+      "description": "Porter. His shift ended before the final dispatch."
+    },
+    {
+      "id": "vale",
+      "name": "Elspeth Vale",
+      "description": "Inspector on duty. Put her name to the ivory pass at ten."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "receipt",
+      "title": "Fenwick’s receipt",
+      "body": "One dispatch to A17. The printed word locked appears on the receipt, but the drawer itself was never tested.",
+      "links": [
+        "stub"
+      ]
+    },
+    {
+      "id": "stub",
+      "title": "Dispatch stub",
+      "body": "A17 is a label with a letter in it. The stamp count lives in a separate box.",
+      "links": [
+        "numeric-bill"
+      ]
+    },
+    {
+      "id": "hatch-log",
+      "title": "Hatch log",
+      "body": "Commands enter as text. The first successful command opened the parcel hatch.",
+      "links": [
+        "audit-strip"
+      ]
+    },
+    {
+      "id": "numeric-bill",
+      "title": "Numeric bill",
+      "body": "A stamp count is an amount. Add two stamps for each parcel bound out of Aldgate.",
+      "links": []
+    },
+    {
+      "id": "audit-strip",
+      "title": "Calculator audit strip",
+      "body": "The final total agrees with the bill. The numeric machine never read the label on the parcel.",
+      "links": [
+        "ledger"
+      ]
+    },
+    {
+      "id": "porter-roster",
+      "title": "Porter’s roster",
+      "body": "Three people and three passes. The person who carried brass signed for the dispatch tray.",
+      "links": [
+        "pass-record"
+      ]
+    },
+    {
+      "id": "pass-record",
+      "title": "Pass record",
+      "body": "Brass belongs to Fenwick. The black pass belongs to Pike and does not open the strongroom.",
+      "links": [
+        "ribbon"
+      ]
+    },
+    {
+      "id": "ribbon",
+      "title": "Dispatch ribbon",
+      "body": "The first entry is the parcel label. The stamp count follows on its own line.",
+      "links": [
+        "ledger"
+      ]
+    },
+    {
+      "id": "ledger",
+      "title": "The missing ledger",
+      "body": "An intact ledger, folded into a parcel with Fenwick's dispatch mark. Several city grants were entered twice.",
+      "links": []
+    },
+    {
+      "id": "first-card",
+      "title": "Moriarty’s first card",
+      "body": "THE LEDGER. A seal that announces itself should never be trusted to do the sealing.",
+      "links": [
+        "hatch-log"
+      ]
+    },
+    {
+      "id": "second-card",
+      "title": "Moriarty’s second card",
+      "body": "THE TOTAL. A perfectly correct sum may be used to hide a lie.",
+      "links": [
+        "audit-strip"
+      ]
+    },
+    {
+      "id": "third-card",
+      "title": "Moriarty’s third card",
+      "body": "THE LABEL. Compare the name the parcel was given with what it actually held.",
+      "links": [
+        "ledger"
+      ]
+    }
   ],
   "rooms": [
-    { "id": "counting-house", "title": "The Counting House" },
-    { "id": "dispatch-office", "title": "The Dispatch Office" },
-    { "id": "strongroom", "title": "The Strongroom" }
-  ]
+    {
+      "id": "counting-house",
+      "title": "The Counting House",
+      "description": "Gaslight lies across an open blotter. A telegraph hatch clicks once, then waits.",
+      "scene": "counting-house",
+      "puzzles": [
+        {
+          "id": "clerks-statement",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "printing",
+          "title": "The night clerk",
+          "prompt": "Miss Ada Fenwick insists the message below means the drawer was opened. Look at print(\"locked\"). What does that line actually do?",
+          "hints": [
+            "Read the word inside the quotation marks.",
+            "print shows a value in the output. The quotation marks mark the bounds of the text.",
+            "The output contains the word locked, without the quotation marks."
+          ],
+          "success": "Fenwick nods. Her receipt records a message, not a mechanical action.",
+          "feedback": "Watson.js taps his pencil. What can a line of output prove?",
+          "choices": [
+            {
+              "id": "shows-word",
+              "text": "It displays the word locked.",
+              "feedback": "Quite. The word is a report, not a command to the drawer."
+            },
+            {
+              "id": "opens",
+              "text": "It opens the drawer.",
+              "feedback": "The instructions only say to show text. Moving the drawer would need another instruction."
+            },
+            {
+              "id": "quotes",
+              "text": "It displays the quotation marks as well.",
+              "feedback": "The marks tell Python where the text begins and ends. They stay out of the output."
+            }
+          ],
+          "answer": "shows-word",
+          "awards": [
+            "receipt"
+          ]
+        },
+        {
+          "id": "torn-register",
+          "type": "fill",
+          "layer": 2,
+          "concept": "variables",
+          "title": "The torn register",
+          "prompt": "The number stamped on Fenwick’s receipt is text. Restore the register so it stores A17 under ticket, then prints that value.",
+          "hints": [
+            "The same name is used both times.",
+            "A name on the left of = stores the value on the right. print can read that name later.",
+            "Put ticket in both blanks. Neither blank takes quotation marks."
+          ],
+          "success": "The blotter releases Fenwick’s dispatch stub.",
+          "feedback": "One blank names the value. The other retrieves that same value.",
+          "template": "___ = \"A17\"\nprint(___)",
+          "tokens": [
+            {
+              "id": "ticket",
+              "text": "ticket"
+            },
+            {
+              "id": "lock",
+              "text": "lock"
+            },
+            {
+              "id": "quoted",
+              "text": "\"ticket\""
+            }
+          ],
+          "answer": [
+            "ticket",
+            "ticket"
+          ],
+          "awards": [
+            "stub"
+          ],
+          "requires": [
+            "receipt"
+          ]
+        },
+        {
+          "id": "dispatch-hatch",
+          "type": "write",
+          "layer": 3,
+          "concept": "input-output",
+          "title": "The dispatch hatch",
+          "prompt": "The hatch reads one dispatch mark. Write a program that prints open followed by one space and the mark. Given A17, it should print open A17.",
+          "hints": [
+            "The hatch supplies the mark for you. There is no need to type a particular mark in your program.",
+            "input() gives you one line of text. Store it in a name, then pass that name to print.",
+            "Try mark = input() on one line and print(\"open\", mark) on the next."
+          ],
+          "success": "The hatch rolls aside. Someone has tucked a card into the runner.",
+          "feedback": "The hatch wants a word and a mark on one line. Check the spacing.",
+          "starter": "# Read the dispatch mark, then print the hatch command.\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "A17"
+              ],
+              "expected": "open A17",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "R04"
+              ],
+              "expected": "open R04",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "007"
+              ],
+              "expected": "open 007",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "stub"
+          ],
+          "awards": [
+            "hatch-log"
+          ]
+        },
+        {
+          "id": "hatch-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "variables",
+          "title": "A card in the hatch",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE LEDGER.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "LEDGER",
+                "THE"
+              ],
+              "expected": "THE LEDGER",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "LEDGER THE",
+          "awards": [
+            "first-card"
+          ]
+        },
+        {
+          "id": "sums-on-slate",
+          "type": "trace",
+          "layer": 2,
+          "concept": "data-types",
+          "title": "A sum on the slate",
+          "prompt": "Moriarty has written two threes which disagree with one another. Predict what the slate’s program prints.",
+          "hints": [
+            "Look for the pairs of quotation marks.",
+            "+ joins two text values. With numbers, it adds.",
+            "The first line puts 3 beside 3. The second line adds them."
+          ],
+          "success": "A chalk mark circles the difference. Moriarty writes a small tick beneath it.",
+          "feedback": "There are two lines. Walk through them in the order they appear.",
+          "snippet": "print(\"3\" + \"3\")\nprint(3 + 3)",
+          "answer": "33\n6"
+        }
+      ],
+      "lock": "dispatch-hatch",
+      "callingCard": {
+        "puzzle": "hatch-card",
+        "title": "A card in the hatch",
+        "message": "The ledger is exactly where a diligent clerk would put it. You would be astonished how few people examine what a receipt actually says."
+      },
+      "hotspots": [
+        {
+          "id": "clerks-statement-spot",
+          "label": "Night clerk’s desk",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "clerks-statement"
+        },
+        {
+          "id": "torn-register-spot",
+          "label": "Torn register",
+          "object": "bookshelf",
+          "x": 14,
+          "y": 35,
+          "puzzle": "torn-register"
+        },
+        {
+          "id": "dispatch-hatch-spot",
+          "label": "Dispatch hatch",
+          "object": "door",
+          "x": 88,
+          "y": 45,
+          "puzzle": "dispatch-hatch"
+        },
+        {
+          "id": "sums-on-slate-spot",
+          "label": "Moriarty’s blackboard",
+          "object": "chalkboard",
+          "x": 63,
+          "y": 20,
+          "puzzle": "sums-on-slate"
+        }
+      ],
+      "blackboard": "sums-on-slate"
+    },
+    {
+      "id": "dispatch-office",
+      "title": "The Dispatch Office",
+      "description": "A wire runs along the ceiling. On the bench, a machine has swallowed a bill without paying it.",
+      "scene": "office",
+      "puzzles": [
+        {
+          "id": "telegraph-forms",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "data-types",
+          "title": "The telegraph forms",
+          "prompt": "On Fenwick’s dispatch stub, A17 is a mark, not an amount. Which value could Python add to the number 5 as ordinary arithmetic?",
+          "hints": [
+            "The dispatch stub is text because it contains letters.",
+            "The quotation marks create text, even if there are digits inside.",
+            "Choose the bare number 12."
+          ],
+          "success": "The telegraph operator separates the numeric bill from the dispatch marks.",
+          "feedback": "Keep track of what the quotation marks do.",
+          "choices": [
+            {
+              "id": "digits",
+              "text": "12"
+            },
+            {
+              "id": "text",
+              "text": "\"12\"",
+              "feedback": "Those marks turn the digits into text."
+            },
+            {
+              "id": "dispatch",
+              "text": "\"A17\"",
+              "feedback": "A dispatch mark makes a good label, but it is still text."
+            }
+          ],
+          "answer": "digits",
+          "requires": [
+            "stub"
+          ],
+          "awards": [
+            "numeric-bill"
+          ]
+        },
+        {
+          "id": "stamp-calculator",
+          "type": "debug",
+          "layer": 2,
+          "concept": "data-types",
+          "title": "The stamp calculator",
+          "prompt": "The machine should add 2 stamps to the incoming count. It receives 3 as text. Convert the input to an integer before adding. For 3, print 5.",
+          "hints": [
+            "The fault is before the addition.",
+            "input() returns text. int(text) turns the digits in that text into an integer.",
+            "Replace the first line with stamps = int(input())."
+          ],
+          "success": "The mechanical counter settles on the correct amount. Its audit strip falls into the tray.",
+          "feedback": "A TypeError means the machine has two kinds of values where it expected numbers.",
+          "starter": "stamps = input()\nprint(stamps + 2)\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "3"
+              ],
+              "expected": "5",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "12"
+              ],
+              "expected": "14",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "0"
+              ],
+              "expected": "2",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "numeric-bill"
+          ],
+          "awards": [
+            "audit-strip"
+          ]
+        },
+        {
+          "id": "telegraph-door",
+          "type": "trace",
+          "layer": 3,
+          "concept": "variables",
+          "title": "The telegraph interlock",
+          "prompt": "The strip from the calculator warns that code marks and totals use different kinds of values. The door wants the exact output on two lines.",
+          "hints": [
+            "Which variable holds text?",
+            "The first + joins text and the second + adds integers.",
+            "Write A170, then 7 on the next line."
+          ],
+          "success": "The interlock accepts the mark and the amount separately.",
+          "feedback": "The two values go on separate lines. Watch what + does in each line.",
+          "snippet": "mark = \"A17\"\namount = 5\nprint(mark + \"0\")\nprint(amount + 2)",
+          "answer": "A170\n7",
+          "requires": [
+            "audit-strip",
+            "hatch-log"
+          ],
+          "awards": [
+            "porter-roster"
+          ]
+        },
+        {
+          "id": "telegraph-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "data-types",
+          "title": "A card under the wire",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE TOTAL.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "TOTAL",
+                "THE"
+              ],
+              "expected": "THE TOTAL",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "TOTAL THE",
+          "awards": [
+            "second-card"
+          ]
+        }
+      ],
+      "lock": "telegraph-door",
+      "callingCard": {
+        "puzzle": "telegraph-card",
+        "title": "A card under the wire",
+        "message": "Your total is impeccable. So was the city treasurer’s, on the day he billed the same relief fund twice. A sum has no conscience."
+      },
+      "hotspots": [
+        {
+          "id": "telegraph-forms-spot",
+          "label": "Telegraph forms",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "telegraph-forms"
+        },
+        {
+          "id": "stamp-calculator-spot",
+          "label": "Stamp calculator",
+          "object": "safe",
+          "x": 67,
+          "y": 63,
+          "puzzle": "stamp-calculator"
+        },
+        {
+          "id": "telegraph-door-spot",
+          "label": "Telegraph interlock",
+          "object": "door",
+          "x": 88,
+          "y": 45,
+          "puzzle": "telegraph-door"
+        }
+      ]
+    },
+    {
+      "id": "strongroom",
+      "title": "The Strongroom",
+      "description": "The iron box has one clean keyhole. On the wall, three passes hang beside a porter’s roster.",
+      "scene": "cellar",
+      "puzzles": [
+        {
+          "id": "pass-assignments",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "variables",
+          "title": "The missing pass",
+          "prompt": "The porter’s roster lists three people and three pass colours. Assign one colour to each person.",
+          "hints": [
+            "Start with the entry that names a colour outright.",
+            "Inspector Vale's pass is ivory. That leaves brass and black.",
+            "Fenwick cannot have black, so give her brass. Pike receives black."
+          ],
+          "success": "The brass entry ties Fenwick to the dispatch tray. Pike’s pass never opened the strongroom.",
+          "feedback": "Use each colour exactly once. Begin with Vale.",
+          "rows": [
+            {
+              "id": "fenwick",
+              "text": "Ada Fenwick"
+            },
+            {
+              "id": "pike",
+              "text": "Owen Pike"
+            },
+            {
+              "id": "vale",
+              "text": "Inspector Vale"
+            }
+          ],
+          "columns": [
+            {
+              "id": "brass",
+              "text": "Brass"
+            },
+            {
+              "id": "black",
+              "text": "Black"
+            },
+            {
+              "id": "ivory",
+              "text": "Ivory"
+            }
+          ],
+          "observations": [
+            "Vale signed the ivory pass back in at ten.",
+            "Fenwick did not carry the black pass.",
+            "Each pass belongs to exactly one person."
+          ],
+          "answer": {
+            "fenwick": "brass",
+            "pike": "black",
+            "vale": "ivory"
+          },
+          "requires": [
+            "porter-roster"
+          ],
+          "awards": [
+            "pass-record"
+          ]
+        },
+        {
+          "id": "parcel-instructions",
+          "type": "parsons",
+          "layer": 2,
+          "concept": "input-output",
+          "title": "The dispatch ribbon",
+          "prompt": "Place the three instructions in order. The desk first reads the parcel name, then reads the number of stamps and prints both values.",
+          "hints": [
+            "Names must be given values before print can read them.",
+            "The inputs arrive in parcel-then-stamps order.",
+            "Read parcel first, read stamps second, print last."
+          ],
+          "success": "The reassembled ribbon says the parcel rode in the dispatch tray.",
+          "feedback": "The two input calls have a fixed order. Think about what value gets read first.",
+          "lines": [
+            {
+              "id": "print",
+              "text": "print(parcel, stamps)"
+            },
+            {
+              "id": "stamps",
+              "text": "stamps = input()"
+            },
+            {
+              "id": "parcel",
+              "text": "parcel = input()"
+            }
+          ],
+          "answer": [
+            "parcel",
+            "stamps",
+            "print"
+          ],
+          "requires": [
+            "pass-record"
+          ],
+          "awards": [
+            "ribbon"
+          ]
+        },
+        {
+          "id": "ledger-strongbox",
+          "type": "write",
+          "layer": 3,
+          "concept": "input-output",
+          "title": "The ledger strongbox",
+          "prompt": "The spring lock receives a parcel name, then its numeric stamp count. Print the parcel name and the number of stamps plus 2 on one line. For ledger then 5, print ledger 7.",
+          "hints": [
+            "Read two separate lines, in the order the ribbon gives you.",
+            "The parcel stays text. Convert the stamp count with int(input()).",
+            "Read parcel and stamps, then use print(parcel, stamps + 2)."
+          ],
+          "success": "The strongbox opens. Inside is a revenue ledger wrapped in ordinary brown paper.",
+          "feedback": "The first line is a name and the second is a number. Only the number needs arithmetic.",
+          "starter": "# Read the parcel name and number of stamps.\n# Print the name and the adjusted count.\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "ledger",
+                "5"
+              ],
+              "expected": "ledger 7",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "minutes",
+                "0"
+              ],
+              "expected": "minutes 2",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "receipts",
+                "10"
+              ],
+              "expected": "receipts 12",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "ribbon",
+            "audit-strip"
+          ],
+          "awards": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "strongbox-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "input-output",
+          "title": "A card in the ledger",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE LABEL.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "LABEL",
+                "THE"
+              ],
+              "expected": "THE LABEL",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "LABEL THE",
+          "awards": [
+            "third-card"
+          ]
+        },
+        {
+          "id": "ledger-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "input-output",
+          "title": "The Yard’s accusation",
+          "prompt": "Fenwick’s pass opened the dispatch tray. The tally was right, but the ledger was counted as a parcel. Who moved it, and how did the inventory conceal it?",
+          "hints": [
+            "Compare the pass record to the strip from the telegraph.",
+            "A matching numeric tally tells us how many stamps were sold. It does not tell us which parcel was in the tray.",
+            "Fenwick used her legitimate pass and gave the ledger a parcel label."
+          ],
+          "success": "Fenwick admits she carried it to the tray under instructions from a courteous professor. Vale quietly claims the ledger as evidence.",
+          "feedback": "Follow the person with access and the place where a name was treated as ordinary text.",
+          "choices": [
+            {
+              "id": "pike",
+              "text": "Pike broke the strongbox and changed the stamp count."
+            },
+            {
+              "id": "fenwick",
+              "text": "Fenwick used her pass and recorded the ledger as an ordinary parcel."
+            },
+            {
+              "id": "vale",
+              "text": "Vale forced the hatch and destroyed the ledger."
+            }
+          ],
+          "answer": "fenwick",
+          "requires": [
+            "ledger",
+            "pass-record",
+            "audit-strip",
+            "first-card",
+            "second-card",
+            "third-card"
+          ]
+        }
+      ],
+      "lock": "ledger-strongbox",
+      "callingCard": {
+        "puzzle": "strongbox-card",
+        "title": "A card in the ledger",
+        "message": "The parcel had a respectable label. Gentle investigator, what an excellent disguise a respectable name can be."
+      },
+      "hotspots": [
+        {
+          "id": "pass-assignments-spot",
+          "label": "Pass roster",
+          "object": "portrait",
+          "x": 77,
+          "y": 26,
+          "puzzle": "pass-assignments"
+        },
+        {
+          "id": "parcel-instructions-spot",
+          "label": "Dispatch ribbon",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "parcel-instructions"
+        },
+        {
+          "id": "ledger-strongbox-spot",
+          "label": "Ledger strongbox",
+          "object": "safe",
+          "x": 67,
+          "y": 63,
+          "puzzle": "ledger-strongbox"
+        },
+        {
+          "id": "ledger-accusation-spot",
+          "label": "Present your accusation",
+          "object": "door",
+          "x": 88,
+          "y": 45,
+          "puzzle": "ledger-accusation"
+        }
+      ]
+    }
+  ],
+  "accusation": "ledger-accusation",
+  "summary": "Case closed. You used print to report a value, variables to keep track of evidence, int to convert text into a number, and input to read the next clue. Vale has sent for you at the map table."
 }

@@ -52,6 +52,12 @@
 .notebook dt, .notebook label { font-family: var(--font-typewriter); }
 .notebook label { display: grid; gap: .45rem; margin-top: 1rem; }
 .notebook textarea { resize: vertical; background: #e6d5b2; border: 1px solid #826647; padding: .7rem; color: #2f2318; }
+.lesson-briefing, .lesson-example { display: grid; gap: .85rem; }
+.lesson-example { padding: .7rem; border: 1px solid #7b603d; }
+.lesson-example > :not(summary) { margin-top: .65rem; }
+.lesson-example summary, .lesson-briefing details summary { cursor: pointer; color: var(--cream); }
+.lesson-briefing dt { color: var(--cream); margin-top: .4rem; }
+.lesson-briefing > button { justify-self: start; }
 @media (max-width: 590px) {
   .play-head, .play-head nav { gap: .35rem .7rem; }
   .play-head .sound-button { margin-left: auto; }

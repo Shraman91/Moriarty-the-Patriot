@@ -12,6 +12,7 @@ import { Dossier } from "./dossier";
 import { Inventory } from "./inventory";
 import { RoomScene } from "./room-scene";
 import { PuzzleDossier } from "./puzzle-dossier";
+import { LessonBriefing } from "./lesson-briefing";
 import { useGameReady } from "./game-ready";
 
 export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
@@ -20,6 +21,9 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
   const insight = useGame((state) => state.insight);
   const xp = useGame((state) => state.xp);
   const visit = useGame((state) => state.visit);
+  const briefed = useGame((state) => state.briefed.includes(file.id));
+  const readBriefing = useGame((state) => state.readBriefing);
+  const [briefing, setBriefing] = useState(false);
   const [examining, setExamining] = useState<{ type: "puzzle" | "evidence"; id: string }>();
   const selected = examining?.type === "puzzle" ? room.puzzles.find(({ id }) => id === examining.id) : undefined;
   const clue = examining?.type === "evidence" ? file.evidence.find(({ id }) => id === examining.id) : undefined;
@@ -39,6 +43,7 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
         <Link href="/cases" className="back-link"><ArrowLeft size={17} /> Case Files</Link>
         <nav aria-label="Investigation tools">
           <Link href="/notebook"><BookOpen size={17} /> Notebook</Link>
+          <button type="button" className="small-brass" onClick={() => setBriefing(true)}>Briefing</button>
         </nav>
         <AudioToggle />
       </header>
@@ -73,6 +78,11 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
         <PuzzleDossier key={selected.id} file={file} room={room} puzzle={selected} close={() => setExamining(undefined)} />
       )}
       {clue && <Dossier title={clue.title} close={() => setExamining(undefined)}><p>{clue.body}</p></Dossier>}
+      {ready && !closed && (!briefed || briefing) && (
+        <Dossier title={file.briefing.title} close={() => { readBriefing(file.id); setBriefing(false); }}>
+          <LessonBriefing file={file} begin={() => { readBriefing(file.id); setBriefing(false); }} />
+        </Dossier>
+      )}
     </main>
   );
 }

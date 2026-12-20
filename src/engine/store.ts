@@ -13,6 +13,7 @@ type Save = {
   streak: number;
   lastRoom: { caseId: string; roomId: string } | null;
   notebook: string;
+  briefed: string[];
   snippets: Record<string, string>;
 };
 
@@ -22,6 +23,7 @@ type GameStore = Save & {
   revealHint: (file: PlayableCase, puzzleId: string) => boolean;
   visit: (file: PlayableCase, roomId: string) => boolean;
   writeNote: (notebook: string) => void;
+  readBriefing: (caseId: string) => void;
   saveSnippet: (key: string, code: string) => void;
 };
 
@@ -32,6 +34,7 @@ const newSave: Save = {
   streak: 0,
   lastRoom: null,
   notebook: "",
+  briefed: [],
   snippets: {},
 };
 
@@ -84,13 +87,14 @@ export const useGame = create<GameStore>()(
       return true;
     },
     writeNote: (notebook) => set({ notebook }),
+    readBriefing: (caseId) => set((state) => ({ briefed: [...new Set([...state.briefed, caseId])] })),
     saveSnippet: (key, code) => set((state) => ({ snippets: { ...state.snippets, [key]: code } })),
   }), {
     name: "moriarty-investigation",
     version: 1,
     storage: createJSONStorage(() => localGamePersistence),
     skipHydration: true,
-    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, snippets }) =>
-      ({ cases, xp, insight, streak, lastRoom, notebook, snippets }),
+    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets }) =>
+      ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets }),
   }),
 );

@@ -1,0 +1,44 @@
+{
+  "id": "forgers-workshop",
+  "number": 4,
+  "status": "draft",
+  "title": "The Forger’s Workshop",
+  "location": "Southwark",
+  "introduction": "A false warrant has a signature that passes every clerk’s inspection. The workshop may contain the original and an explanation.",
+  "curriculum": [
+    {
+      "id": "functions",
+      "title": "Functions",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "parameters",
+      "title": "Parameters",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "return-values",
+      "title": "Return values",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "note": "Lesson material is in preparation."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "print-room",
+      "title": "Print Room"
+    },
+    {
+      "id": "the-ink-store",
+      "title": "The Ink Store"
+    },
+    {
+      "id": "the-press",
+      "title": "The Press"
+    }
+  ]
+}

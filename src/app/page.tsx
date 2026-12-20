@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDownRight, BookOpen, ChevronRight, Files, Fingerprint, FlaskConical, Settings } from "lucide-react";
 import { LondonScene } from "@/components/london-scene";
 import { AudioToggle, ContinueInvestigation } from "@/components/preferences";
+import { loadCaseFiles } from "@/engine/content";
 
 const menu = [
   { label: "Case Files", href: "/cases", icon: Files },
@@ -9,7 +10,9 @@ const menu = [
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const firstCase = (await loadCaseFiles()).find((file) => file.status === "playable");
+  const start = firstCase ? `/play/${firstCase.id}/${firstCase.rooms[0].id}` : "/cases";
   return (
     <main className="menu-screen">
       <LondonScene />
@@ -25,7 +28,7 @@ export default function Home() {
           <h1 className="game-title"><span>Moriarty</span><em>the Patriot</em></h1>
           <p className="tagline">Every lock is a lesson. Every lesson is a clue.</p>
           <nav className="menu-actions" aria-label="Investigation menu">
-            <Link href="/cases?new=1" className="brass-primary">
+            <Link href={start} className="brass-primary">
               <Fingerprint size={20} /><span>New Investigation</span><ChevronRight size={18} />
             </Link>
             <ContinueInvestigation />

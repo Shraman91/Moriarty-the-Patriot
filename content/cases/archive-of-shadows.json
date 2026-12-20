@@ -1,0 +1,44 @@
+{
+  "id": "archive-of-shadows",
+  "number": 5,
+  "status": "draft",
+  "title": "The Archive of Shadows",
+  "location": "Westminster",
+  "introduction": "Unclaimed grants keep appearing in a civic archive. Names are repeated and the sums add up precisely.",
+  "curriculum": [
+    {
+      "id": "lists",
+      "title": "Lists",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "dictionaries",
+      "title": "Dictionaries",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "iteration",
+      "title": "Iteration",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "data-lookup",
+      "title": "Data lookup",
+      "note": "Lesson material is in preparation."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "catalogue",
+      "title": "Catalogue"
+    },
+    {
+      "id": "stack-room",
+      "title": "Stack Room"
+    },
+    {
+      "id": "sealed-register",
+      "title": "Sealed Register"
+    }
+  ]
+}

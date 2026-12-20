@@ -30,3 +30,9 @@
 
 - The game and Study share a lazy-loaded, locally served Monaco editor with a plain text option. The build copies Monaco's supplied browser distribution into an ignored public directory.
 - Every puzzle uses its case JSON for prompts, answers, hints, and feedback. Fill and ordering puzzles support drag and drop and equivalent button controls.
+
+## Phase 6
+
+- The first two files are playable. Each has a lesson briefing, three rooms, a separate accusation, and a calling card for every room. The master lock opens the next room, and the final accusation requires the evidence from all three cards.
+- Calling cards have a supplied function signature and ask beginners to rearrange words using text operations. Case 4 introduces functions formally.
+- New Investigation opens Case 1 without deleting progress. Cases 3–7 are marked as drafts in the case list.

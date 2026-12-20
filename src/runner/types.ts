@@ -16,6 +16,7 @@ export type Sample = {
 
 export type ExecutionResult =
   | { status: "complete"; samples: Sample[] }
-  | { status: "timeout" | "unavailable"; details?: string };
+  | { status: "timeout" }
+  | { status: "unavailable"; details?: string };
 
 export type Executor = (execution: Execution, signal?: AbortSignal) => Promise<ExecutionResult>;

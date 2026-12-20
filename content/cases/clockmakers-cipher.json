@@ -1,0 +1,39 @@
+{
+  "id": "clockmakers-cipher",
+  "number": 3,
+  "status": "draft",
+  "title": "The Clockmaker’s Cipher",
+  "location": "Clerkenwell",
+  "introduction": "Seven clocks stopped exactly one tick apart. A collector claims they all stopped together.",
+  "curriculum": [
+    {
+      "id": "loops",
+      "title": "Loops",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "range",
+      "title": "Range",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "string-operations",
+      "title": "String operations",
+      "note": "Lesson material is in preparation."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "clock-hall",
+      "title": "Clock Hall"
+    },
+    {
+      "id": "the-spring-loft",
+      "title": "The Spring Loft"
+    },
+    {
+      "id": "the-regulator",
+      "title": "The Regulator"
+    }
+  ]
+}

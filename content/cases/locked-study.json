@@ -1,0 +1,931 @@
+{
+  "id": "locked-study",
+  "number": 2,
+  "status": "playable",
+  "title": "The Locked Study",
+  "location": "Bloomsbury",
+  "introduction": "A surveyor’s books sit in a room whose latch swears nobody entered. The latch is telling the truth about something.",
+  "curriculum": [
+    {
+      "id": "booleans",
+      "title": "Booleans",
+      "note": "A boolean is True or False. and requires both conditions to be true."
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "note": "Comparisons such as >= and == return booleans. Include the boundary when the rule says at least or at most."
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditional branches",
+      "note": "if checks first. elif checks next when earlier conditions fail. else runs when all previous conditions are false."
+    }
+  ],
+  "briefing": {
+    "title": "Checks and conclusions",
+    "passages": [
+      "A condition is a question with one of two answers, True or False. Use a comparison like < or >= to ask it. The >= comparison includes equality.",
+      "An if instruction runs an indented block when its condition is true. elif tries another question if the previous ones failed. else catches what is left.",
+      "Order matters when rules overlap. Eight is both at least five and at least eight. Check the more specific threshold first if it deserves a distinct result."
+    ],
+    "snippets": [
+      {
+        "id": "comparison",
+        "title": "At least five",
+        "code": "print(5 >= 5)\nprint(4 >= 5)\n"
+      },
+      {
+        "id": "branches",
+        "title": "First match",
+        "code": "level = int(input())\nif level >= 8:\n    print(\"red\")\nelif level >= 5:\n    print(\"brass\")\nelse:\n    print(\"grey\")\n",
+        "stdin": [
+          "8"
+        ]
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "march",
+      "name": "Ivy March",
+      "description": "Locksmith. Signed the original specification."
+    },
+    {
+      "id": "holt",
+      "name": "Silas Holt",
+      "description": "Surveyor’s assistant. Files receipts in his own name."
+    },
+    {
+      "id": "bell",
+      "name": "Dr. Rowan Bell",
+      "description": "Physician summoned from next door. Signed the watch roster."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "latch-log",
+      "title": "Latch log",
+      "body": "The indicated seal level was only 4, below the recorded threshold.",
+      "links": [
+        "gate-slip"
+      ]
+    },
+    {
+      "id": "gate-slip",
+      "title": "Gatekeeper’s slip",
+      "body": "Seal levels of at least 5 are acceptable. Five itself qualifies.",
+      "links": [
+        "seal-list"
+      ]
+    },
+    {
+      "id": "seal-list",
+      "title": "Seal list",
+      "body": "The contacts are red starting at eight and brass starting at five.",
+      "links": [
+        "dial-reading"
+      ]
+    },
+    {
+      "id": "dial-reading",
+      "title": "Dial reading",
+      "body": "For level eight, the first matching branch lights red.",
+      "links": [
+        "contact-ribbon"
+      ]
+    },
+    {
+      "id": "contact-ribbon",
+      "title": "Contact ribbon",
+      "body": "The checks record numbers. They cannot distinguish two seals carrying the same level.",
+      "links": [
+        "forged-seal"
+      ]
+    },
+    {
+      "id": "night-map",
+      "title": "Night map",
+      "body": "Cabinet, stair, window. One person was posted at each station.",
+      "links": [
+        "rounds"
+      ]
+    },
+    {
+      "id": "rounds",
+      "title": "Watch roster",
+      "body": "Holt stood on the stair before lockdown.",
+      "links": []
+    },
+    {
+      "id": "cabinet-slip",
+      "title": "Cabinet slip",
+      "body": "Eight and above goes in the upper drawer. Five through seven belongs in the middle drawer.",
+      "links": []
+    },
+    {
+      "id": "forged-seal",
+      "title": "Forged seal and receipt",
+      "body": "Holt purchased a seal with the accepted stamp the night before lockdown.",
+      "links": []
+    },
+    {
+      "id": "study-first-card",
+      "title": "Moriarty’s latch card",
+      "body": "THE LATCH. Ask what a successful check actually establishes.",
+      "links": []
+    },
+    {
+      "id": "study-second-card",
+      "title": "Moriarty’s contact card",
+      "body": "THE TEST. Two statements may both be true while one is more specific.",
+      "links": []
+    },
+    {
+      "id": "study-third-card",
+      "title": "Moriarty’s cabinet card",
+      "body": "THE RULE. One successful check does not establish the whole story.",
+      "links": []
+    }
+  ],
+  "rooms": [
+    {
+      "id": "entry",
+      "title": "The Surveyor’s Entry",
+      "description": "A caller’s lamp throws the latch’s shadow against the hall. Ivy March has the gatekeeper’s slip.",
+      "scene": "study",
+      "puzzles": [
+        {
+          "id": "porter-latch",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "booleans",
+          "title": "The locksmith’s statement",
+          "prompt": "Ivy March says the latch was open because 4 > 7. Does that comparison give True?",
+          "hints": [
+            "Four and seven are numbers.",
+            "The > sign asks whether the number on the left is larger.",
+            "Four is smaller than seven. The answer is False."
+          ],
+          "success": "Watson.js enters the correct reading in the margin.",
+          "feedback": "Read the two values and ask what the comparison means.",
+          "choices": [
+            {
+              "id": "yes",
+              "text": "True",
+              "feedback": "Four is smaller than seven."
+            },
+            {
+              "id": "no",
+              "text": "False"
+            }
+          ],
+          "answer": "no",
+          "awards": [
+            "latch-log"
+          ]
+        },
+        {
+          "id": "seal-conditions",
+          "type": "fill",
+          "layer": 2,
+          "concept": "comparisons",
+          "title": "The gatekeeper’s slip",
+          "prompt": "The gatekeeper releases books when the seal level is at least 5. Complete the comparison so 5 itself is admitted.",
+          "hints": [
+            "At least means the boundary counts.",
+            "Use the operator for greater than or equal to.",
+            "Insert >= between level and 5."
+          ],
+          "success": "The pressure plate recognises a seal of exactly five.",
+          "feedback": "A strict greater-than test excludes the boundary.",
+          "template": "level = 5\nprint(level ___ 5)",
+          "tokens": [
+            {
+              "id": "gte",
+              "text": ">="
+            },
+            {
+              "id": "gt",
+              "text": ">"
+            },
+            {
+              "id": "eq",
+              "text": "=="
+            }
+          ],
+          "answer": [
+            "gte"
+          ],
+          "awards": [
+            "gate-slip"
+          ],
+          "requires": [
+            "latch-log"
+          ]
+        },
+        {
+          "id": "study-latch",
+          "type": "write",
+          "layer": 3,
+          "concept": "conditionals",
+          "title": "The study latch",
+          "prompt": "Read one seal level as a number. Print open if it is at least 5. Otherwise print closed.",
+          "hints": [
+            "Put the open message in an if block.",
+            "Use int(input()), then test level >= 5. Use else for the other result.",
+            "After both headers ending in colons, indent each print by four spaces."
+          ],
+          "success": "The latch opens. Only one drawer inside carries a numbered seal.",
+          "feedback": "Try the boundary and a value below it.",
+          "starter": "level = int(input())\n# Write the two branches here.\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "5"
+              ],
+              "expected": "open",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "4"
+              ],
+              "expected": "closed",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "9"
+              ],
+              "expected": "open",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "gate-slip"
+          ],
+          "awards": [
+            "seal-list"
+          ]
+        },
+        {
+          "id": "study-latch-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "comparisons",
+          "title": "A card in the latch",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE LATCH.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "LATCH",
+                "THE"
+              ],
+              "expected": "THE LATCH",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "LATCH THE",
+          "awards": [
+            "study-first-card"
+          ]
+        },
+        {
+          "id": "two-certainties",
+          "type": "trace",
+          "layer": 2,
+          "concept": "booleans",
+          "title": "Two certainties",
+          "prompt": "Predict whether both checks pass.",
+          "hints": [
+            "Inspect each comparison on its own.",
+            "and needs both comparisons to be true.",
+            "The first comparison is true and the second is false, so the output is False."
+          ],
+          "success": "Moriarty has scratched a small check mark beside the slate.",
+          "feedback": "One false comparison makes this expression false.",
+          "snippet": "print(3 < 4 and 5 > 8)",
+          "answer": "False"
+        }
+      ],
+      "lock": "study-latch",
+      "callingCard": {
+        "puzzle": "study-latch-card",
+        "title": "A card in the latch",
+        "message": "The lock counted what it was told to count. If that were enough, the city could dispense with investigators altogether."
+      },
+      "hotspots": [
+        {
+          "id": "porter-latch-spot",
+          "label": "Question the locksmith",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "porter-latch"
+        },
+        {
+          "id": "seal-conditions-spot",
+          "label": "Gatekeeper’s slip",
+          "object": "bookshelf",
+          "x": 14,
+          "y": 35,
+          "puzzle": "seal-conditions"
+        },
+        {
+          "id": "study-latch-spot",
+          "label": "Study latch",
+          "object": "door",
+          "x": 88,
+          "y": 45,
+          "puzzle": "study-latch"
+        },
+        {
+          "id": "two-certainties-spot",
+          "label": "Moriarty’s blackboard",
+          "object": "chalkboard",
+          "x": 63,
+          "y": 20,
+          "puzzle": "two-certainties"
+        }
+      ],
+      "blackboard": "two-certainties"
+    },
+    {
+      "id": "instrument-room",
+      "title": "The Instrument Room",
+      "description": "Three contacts face the wall in brass, red, and grey. Someone has filed away the index marks.",
+      "scene": "workshop",
+      "puzzles": [
+        {
+          "id": "three-tallies",
+          "type": "trace",
+          "layer": 1,
+          "concept": "conditionals",
+          "title": "The pressure dial",
+          "prompt": "March’s first number is 8. Predict what the device prints. Only the first true branch runs.",
+          "hints": [
+            "Read the comparisons from the top down.",
+            "8 is at least 5 and at least 8. The first true branch wins.",
+            "The first branch prints red."
+          ],
+          "success": "Only the red contact lights.",
+          "feedback": "Once a branch runs, the remaining branches are skipped.",
+          "snippet": "level = 8\nif level >= 8:\n    print(\"red\")\nelif level >= 5:\n    print(\"brass\")\nelse:\n    print(\"grey\")",
+          "answer": "red",
+          "requires": [
+            "seal-list"
+          ],
+          "awards": [
+            "dial-reading"
+          ]
+        },
+        {
+          "id": "reversed-threshold",
+          "type": "debug",
+          "layer": 2,
+          "concept": "conditionals",
+          "title": "The crossed contacts",
+          "prompt": "The dial should print red for levels 8 and above, brass for 5 to 7, and grey for the rest. The thresholds were installed in the wrong order.",
+          "hints": [
+            "Trace what happens to 8 at the first if.",
+            "Check the more restrictive comparison first.",
+            "Put the red branch with level >= 8 before the brass branch with level >= 5."
+          ],
+          "success": "March recovers an audit ribbon from the repaired dial.",
+          "feedback": "If 8 satisfies the first comparison, Python never gets to the second one.",
+          "starter": "level = int(input())\nif level >= 5:\n    print(\"brass\")\nelif level >= 8:\n    print(\"red\")\nelse:\n    print(\"grey\")\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "8"
+              ],
+              "expected": "red",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "5"
+              ],
+              "expected": "brass",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "3"
+              ],
+              "expected": "grey",
+              "hidden": true
+            },
+            {
+              "id": "sealed-3",
+              "label": "A sealed test",
+              "stdin": [
+                "10"
+              ],
+              "expected": "red",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "dial-reading"
+          ],
+          "awards": [
+            "contact-ribbon"
+          ]
+        },
+        {
+          "id": "pressure-vault",
+          "type": "write",
+          "layer": 3,
+          "concept": "booleans",
+          "title": "The pressure vault",
+          "prompt": "Read the seal level. The vault opens if it is at least 5 and at most 8. Print open or closed. Both boundary values count.",
+          "hints": [
+            "A number must satisfy both limits.",
+            "Combine two comparisons with and.",
+            "Use level >= 5 and level <= 8 as the opening condition."
+          ],
+          "success": "The pressure vault lets you into the rear study.",
+          "feedback": "Try the two boundary values and a value just outside each boundary.",
+          "starter": "level = int(input())\n# Test both limits.\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "5"
+              ],
+              "expected": "open",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "8"
+              ],
+              "expected": "open",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "9"
+              ],
+              "expected": "closed",
+              "hidden": true
+            },
+            {
+              "id": "sealed-3",
+              "label": "A sealed test",
+              "stdin": [
+                "4"
+              ],
+              "expected": "closed",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "contact-ribbon",
+            "gate-slip"
+          ],
+          "awards": [
+            "night-map"
+          ]
+        },
+        {
+          "id": "study-contact-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "conditionals",
+          "title": "A card behind the dial",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE TEST.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "TEST",
+                "THE"
+              ],
+              "expected": "THE TEST",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "TEST THE",
+          "awards": [
+            "study-second-card"
+          ]
+        }
+      ],
+      "lock": "pressure-vault",
+      "callingCard": {
+        "puzzle": "study-contact-card",
+        "title": "A card behind the dial",
+        "message": "An honest instrument can be asked a dishonest question. I commend the distinction to your employer."
+      },
+      "hotspots": [
+        {
+          "id": "three-tallies-spot",
+          "label": "Pressure dial",
+          "object": "globe",
+          "x": 47,
+          "y": 73,
+          "puzzle": "three-tallies"
+        },
+        {
+          "id": "reversed-threshold-spot",
+          "label": "Crossed contacts",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "reversed-threshold"
+        },
+        {
+          "id": "pressure-vault-spot",
+          "label": "Pressure vault",
+          "object": "safe",
+          "x": 67,
+          "y": 63,
+          "puzzle": "pressure-vault"
+        }
+      ]
+    },
+    {
+      "id": "rear-study",
+      "title": "The Rear Study",
+      "description": "A numbered cabinet takes up the far wall. One drawer smells of new wax.",
+      "scene": "archive",
+      "puzzles": [
+        {
+          "id": "night-rounds",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "comparisons",
+          "title": "The night rounds",
+          "prompt": "Pair each person with the station they occupied when the study closed.",
+          "hints": [
+            "Start with a definite location.",
+            "Bell signed the window station. Only stair and cabinet remain.",
+            "March excluded the stair. March was at the cabinet and Holt on the stair."
+          ],
+          "success": "Holt stood by the stair. Bell never approached the cabinet.",
+          "feedback": "Treat each exclusion like a comparison that must be true.",
+          "rows": [
+            {
+              "id": "march",
+              "text": "Ivy March"
+            },
+            {
+              "id": "holt",
+              "text": "Silas Holt"
+            },
+            {
+              "id": "bell",
+              "text": "Dr. Bell"
+            }
+          ],
+          "columns": [
+            {
+              "id": "stair",
+              "text": "Stair"
+            },
+            {
+              "id": "cabinet",
+              "text": "Cabinet"
+            },
+            {
+              "id": "window",
+              "text": "Window"
+            }
+          ],
+          "observations": [
+            "Dr. Bell signed the window station.",
+            "March never went near the stair.",
+            "Exactly one person stood at each station."
+          ],
+          "answer": {
+            "march": "cabinet",
+            "holt": "stair",
+            "bell": "window"
+          },
+          "requires": [
+            "night-map"
+          ],
+          "awards": [
+            "rounds"
+          ]
+        },
+        {
+          "id": "cabinet-order",
+          "type": "parsons",
+          "layer": 2,
+          "concept": "conditionals",
+          "title": "The cabinet instructions",
+          "prompt": "Place the instructions in order. A level of at least 8 uses the upper drawer. Every other level uses the lower drawer.",
+          "hints": [
+            "A variable needs a value before it can be compared.",
+            "Each print belongs under its own branch heading.",
+            "Read level, then if, upper, else, lower."
+          ],
+          "success": "The reconstructed slip matches the cabinet’s instructions.",
+          "feedback": "Check which lines are indented and where level gets its value.",
+          "lines": [
+            {
+              "id": "upper",
+              "text": "    print(\"upper\")"
+            },
+            {
+              "id": "otherwise",
+              "text": "else:"
+            },
+            {
+              "id": "input",
+              "text": "level = int(input())"
+            },
+            {
+              "id": "lower",
+              "text": "    print(\"lower\")"
+            },
+            {
+              "id": "if",
+              "text": "if level >= 8:"
+            }
+          ],
+          "answer": [
+            "input",
+            "if",
+            "upper",
+            "otherwise",
+            "lower"
+          ],
+          "awards": [
+            "cabinet-slip"
+          ],
+          "requires": [
+            "rounds"
+          ]
+        },
+        {
+          "id": "study-cabinet",
+          "type": "write",
+          "layer": 3,
+          "concept": "conditionals",
+          "title": "The numbered cabinet",
+          "prompt": "Read one level as a number. Print upper when it is 8 or higher. Print middle from 5 through 7. Print lower for anything below 5.",
+          "hints": [
+            "Lay out all three ranges before you write.",
+            "Check the highest threshold in if and the next threshold in elif. Use else for the rest.",
+            "Test level >= 8 first and level >= 5 second."
+          ],
+          "success": "The middle drawer produces a forged seal and a receipt bearing Holt’s name.",
+          "feedback": "Try the exact boundary values.",
+          "starter": "level = int(input())\n",
+          "target": {
+            "mode": "stdout"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "The example in the dossier",
+              "stdin": [
+                "8"
+              ],
+              "expected": "upper",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "stdin": [
+                "7"
+              ],
+              "expected": "middle",
+              "hidden": true
+            },
+            {
+              "id": "sealed-2",
+              "label": "A sealed test",
+              "stdin": [
+                "4"
+              ],
+              "expected": "lower",
+              "hidden": true
+            },
+            {
+              "id": "sealed-3",
+              "label": "A sealed test",
+              "stdin": [
+                "5"
+              ],
+              "expected": "middle",
+              "hidden": true
+            }
+          ],
+          "requires": [
+            "cabinet-slip",
+            "contact-ribbon"
+          ],
+          "awards": [
+            "forged-seal"
+          ]
+        },
+        {
+          "id": "study-cabinet-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "booleans",
+          "title": "A card beside the seal",
+          "prompt": "The card reads backwards, one word at a time. Finish decode so it returns the second word, a space, then the first. For clues A and B, the decoded text is B A.",
+          "hints": [
+            "The words are both text. Swapping the order changes what the card says.",
+            "Join text with +. Put a one-space string between second and first.",
+            "The return line is: return second + \" \" + first."
+          ],
+          "success": "The card now reads THE RULE.",
+          "feedback": "The rehearsal card has not unscrambled. Preserve the single space.",
+          "starter": "def decode(first, second):\n    return first + \" \" + second\n",
+          "target": {
+            "mode": "function",
+            "name": "decode"
+          },
+          "tests": [
+            {
+              "id": "example",
+              "label": "Decode the card",
+              "args": [
+                "RULE",
+                "THE"
+              ],
+              "expected": "THE RULE",
+              "hidden": false
+            },
+            {
+              "id": "sealed-1",
+              "label": "A sealed test",
+              "args": [
+                "YARD",
+                "THE"
+              ],
+              "expected": "THE YARD",
+              "hidden": true
+            }
+          ],
+          "ciphertext": "RULE THE",
+          "awards": [
+            "study-third-card"
+          ]
+        },
+        {
+          "id": "study-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "booleans",
+          "title": "A useful falsehood",
+          "prompt": "Holt was on the stair at lockdown. His receipt paid for a forged seal. The dial only measured a number. What can you fairly accuse him of?",
+          "hints": [
+            "A successful comparison tells us about the stamp number.",
+            "The receipt identifies the person who commissioned the seal.",
+            "Holt purchased a forged seal which could pass the dial."
+          ],
+          "success": "Holt admits buying it. He says a professor wanted to expose who could pass the check. Vale wants to know who paid the professor.",
+          "feedback": "State only what the receipt and the checks establish.",
+          "choices": [
+            {
+              "id": "one",
+              "text": "Holt commissioned a forged seal that could satisfy the dial."
+            },
+            {
+              "id": "two",
+              "text": "The dial proved Bell picked the lock."
+            },
+            {
+              "id": "three",
+              "text": "March must have rewritten the door’s rules."
+            }
+          ],
+          "answer": "one",
+          "requires": [
+            "rounds",
+            "forged-seal",
+            "contact-ribbon",
+            "study-first-card",
+            "study-second-card",
+            "study-third-card"
+          ]
+        }
+      ],
+      "lock": "study-cabinet",
+      "callingCard": {
+        "puzzle": "study-cabinet-card",
+        "title": "A card beside the seal",
+        "message": "Your arithmetic was sound and your conclusion cautious. Whoever next offers you certainty deserves a second question."
+      },
+      "hotspots": [
+        {
+          "id": "night-rounds-spot",
+          "label": "Night rounds",
+          "object": "portrait",
+          "x": 77,
+          "y": 26,
+          "puzzle": "night-rounds"
+        },
+        {
+          "id": "cabinet-order-spot",
+          "label": "Cabinet slip",
+          "object": "desk",
+          "x": 36,
+          "y": 78,
+          "puzzle": "cabinet-order"
+        },
+        {
+          "id": "study-cabinet-spot",
+          "label": "Numbered cabinet",
+          "object": "safe",
+          "x": 67,
+          "y": 63,
+          "puzzle": "study-cabinet"
+        },
+        {
+          "id": "study-accusation-spot",
+          "label": "Present your accusation",
+          "object": "door",
+          "x": 88,
+          "y": 45,
+          "puzzle": "study-accusation"
+        }
+      ]
+    }
+  ],
+  "accusation": "study-accusation",
+  "summary": "Case closed. You translated evidence into booleans and comparisons and followed the first matching branch. Vale files the forged seal beside the recovered ledger."
+}

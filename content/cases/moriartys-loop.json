@@ -1,0 +1,34 @@
+{
+  "id": "moriartys-loop",
+  "number": 7,
+  "status": "draft",
+  "title": "Moriarty’s Loop",
+  "location": "Tower Hill",
+  "introduction": "Moriarty has assembled an evidence file. The final test will open it, and then the Yard must decide what to do with it.",
+  "curriculum": [
+    {
+      "id": "mixed-practice",
+      "title": "Mixed practice",
+      "note": "Lesson material is in preparation."
+    },
+    {
+      "id": "multi-stage-reasoning",
+      "title": "Multi-stage reasoning",
+      "note": "Lesson material is in preparation."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "rooftop-approach",
+      "title": "Rooftop Approach"
+    },
+    {
+      "id": "the-evidence-vault",
+      "title": "The Evidence Vault"
+    },
+    {
+      "id": "the-last-decision",
+      "title": "The Last Decision"
+    }
+  ]
+}
