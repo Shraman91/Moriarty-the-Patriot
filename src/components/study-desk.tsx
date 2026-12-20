@@ -14,7 +14,8 @@ export function StudyDesk() {
   const [language, setLanguage] = useState<Language>("python");
   const [stdin, setStdin] = useState("");
   const [result, setResult] = useState<ExecutionResult>();
-  const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState<"loading" | "running">();
+  const busy = stage !== undefined;
   const currentRun = useRef<AbortController | null>(null);
   const saved = useGame((state) => state.snippets[language]);
   const saveSnippet = useGame((state) => state.saveSnippet);
@@ -27,24 +28,24 @@ export function StudyDesk() {
     if (currentRun.current) return;
     const controller = new AbortController();
     currentRun.current = controller;
-    setBusy(true);
+    setStage("loading");
     setResult(undefined);
     const next = await execute({
       language,
       source,
       target: { mode: "stdout" },
       inputs: [{ args: [], stdin: stdin ? stdin.replaceAll("\r\n", "\n").split("\n") : [] }],
-    }, controller.signal);
+    }, controller.signal, () => setStage("running"));
     if (currentRun.current !== controller) return;
     setResult(next);
-    setBusy(false);
+    setStage(undefined);
     currentRun.current = null;
   }
 
   function stop() {
     currentRun.current?.abort();
     currentRun.current = null;
-    setBusy(false);
+    setStage(undefined);
   }
 
   return (
@@ -68,10 +69,11 @@ export function StudyDesk() {
       </label>
       <section className="study-output" aria-label="Workshop output" aria-live="polite" aria-busy={busy}>
         <h2>Lab report</h2>
-        {busy && <p>Preparing the workshop and running your code…</p>}
+        {stage === "loading" && <p>Preparing the workshop…</p>}
+        {stage === "running" && <p>Running your code…</p>}
         {!busy && !result && <p>Your program’s output will appear here.</p>}
         {result?.status === "timeout" && <p>{timeoutNote}</p>}
-        {result?.status === "unavailable" && <p>{unavailableNote}</p>}
+        {result?.status === "unavailable" && <p>{unavailableNote(language)}</p>}
         {sample?.error && <p><strong>Inspector’s notes.</strong> {inspectorNote(sample.error)}</p>}
         {sample && <pre>{[sample.stdout, sample.stderr, sample.error].filter(Boolean).join("\n") || "The program returned no output."}</pre>}
       </section>

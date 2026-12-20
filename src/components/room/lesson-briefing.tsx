@@ -30,7 +30,7 @@ function Example({ snippet }: { snippet: Snippet }) {
     pending.current = null;
     setBusy(false);
     if (result.status === "timeout") setOutput(timeoutNote);
-    else if (result.status === "unavailable") setOutput(unavailableNote);
+    else if (result.status === "unavailable") setOutput(unavailableNote(snippet.language));
     else {
       const sample = result.samples[0];
       setOutput(sample?.error ? inspectorNote(sample.error) : sample?.stdout || "No output from this example.");

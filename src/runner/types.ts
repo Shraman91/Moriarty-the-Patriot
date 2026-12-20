@@ -19,4 +19,4 @@ export type ExecutionResult =
   | { status: "timeout" }
   | { status: "unavailable"; details?: string };
 
-export type Executor = (execution: Execution, signal?: AbortSignal) => Promise<ExecutionResult>;
+export type Executor = (execution: Execution, signal?: AbortSignal, onStart?: () => void) => Promise<ExecutionResult>;

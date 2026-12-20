@@ -5,6 +5,9 @@ coverage/
 /.npm-cache/
 /.phase-history/
 /public/editor/
+/public/runner/pyodide/
+/test-results/
+/playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 .env*

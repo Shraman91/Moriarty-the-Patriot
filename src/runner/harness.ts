@@ -47,7 +47,7 @@ export async function testCode(puzzle: CodingPuzzle, source: string, runner: Exe
     inputs: tests.map(({ args, stdin }) => ({ args, stdin })),
   }, signal);
   if (result.status !== "complete") {
-    return { status: result.status, passed: false, rows: [], note: result.status === "timeout" ? timeoutNote : unavailableNote };
+    return { status: result.status, passed: false, rows: [], note: result.status === "timeout" ? timeoutNote : unavailableNote(language) };
   }
 
   let hiddenCount = 0;

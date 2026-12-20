@@ -26,4 +26,8 @@ export function inspectorNote(error: string) {
 }
 
 export const timeoutNote = "I stopped the program before the clock ran away with us. Check that your loop has a condition that can become false.";
-export const unavailableNote = "The workshop could not start the code runner. Give it another try once the runtime has loaded.";
+export function unavailableNote(language: "python" | "javascript") {
+  return language === "python"
+    ? "The workshop could not load Python. Check your connection to the runtime and try again. Your draft is still here."
+    : "The workshop could not start JavaScript. Reload the page and try again. Your draft is still here.";
+}

@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "dev": "node scripts/prepare-editor.mjs && next dev",
-    "build": "node scripts/prepare-editor.mjs && next build",
+    "dev": "node scripts/prepare-assets.mjs && next dev",
+    "build": "node scripts/prepare-assets.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "validate:content": "node scripts/validate-content.ts"
   },
   "dependencies": {
@@ -24,6 +27,7 @@
     "zustand": "5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "4.3.0",
     "@types/node": "22.20.5",
     "@types/react": "19.3.0",

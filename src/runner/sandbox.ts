@@ -2,13 +2,13 @@ import type { Execution, ExecutionResult, Executor } from "./types";
 
 export const executionLimitMs = 2_800;
 const startupLimitMs = 25_000;
-const pyodideIndex = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+const cdnIndex = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const sources = new Map<string, Promise<string>>();
 
 function sourceAt(file: string) {
   const existing = sources.get(file);
   if (existing) return existing;
-  const request = fetch(`/runner/${file}.js`).then((response) => {
+  const request = fetch(`/runner/${file}.js`, { signal: AbortSignal.timeout(startupLimitMs) }).then((response) => {
     if (!response.ok) throw new Error("The worker script could not be loaded.");
     return response.text();
   }).catch((error: unknown) => {
@@ -19,13 +19,12 @@ function sourceAt(file: string) {
   return request;
 }
 
-function frameMarkup(nonce: string, python: boolean) {
-  const cdn = python ? pyodideIndex : "";
+function frameMarkup(nonce: string, runtime: string) {
   const csp = [
     "default-src 'none'",
-    `script-src 'nonce-${nonce}' 'unsafe-eval' ${cdn}`.trim(),
+    `script-src 'nonce-${nonce}' 'unsafe-eval' ${runtime}`.trim(),
     "worker-src blob:",
-    `connect-src ${python ? cdn : "'none'"}`,
+    `connect-src ${runtime || "'none'"}`,
     "base-uri 'none'",
     "form-action 'none'",
   ].join("; ");
@@ -38,28 +37,36 @@ function frameMarkup(nonce: string, python: boolean) {
         try {
           url = URL.createObjectURL(new Blob([event.data.source], { type: "text/javascript" }));
           const worker = new Worker(url);
-          port.onmessage = () => {
+          const stop = () => {
             worker.terminate();
+            URL.revokeObjectURL(url);
+          };
+          port.onmessage = () => {
+            stop();
             port.postMessage({ kind: "stopped" });
           };
           worker.addEventListener("error", () => port.postMessage({ kind: "unavailable" }), { once: true });
-          addEventListener("pagehide", () => worker.terminate(), { once: true });
+          addEventListener("pagehide", stop, { once: true });
           worker.postMessage({ index: event.data.index }, [event.ports[1]]);
         } catch {
+          if (url) URL.revokeObjectURL(url);
           port.postMessage({ kind: "unavailable" });
-        } finally {
-          if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
       }, { once: true });
     </script>`;
 }
 
-function communicate(execution: Execution, source: string, signal?: AbortSignal): Promise<ExecutionResult> {
+function communicate(execution: Execution, source: string, signal?: AbortSignal, onStart?: () => void): Promise<ExecutionResult> {
   return new Promise((resolve) => {
     const frame = document.createElement("iframe");
     const relay = new MessageChannel();
     const worker = new MessageChannel();
-    const python = execution.language === "python";
+    const runtime = execution.language === "python"
+      ? process.env.NEXT_PUBLIC_LOCAL_PYODIDE === "1"
+        ? new URL("/runner/pyodide/", window.location.href).href
+        : cdnIndex
+      : "";
+    const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
     let done = false;
     let sent = false;
     let timer = setTimeout(() => finish({ status: "unavailable" }), startupLimitMs);
@@ -90,7 +97,7 @@ function communicate(execution: Execution, source: string, signal?: AbortSignal)
     frame.hidden = true;
     frame.title = "Code execution workshop";
     frame.setAttribute("sandbox", "allow-scripts");
-    frame.srcdoc = frameMarkup(crypto.randomUUID(), python);
+    frame.srcdoc = frameMarkup(nonce, runtime);
 
     relay.port1.onmessage = () => finish({ status: "unavailable" });
     worker.port1.onmessage = ({ data }) => {
@@ -99,6 +106,7 @@ function communicate(execution: Execution, source: string, signal?: AbortSignal)
         clearTimeout(timer);
         timer = setTimeout(() => finish({ status: "timeout" }), executionLimitMs);
         worker.port1.postMessage({ kind: "run", execution });
+        onStart?.();
       } else if (data?.kind === "complete" && sent && Array.isArray(data.samples)) {
         finish({ status: "complete", samples: data.samples });
       } else if (data?.kind === "unavailable") {
@@ -108,7 +116,7 @@ function communicate(execution: Execution, source: string, signal?: AbortSignal)
 
     frame.addEventListener("load", () => {
       frame.contentWindow?.postMessage(
-        { kind: "start-runner", index: python ? pyodideIndex : "", source },
+        { kind: "start-runner", index: runtime, source },
         "*",
         [relay.port2, worker.port2],
       );
@@ -117,10 +125,10 @@ function communicate(execution: Execution, source: string, signal?: AbortSignal)
   });
 }
 
-export const execute: Executor = async (execution, signal) => {
+export const execute: Executor = async (execution, signal, onStart) => {
   try {
     const scripts = await Promise.all([sourceAt("worker"), sourceAt(execution.language)]);
-    return await communicate(execution, `(() => {\n${scripts.join("\n")}\n})();`, signal);
+    return await communicate(execution, `(() => {\n${scripts.join("\n")}\n})();`, signal, onStart);
   } catch (error) {
     return { status: "unavailable", details: error instanceof Error ? error.message : undefined };
   }

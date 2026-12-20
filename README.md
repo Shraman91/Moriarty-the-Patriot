@@ -25,6 +25,19 @@ npm start
 
 The build serves Monaco from local assets in the generated `public/editor` directory. The first Python run downloads the pinned Pyodide runtime. Subsequent runs can use the browser cache. The application has no account or database requirement. [Pyodide worker documentation](https://pyodide.org/en/0.27.7/usage/webworker.html)
 
+### Serve Python from your own deployment
+
+Extract the Pyodide 0.27.7 core release, then set `PYODIDE_DIST` to the directory containing `pyodide.js` before running `npm run dev` or `npm run build`. On PowerShell, use `$env:PYODIDE_DIST = 'C:\path\to\pyodide'`. The asset script checks and copies the five runtime files. The browser then loads Python from the app itself, so the first run works on networks where the CDN is blocked. [Pyodide deployment guide](https://pyodide.org/en/0.27.7/usage/downloading-and-deploying.html)
+
+### Run the browser checks
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+The suite builds and starts the app, plays through The Missing Ledger, and checks that Study recovers after interrupting an infinite loop in both languages. The Python tests need access to the CDN or a local Pyodide distribution. Run `npm run test:e2e -- --grep @javascript` for the JavaScript check or `npm run test:e2e -- --grep @paper` to check the first room's clues without Python.
+
 ## Add a case
 
 Create a JSON file in [content/cases](content/cases) with a unique case ID and case number. Start with one of the draft files or use [The Missing Ledger](content/cases/missing-ledger.json) as a reference for a playable investigation. Run the validator whenever you add a room or a clue dependency. See [CONTRIBUTING](CONTRIBUTING.md) for the fields, puzzle formats, and progression rules.

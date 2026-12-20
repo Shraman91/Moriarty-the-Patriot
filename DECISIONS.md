@@ -53,3 +53,9 @@
 
 - The README covers local setup, gameplay, screenshot capture, and Vercel deployment. The contributor guide explains room progression, JSON puzzle formats, and content checks.
 - Browser route and asset checks returned HTTP 200, and CPython confirmed 40 reference outputs from the two authored cases. Browser end-to-end completion and the worker deadline still need verification on a browser that can start and load Pyodide.
+
+## Browser verification follow-up
+
+- Added a Playwright playthrough for The Missing Ledger and timeout/recovery scenarios for both Study languages. Study distinguishes runtime startup from active code execution, so the deadline can be checked after execution begins.
+- Kept the pinned CDN as the default runtime and added `PYODIDE_DIST` for serving the same release from the application. The build checks the required files, and CORS is exposed only for that public runtime path.
+- Verified in Chromium that the first room enforces clue dependencies, restores focus after closing the dossier, and retains evidence after a reload. The JavaScript timeout check measured visible feedback within three seconds of active execution and confirmed that a subsequent run worked. The Python scenarios reached the runner, but this workspace denied the CDN request. Local asset staging and header configuration passed with fixture files.
