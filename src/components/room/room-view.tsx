@@ -4,22 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, KeyRound, LockKeyhole } from "lucide-react";
 import { AudioToggle } from "@/components/preferences";
-import { emptyProgress, hasSolved, puzzleBlock, roomOpen } from "@/engine/room";
+import { emptyProgress, hasSolved, roomOpen } from "@/engine/room";
 import type { PlayableCase, Room } from "@/engine/schema";
 import { rankFor } from "@/engine/scoring";
 import { useGame } from "@/engine/store";
 import { Dossier } from "./dossier";
 import { Inventory } from "./inventory";
 import { RoomScene } from "./room-scene";
-import { WatsonHelper } from "./watson-helper";
+import { PuzzleDossier } from "./puzzle-dossier";
 import { useGameReady } from "./game-ready";
-
-const blocks = {
-  room: "The previous room’s lock is still closed.",
-  evidence: "You’re missing evidence for this line of inquiry.",
-  layer: "Examine the earlier clues in this room first.",
-  lock: "Open the master lock before examining this.",
-};
 
 export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
   const ready = useGameReady();
@@ -34,7 +27,6 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
   const masterOpen = hasSolved(progress, room.lock);
   const next = file.rooms[file.rooms.findIndex(({ id }) => id === room.id) + 1];
   const rank = rankFor(xp);
-  const barrier = selected && puzzleBlock(file, room, selected, progress);
   const inspect = (id: string) => setExamining({ type: "puzzle", id });
 
   useEffect(() => {
@@ -56,7 +48,7 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
         <p>{room.description}</p>
       </section>
       {!ready ? <p role="status">Opening the case file…</p> : closed ? (
-        <p className="paper-notice"><LockKeyhole size={17} /> {blocks.room}</p>
+        <p className="paper-notice"><LockKeyhole size={17} /> The previous room’s lock is still closed.</p>
       ) : (
         <>
           <div className="play-status">
@@ -78,14 +70,7 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
         </>
       )}
       {selected && (
-        <Dossier title={selected.title} close={() => setExamining(undefined)}>
-          <p>{selected.prompt}</p>
-          {hasSolved(progress, selected.id)
-            ? <p role="status">{selected.success}</p>
-            : barrier
-              ? <p className="room-barrier"><LockKeyhole size={17} /> {blocks[barrier]}</p>
-              : <WatsonHelper file={file} puzzle={selected} />}
-        </Dossier>
+        <PuzzleDossier key={selected.id} file={file} room={room} puzzle={selected} close={() => setExamining(undefined)} />
       )}
       {clue && <Dossier title={clue.title} close={() => setExamining(undefined)}><p>{clue.body}</p></Dossier>}
     </main>

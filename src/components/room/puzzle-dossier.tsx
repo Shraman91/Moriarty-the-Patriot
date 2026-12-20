@@ -1,0 +1,66 @@
+"use client";
+
+import { useState } from "react";
+import { LockKeyhole } from "lucide-react";
+import { emptyProgress, hasSolved, puzzleBlock } from "@/engine/room";
+import type { PaperAnswer } from "@/engine/answers";
+import type { PlayableCase, Puzzle, Room } from "@/engine/schema";
+import { useGame } from "@/engine/store";
+import { playSound } from "@/lib/audio";
+import { PuzzleRenderer } from "@/components/puzzles/puzzle-renderer";
+import { Dossier } from "./dossier";
+import { WatsonHelper } from "./watson-helper";
+
+const blocks = {
+  room: "The previous room’s lock is still closed.",
+  evidence: "You’re missing evidence for this line of inquiry.",
+  layer: "Examine the earlier clues in this room first.",
+  lock: "Open the master lock before examining this.",
+};
+
+export function PuzzleDossier({ file, room, puzzle, close }: {
+  file: PlayableCase;
+  room: Room;
+  puzzle: Puzzle;
+  close: () => void;
+}) {
+  const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
+  const submit = useGame((state) => state.submit);
+  const solved = hasSolved(progress, puzzle.id);
+  const [active] = useState(!solved);
+  const [wrong, setWrong] = useState("");
+  const barrier = puzzleBlock(file, room, puzzle, progress);
+  const attempts = progress.attempted[puzzle.id] ?? 0;
+  const card = room.callingCard.puzzle === puzzle.id;
+
+  function answer(value: PaperAnswer | boolean) {
+    const result = submit(file, puzzle.id, value);
+    if (result === "solved") {
+      setWrong("");
+      playSound("lock");
+    } else if (result === "incorrect") {
+      const reply = puzzle.type === "interrogation" && puzzle.choices.find(({ id }) => id === value);
+      setWrong(reply ? reply.feedback ?? puzzle.feedback : puzzle.feedback);
+    }
+  }
+
+  return (
+    <Dossier title={puzzle.title} close={close}>
+      <p>{puzzle.prompt}</p>
+      {barrier && !solved && <p className="room-barrier"><LockKeyhole size={17} /> {blocks[barrier]}</p>}
+      {active && !barrier && <fieldset disabled={solved} className="challenge-container">
+        <legend className="sr-only">Puzzle answer</legend>
+        <PuzzleRenderer caseId={file.id} puzzle={puzzle} submit={answer} />
+      </fieldset>}
+      {wrong && !solved && <div aria-live="polite"><p className="puzzle-feedback" key={attempts}>{wrong}</p></div>}
+      {solved && (
+        <div role="status" className="puzzle-solved">
+          <p>{puzzle.success}</p>
+          {card && <blockquote className="calling-letter">{room.callingCard.message}<cite>— Professor Moriarty</cite></blockquote>}
+          {puzzle.id === file.accusation && <p>{file.summary}</p>}
+        </div>
+      )}
+      {!solved && !barrier && <WatsonHelper file={file} puzzle={puzzle} />}
+    </Dossier>
+  );
+}

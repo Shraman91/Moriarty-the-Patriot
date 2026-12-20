@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./menu.css";
 @import "./room.css";
+@import "./puzzles.css";
 
 @theme {
   --color-walnut: #0f0c0a;

@@ -6,6 +6,7 @@ import study from "../../content/study.json";
 import type { Language } from "@/engine/schema";
 import { useGame } from "@/engine/store";
 import { execute } from "@/runner/sandbox";
+import { CodeEditor } from "@/components/code-editor";
 import { inspectorNote, timeoutNote, unavailableNote } from "@/runner/notes";
 import type { ExecutionResult } from "@/runner/types";
 
@@ -61,9 +62,7 @@ export function StudyDesk() {
           {busy ? <><Square size={15} /> Stop</> : <><Play size={15} /> Run code</>}
         </button>
       </div>
-      <label className="study-field">Code
-        <textarea value={source} onChange={(event) => saveSnippet(language, event.target.value)} rows={9} spellCheck={false} />
-      </label>
+      <CodeEditor language={language} value={source} onChange={(value) => saveSnippet(language, value)} />
       <label className="study-field">Program input <small>One response per line.</small>
         <textarea value={stdin} onChange={(event) => setStdin(event.target.value)} rows={2} spellCheck={false} />
       </label>

@@ -25,3 +25,8 @@
 
 - Room coordinates use percentage positions over an original SVG scene. The object list mirrors the visual hotspots so rooms remain usable with a keyboard, screen reader, or narrow viewport.
 - The dossier uses the browser's modal dialog for focus trapping and Escape. The Notebook derives its learned concepts from completed puzzles and saves the player's notes separately.
+
+## Phase 5
+
+- The game and Study share a lazy-loaded, locally served Monaco editor with a plain text option. The build copies Monaco's supplied browser distribution into an ignored public directory.
+- Every puzzle uses its case JSON for prompts, answers, hints, and feedback. Fill and ordering puzzles support drag and drop and equivalent button controls.

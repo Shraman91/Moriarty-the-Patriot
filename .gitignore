@@ -4,6 +4,7 @@ node_modules/
 coverage/
 /.npm-cache/
 /.phase-history/
+/public/editor/
 *.tsbuildinfo
 next-env.d.ts
 .env*
