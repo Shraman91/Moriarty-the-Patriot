@@ -59,3 +59,9 @@
 - Added a Playwright playthrough for The Missing Ledger and timeout/recovery scenarios for both Study languages. Study distinguishes runtime startup from active code execution, so the deadline can be checked after execution begins.
 - Kept the pinned CDN as the default runtime and added `PYODIDE_DIST` for serving the same release from the application. The build checks the required files, and CORS is exposed only for that public runtime path.
 - Verified in Chromium that the first room enforces clue dependencies, restores focus after closing the dossier, and retains evidence after a reload. The JavaScript timeout check measured visible feedback within three seconds of active execution and confirmed that a subsequent run worked. The Python scenarios reached the runner, but this workspace denied the CDN request. Local asset staging and header configuration passed with fixture files.
+
+## Local Pyodide verification
+
+- The supplied Pyodide 0.27.7 distribution in `pyodide/` is excluded from source control and project lint and type checks. The app serves copies of the core files when `PYODIDE_DIST` identifies that distribution.
+- A cold Python briefing exceeded the 25-second startup allowance despite all runtime files loading. Python now has up to 60 seconds to initialize. Learner code has a separate 2.8-second execution deadline.
+- All four Chromium tests passed with the local distribution. The Missing Ledger playthrough covered all three rooms, the final accusation, and resume after reload. The Study tests verified the timeout and a successful follow-up run in both Python and JavaScript.

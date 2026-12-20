@@ -6,6 +6,7 @@ coverage/
 /.phase-history/
 /public/editor/
 /public/runner/pyodide/
+/pyodide/
 /test-results/
 /playwright-report/
 *.tsbuildinfo

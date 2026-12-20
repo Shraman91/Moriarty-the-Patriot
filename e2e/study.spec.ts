@@ -25,7 +25,7 @@ for (const language of ["JavaScript", "Python"] as const) {
     });
     await code.fill(language === "Python" ? "while True:\n    pass" : "while (true) {}");
     await run.click();
-    await expect(executing.or(unavailable)).toBeVisible({ timeout: 30_000 });
+    await expect(executing.or(unavailable)).toBeVisible({ timeout: 70_000 });
     await expect(unavailable, "The browser should load the language runtime").toBeHidden({ timeout: 500 });
     await expect(output.getByText(/I stopped the program/)).toBeVisible({ timeout: 8_000 });
     const executionMs = Number(await output.getAttribute("data-execution-ms"));
@@ -34,6 +34,6 @@ for (const language of ["JavaScript", "Python"] as const) {
 
     await code.fill(language === "Python" ? "print('Back on the case')" : "console.log('Back on the case')");
     await run.click();
-    await expect(output.getByText("Back on the case")).toBeVisible({ timeout: 30_000 });
+    await expect(output.getByText("Back on the case")).toBeVisible({ timeout: 70_000 });
   });
 }

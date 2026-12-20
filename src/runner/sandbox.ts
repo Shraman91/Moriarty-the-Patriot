@@ -2,6 +2,7 @@ import type { Execution, ExecutionResult, Executor } from "./types";
 
 export const executionLimitMs = 2_800;
 const startupLimitMs = 25_000;
+const pythonStartupLimitMs = 60_000;
 const cdnIndex = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const sources = new Map<string, Promise<string>>();
 
@@ -69,7 +70,7 @@ function communicate(execution: Execution, source: string, signal?: AbortSignal,
     const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
     let done = false;
     let sent = false;
-    let timer = setTimeout(() => finish({ status: "unavailable" }), startupLimitMs);
+    let timer = setTimeout(() => finish({ status: "unavailable" }), runtime ? pythonStartupLimitMs : startupLimitMs);
 
     function finish(result: ExecutionResult) {
       if (done) return;

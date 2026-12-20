@@ -13,7 +13,10 @@ async function runTests(dossier: Locator, source: string) {
   await dossier.getByLabel("Plain text editor").check();
   await dossier.getByRole("textbox", { name: "Your code" }).fill(source);
   await dossier.getByRole("button", { name: "Run tests" }).click();
-  await expect(dossier.getByText(/^Passed · Sealed test/).first()).toBeVisible({ timeout: 35_000 });
+  const report = dossier.getByRole("region", { name: "Lab report" });
+  await expect(report).toBeVisible({ timeout: 70_000 });
+  await expect(report.getByText(/^Passed · Sealed test/).first()).toBeVisible({ timeout: 1000 });
+  await expect(report.getByText(/^Needs work/)).toHaveCount(0);
 }
 
 async function readCard(page: Page, label: string) {
@@ -52,13 +55,14 @@ test("@paper the first clues respect their locks and survive a reload", async ({
 });
 
 test("@python a new investigator solves The Missing Ledger", async ({ page }) => {
+  test.setTimeout(300_000);
   await page.goto("/");
   await page.getByRole("link", { name: "New Investigation" }).click();
   const dossier = page.getByRole("dialog");
   await dossier.getByRole("button", { name: "Run example" }).first().click();
   const step = dossier.getByText("A17", { exact: true });
   const unavailable = dossier.getByText(/The workshop could not load Python/);
-  await expect(step.or(unavailable)).toBeVisible({ timeout: 35_000 });
+  await expect(step.or(unavailable)).toBeVisible({ timeout: 70_000 });
   await expect(step, "The briefing should run its Python example").toBeVisible({ timeout: 500 });
   await dossier.getByRole("button", { name: "Begin examining the room" }).click();
 
