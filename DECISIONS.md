@@ -48,3 +48,8 @@
 - Added a skip link, explicit modal focus and restoration, route loading and recovery, door and dossier animations, and gentle incorrect-answer feedback. The operating system or the player's setting can reduce motion.
 - Checked 13 defined foreground/background pairs on the title, controls, paper, feedback, and editors. They ranged from 6.46:1 to 15.80:1 against the [WCAG 2.2 minimum contrast criteria](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Browser interaction and assistive-technology testing are still pending.
 - The case engine supports choosing an authored ending after the accusation. The finale remains a draft and has no playable ending yet.
+
+## Phase 9
+
+- The README covers local setup, gameplay, screenshot capture, and Vercel deployment. The contributor guide explains room progression, JSON puzzle formats, and content checks.
+- Browser route and asset checks returned HTTP 200, and CPython confirmed 40 reference outputs from the two authored cases. Browser end-to-end completion and the worker deadline still need verification on a browser that can start and load Pyodide.
