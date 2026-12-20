@@ -1,3 +1,14 @@
+import { WindowRain } from "./window-rain";
+
+const puddles = [
+  { x: 597, y: 726, radius: 23, delay: -0.6 },
+  { x: 680, y: 759, radius: 30, delay: -1.75 },
+  { x: 554, y: 771, radius: 34, delay: -2.3 },
+  { x: 633, y: 813, radius: 38, delay: -3.1 },
+  { x: 739, y: 862, radius: 45, delay: -0.2 },
+  { x: 502, y: 889, radius: 37, delay: -2.8 },
+];
+
 export function LondonScene() {
   return (
     <div className="london-scene" aria-hidden="true">
@@ -22,9 +33,6 @@ export function LondonScene() {
           <pattern id="alley-bricks" width="66" height="30" patternUnits="userSpaceOnUse">
             <path d="M0 0H66M0 15H66M20 0V15M50 15V30" fill="none" stroke="#828279" strokeOpacity=".23" />
           </pattern>
-          <pattern id="alley-rain" width="112" height="116" patternUnits="userSpaceOnUse">
-            <path d="m12 0-6 22m48 12-9 31m47 5-10 34m-55-24-6 20m83-92-4 16" stroke="#d0d6cc" strokeWidth="1" opacity=".32" />
-          </pattern>
           <filter id="alley-soft"><feGaussianBlur stdDeviation="9" /></filter>
           <filter id="alley-grain"><feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch" /></filter>
         </defs>
@@ -46,11 +54,22 @@ export function LondonScene() {
         <g fill="none" stroke="#8e8270" opacity=".28">
           <path d="m403 615 129 1m-169 19 196 2m-230 22 266 3m-315 26 353 4m-408 35 456 4m-537 44 589 4M89 827l713 10M23 908l864 15m-461-335L255 980m185-391-62 391m85-391 48 391m-27-391 189 391" />
         </g>
-        <ellipse cx="474" cy="580" rx="405" ry="144" fill="url(#alley-fog)" opacity=".75" />
-        <ellipse cx="639" cy="747" rx="214" ry="71" fill="url(#alley-lamp)" opacity=".48" />
-        <g fill="none" strokeLinecap="round">
-          <path d="m547 718 111 1m-133 18 202 3m-185 15 74 2m-27 21 135 4m-172 33 121 4m-79 29 114 3m-81 39 152 7" stroke="#d49a59" opacity=".43" strokeWidth="4" filter="url(#alley-soft)" />
-          <path d="m559 739 55 1m52 2 30 1m-117 32 94 3m-55 34 50 2m-30 29 62 2m-29 30 87 7" stroke="#efb468" opacity=".25" />
+        <ellipse className="alley-mist" cx="474" cy="580" rx="405" ry="144" fill="url(#alley-fog)" />
+        <ellipse className="alley-mist alley-mist--low" cx="700" cy="661" rx="315" ry="76" fill="url(#alley-fog)" />
+        <g className="alley-reflection">
+          <ellipse cx="639" cy="747" rx="214" ry="71" fill="url(#alley-lamp)" opacity=".48" />
+          <g fill="none" strokeLinecap="round">
+            <path d="m547 718 111 1m-133 18 202 3m-185 15 74 2m-27 21 135 4m-172 33 121 4m-79 29 114 3m-81 39 152 7" stroke="#d49a59" opacity=".43" strokeWidth="4" filter="url(#alley-soft)" />
+            <path d="m559 739 55 1m52 2 30 1m-117 32 94 3m-55 34 50 2m-30 29 62 2m-29 30 87 7" stroke="#efb468" opacity=".3" />
+          </g>
+        </g>
+        <g fill="none" stroke="#e2b982" strokeWidth="1.4">
+          {puddles.map(({ x, y, radius, delay }) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <ellipse className="alley-ripple" rx={radius} ry={radius * 0.13} style={{ animationDelay: `${delay}s` }} />
+              <ellipse className="alley-ripple" rx={radius * 0.7} ry={radius * 0.09} style={{ animationDelay: `${delay + 0.28}s` }} />
+            </g>
+          ))}
         </g>
         <g className="lamp-halo">
           <ellipse cx="673" cy="322" rx="210" ry="255" fill="url(#alley-lamp)" />
@@ -64,7 +83,7 @@ export function LondonScene() {
           <path d="M674 303v54m-11-54 4 54m18-54-4 54m-9-80v-14" fill="none" strokeWidth="3" />
           <path d="M673 382v310" fill="none" stroke="#ba8040" strokeWidth="2" opacity=".7" />
         </g>
-        <path fill="#fff1c4" opacity=".9" d="M668 310h5v40h-4zM676 310h8l-4 40h-4z" />
+        <path className="alley-lamp-glass" fill="#fff1c4" d="M668 310h5v40h-4zM676 310h8l-4 40h-4z" />
         <ellipse cx="557" cy="817" rx="104" ry="17" fill="#0a0c0d" opacity=".8" filter="url(#alley-soft)" />
         <g fill="url(#alley-coat)" stroke="#101011" strokeWidth="3" strokeLinejoin="round">
           <path d="M523 657 576 659l-1 77 12 63 19 12-2 8-38-3-15-66-5-63-9 70-9 55-38 4-5-7 22-10 4-51z" />
@@ -74,10 +93,9 @@ export function LondonScene() {
         </g>
         <path d="m527 504 10 39 14 17 13-43 13 8-12 29-14 12-8 141m53-101 4 30 13 23m-94-137-15 30 13 21-12 54m43-194 19-4m-42-40q23-9 47-4" fill="none" stroke="#8b694b" strokeWidth="2" opacity=".53" />
         <path d="m614 653 9 137q0 12-10 14" fill="none" stroke="#252019" strokeWidth="5" />
-        <path fill="url(#alley-rain)" d="M0 0h900v980H0z" />
         <path fill="#a49a85" filter="url(#alley-grain)" opacity=".15" d="M0 0h900v980H0z" style={{ mixBlendMode: "soft-light" }} />
       </svg>
-      <div className="window-rain" />
+      <WindowRain />
     </div>
   );
 }

@@ -65,3 +65,7 @@
 - The supplied Pyodide 0.27.7 distribution in `pyodide/` is excluded from source control and project lint and type checks. The app serves copies of the core files when `PYODIDE_DIST` identifies that distribution.
 - A cold Python briefing exceeded the 25-second startup allowance despite all runtime files loading. Python now has up to 60 seconds to initialize. Learner code has a separate 2.8-second execution deadline.
 - All four Chromium tests passed with the local distribution. The Missing Ledger playthrough covered all three rooms, the final accusation, and resume after reload. The Study tests verified the timeout and a successful follow-up run in both Python and JavaScript.
+
+## Title screen animation
+
+- The London scene uses two independently timed layers of falling rain and a slower layer of droplets that slide down the glass. Fog, gaslight, and puddle rings animate with CSS. Reduced-motion settings keep the water on the pane still and hide the falling streaks.
