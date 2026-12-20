@@ -6,6 +6,7 @@ const toggles = [
   { key: "sound", title: "Soundscape", description: "Rain at the window and the steady tick of a clock." },
   { key: "reducedMotion", title: "Reduce motion", description: "Keep rain, flicker, and other animated effects still." },
   { key: "dyslexiaFont", title: "Reading font", description: "Use a plain, wider-spaced typeface for menus and case notes." },
+  { key: "timer", title: "Room timer", description: "Time each master lock and save your personal best on this device." },
 ] as const;
 
 export function SettingsPanel() {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { emptyProgress, hasSolved, puzzleBlock } from "@/engine/room";
-import type { PaperAnswer } from "@/engine/answers";
+import { checkAnswer, isCodingPuzzle, type PaperAnswer } from "@/engine/answers";
 import type { PlayableCase, Puzzle, Room } from "@/engine/schema";
 import { useGame } from "@/engine/store";
 import { playSound } from "@/lib/audio";
@@ -18,15 +18,18 @@ const blocks = {
   lock: "Open the master lock before examining this.",
 };
 
-export function PuzzleDossier({ file, room, puzzle, close }: {
+export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLock }: {
   file: PlayableCase;
   room: Room;
   puzzle: Puzzle;
   close: () => void;
+  practice: boolean;
+  onReplayLock: () => void;
 }) {
   const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
   const submit = useGame((state) => state.submit);
-  const solved = hasSolved(progress, puzzle.id);
+  const [practiceSolved, setPracticeSolved] = useState(false);
+  const solved = practice ? practiceSolved : hasSolved(progress, puzzle.id);
   const [active] = useState(!solved);
   const [wrong, setWrong] = useState("");
   const barrier = puzzleBlock(file, room, puzzle, progress);
@@ -34,10 +37,15 @@ export function PuzzleDossier({ file, room, puzzle, close }: {
   const card = room.callingCard.puzzle === puzzle.id;
 
   function answer(value: PaperAnswer | boolean) {
-    const result = submit(file, puzzle.id, value);
+    const correct = isCodingPuzzle(puzzle) ? value === true : typeof value !== "boolean" && checkAnswer(puzzle, value);
+    const result = practice ? (correct ? "solved" : "incorrect") : submit(file, puzzle.id, value);
     if (result === "solved") {
       setWrong("");
       playSound("lock");
+      if (practice) {
+        setPracticeSolved(true);
+        if (puzzle.id === room.lock) onReplayLock();
+      }
     } else if (result === "incorrect") {
       const reply = puzzle.type === "interrogation" && puzzle.choices.find(({ id }) => id === value);
       setWrong(reply ? reply.feedback ?? puzzle.feedback : puzzle.feedback);
@@ -60,7 +68,7 @@ export function PuzzleDossier({ file, room, puzzle, close }: {
           {puzzle.id === file.accusation && <p>{file.summary}</p>}
         </div>
       )}
-      {!solved && !barrier && <WatsonHelper file={file} puzzle={puzzle} />}
+      {!solved && !barrier && !practice && <WatsonHelper file={file} puzzle={puzzle} />}
     </Dossier>
   );
 }

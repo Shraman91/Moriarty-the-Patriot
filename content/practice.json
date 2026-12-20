@@ -1,0 +1,168 @@
+{
+  "daily": [
+    {
+      "caseId": "missing-ledger",
+      "puzzle": {
+        "id": "receipt-sum",
+        "type": "trace",
+        "layer": 2,
+        "concept": "data-types",
+        "title": "The double receipt",
+        "prompt": "What does the register print on its two lines?",
+        "hints": [
+          "Look for the quotation marks.",
+          "Text joins. Numbers add.",
+          "The first line is 21. The second is 3."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "print(\"2\" + \"1\")\nprint(2 + 1)",
+        "answer": "21\n3"
+      }
+    },
+    {
+      "caseId": "locked-study",
+      "puzzle": {
+        "id": "odd-hours",
+        "type": "trace",
+        "layer": 2,
+        "concept": "comparisons",
+        "title": "The night rota",
+        "prompt": "Read the two checks on the watch rota. What do they print?",
+        "hints": [
+          "Both comparisons use the same numbers.",
+          ">= includes equality. < is strictly less.",
+          "The first line is True. The second is False."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "print(7 >= 7)\nprint(7 < 7)",
+        "answer": "True\nFalse"
+      }
+    },
+    {
+      "caseId": "missing-ledger",
+      "puzzle": {
+        "id": "daily-register",
+        "type": "trace",
+        "layer": 2,
+        "concept": "printing",
+        "title": "Reopen the print register",
+        "prompt": "Which line prints the value and which prints the name as text?",
+        "hints": [
+          "On the assignment line, label becomes ledger.",
+          "When print reads a name, it uses the stored value. When print reads quoted text, it uses that text.",
+          "Enter ledger and label on separate lines."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "label = \"ledger\"\nprint(label)\nprint(\"label\")",
+        "answer": "ledger\nlabel"
+      }
+    },
+    {
+      "caseId": "locked-study",
+      "puzzle": {
+        "id": "daily-contacts",
+        "type": "trace",
+        "layer": 2,
+        "concept": "conditionals",
+        "title": "Recheck the contact order",
+        "prompt": "Six would satisfy two checks. What does the program print?",
+        "hints": [
+          "Follow the checks from top to bottom.",
+          "Only the first matching branch executes.",
+          "The output is first."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "seal = 6\nif seal >= 5:\n    print(\"first\")\nelif seal == 6:\n    print(\"second\")",
+        "answer": "first"
+      }
+    }
+  ],
+  "cold": [
+    {
+      "caseId": "missing-ledger",
+      "puzzle": {
+        "id": "cold-revenue-tray",
+        "type": "trace",
+        "layer": 2,
+        "concept": "variables",
+        "title": "The tray inspector’s remix",
+        "prompt": "The parcel label is changed after the amount calculation. Predict the final printed line.",
+        "hints": [
+          "A name may get a new value without changing an earlier calculation.",
+          "amount is already 6 before mark becomes the text 20.",
+          "print separates the two values with one space. Enter 20 6."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "mark = \"2\"\namount = int(mark) + 4\nmark = mark + \"0\"\nprint(mark, amount)",
+        "answer": "20 6"
+      }
+    },
+    {
+      "caseId": "locked-study",
+      "puzzle": {
+        "id": "cold-pressure-dial",
+        "type": "trace",
+        "layer": 2,
+        "concept": "conditionals",
+        "title": "The dial with three limits",
+        "prompt": "March moved two contacts. Trace the new checks and predict the colour.",
+        "hints": [
+          "Try the first condition, then move down.",
+          "The first condition fails. Seven meets both of the second condition’s limits.",
+          "The elif branch prints brass."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "level = 7\nif level >= 9:\n    print(\"red\")\nelif level >= 7 and level <= 8:\n    print(\"brass\")\nelse:\n    print(\"grey\")",
+        "answer": "brass"
+      }
+    }
+  ],
+  "review": [
+    {
+      "caseId": "missing-ledger",
+      "puzzle": {
+        "id": "review-printing",
+        "type": "trace",
+        "layer": 2,
+        "concept": "printing",
+        "title": "Reopen the print register",
+        "prompt": "Which line prints the value and which prints the name as text?",
+        "hints": [
+          "On the assignment line, label becomes ledger.",
+          "When print reads a name, it uses the stored value. When print reads quoted text, it uses that text.",
+          "Enter ledger and label on separate lines."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "label = \"ledger\"\nprint(label)\nprint(\"label\")",
+        "answer": "ledger\nlabel"
+      }
+    },
+    {
+      "caseId": "locked-study",
+      "puzzle": {
+        "id": "review-branch",
+        "type": "trace",
+        "layer": 2,
+        "concept": "conditionals",
+        "title": "Recheck the contact order",
+        "prompt": "Six would satisfy two checks. What does the program print?",
+        "hints": [
+          "Follow the checks from top to bottom.",
+          "Only the first matching branch executes.",
+          "The output is first."
+        ],
+        "success": "Watson.js files your answer with a flourish.",
+        "feedback": "Read each instruction in order. Trace the values before trying again.",
+        "snippet": "seal = 6\nif seal >= 5:\n    print(\"first\")\nelif seal == 6:\n    print(\"second\")",
+        "answer": "first"
+      }
+    }
+  ]
+}

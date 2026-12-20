@@ -36,3 +36,9 @@
 - The first two files are playable. Each has a lesson briefing, three rooms, a separate accusation, and a calling card for every room. The master lock opens the next room, and the final accusation requires the evidence from all three cards.
 - Calling cards have a supplied function signature and ask beginners to rearrange words using text operations. Case 4 introduces functions formally.
 - New Investigation opens Case 1 without deleting progress. Cases 3–7 are marked as drafts in the case list.
+
+## Phase 7
+
+- The Case Board derives relationships from evidence links in JSON. Players can drag pins or move them with arrow keys. Their placements are local saves.
+- A Daily Case depends on the browser's local calendar date. Cold Cases are remixed room challenges, and spaced review starts two days after the first successful exercise on a concept with a three-day interval between reviews.
+- Replaying a solved room leaves its investigation score and evidence intact. The optional timer records the shortest successful master-lock attempt, including replay attempts.

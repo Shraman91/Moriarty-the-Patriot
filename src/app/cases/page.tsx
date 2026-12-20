@@ -6,7 +6,12 @@ export default async function CasesPage() {
   const files = await loadCaseFiles();
   return (
     <PageShell label="Scotland Yard records" title="Case Files">
-      <div className="grid gap-4">
+      <nav className="object-index case-file-links" aria-label="Case tools">
+        <Link className="small-brass" href="/board">Case Board</Link>
+        <Link className="small-brass" href="/notebook">Notebook</Link>
+        <Link className="small-brass" href="/progress">Progress and Daily Case</Link>
+      </nav>
+      <div className="case-files-grid">
         {files.map((file) => (
           <article className="paper-notice" key={file.id}>
             <small>{file.location}</small>

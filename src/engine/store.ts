@@ -15,6 +15,9 @@ type Save = {
   notebook: string;
   briefed: string[];
   snippets: Record<string, string>;
+  pins: Record<string, { x: number; y: number }>;
+  challenges: Record<string, number>;
+  bestTimes: Record<string, number>;
 };
 
 type ActionResult = "solved" | "incorrect" | "blocked";
@@ -25,6 +28,9 @@ type GameStore = Save & {
   writeNote: (notebook: string) => void;
   readBriefing: (caseId: string) => void;
   saveSnippet: (key: string, code: string) => void;
+  movePin: (key: string, position: { x: number; y: number }) => void;
+  finishChallenge: (key: string, xp: number) => void;
+  recordTime: (key: string, elapsed: number) => void;
 };
 
 const newSave: Save = {
@@ -36,6 +42,9 @@ const newSave: Save = {
   notebook: "",
   briefed: [],
   snippets: {},
+  pins: {},
+  challenges: {},
+  bestTimes: {},
 };
 
 export const useGame = create<GameStore>()(
@@ -89,12 +98,24 @@ export const useGame = create<GameStore>()(
     writeNote: (notebook) => set({ notebook }),
     readBriefing: (caseId) => set((state) => ({ briefed: [...new Set([...state.briefed, caseId])] })),
     saveSnippet: (key, code) => set((state) => ({ snippets: { ...state.snippets, [key]: code } })),
+    movePin: (key, position) => set((state) => ({ pins: { ...state.pins, [key]: position } })),
+    finishChallenge: (key, xp) => set((state) => {
+      const now = Date.now();
+      const previous = state.challenges[key];
+      const repeated = previous !== undefined && (!key.startsWith("review/") || now < previous + 3 * 86_400_000);
+      return repeated ? state : { challenges: { ...state.challenges, [key]: now }, xp: state.xp + xp };
+    }),
+    recordTime: (key, elapsed) => set((state) => {
+      const previous = state.bestTimes[key];
+      if (!Number.isFinite(elapsed) || elapsed <= 0 || previous !== undefined && previous <= elapsed) return state;
+      return { bestTimes: { ...state.bestTimes, [key]: elapsed } };
+    }),
   }), {
     name: "moriarty-investigation",
     version: 1,
     storage: createJSONStorage(() => localGamePersistence),
     skipHydration: true,
-    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets }) =>
-      ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets }),
+    partialize: ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes }) =>
+      ({ cases, xp, insight, streak, lastRoom, notebook, briefed, snippets, pins, challenges, bestTimes }),
   }),
 );
