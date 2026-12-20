@@ -1,0 +1,62 @@
+.menu-screen { isolation: isolate; position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; padding: clamp(1.65rem, 4.25vw, 4rem) clamp(1.65rem, 6.5vw, 7.6rem) clamp(1.7rem, 3vw, 3.2rem); background: #100d0b; }
+.london-scene { position: absolute; z-index: -3; inset: 0 0 0 33%; overflow: hidden; }
+.london-art { width: 100%; height: 100%; }
+.menu-shade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, #100d0b 18%, #100d0b 34%, #100d0bea 43%, #100d0b65 56%, transparent 73%), linear-gradient(0deg, #0e0b09 0%, transparent 22%, transparent 82%, #0e0b0970 100%); }
+.menu-frame { position: absolute; z-index: -1; inset: clamp(.55rem, 1.65vw, 1.55rem); border: 1px solid #ba95534a; pointer-events: none; }
+.menu-frame i { position: absolute; width: 1rem; height: 1rem; border-color: #b39760; border-style: solid; border-width: 0; }
+.menu-frame i:nth-child(1) { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.menu-frame i:nth-child(2) { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+.menu-frame i:nth-child(3) { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+.menu-frame i:nth-child(4) { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+.menu-header, .menu-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .8rem; color: #dfc597; font: 600 .86rem/1 var(--font-display); letter-spacing: .2em; }
+.wordmark small { display: block; margin-top: .45rem; color: var(--muted); font: .57rem/1.1 var(--font-code); letter-spacing: .13em; }
+.crest { display: grid; place-items: center; height: 40px; width: 40px; border: 1px solid #9b7642; border-radius: 50%; box-shadow: inset 0 0 0 3px #100d0b, inset 0 0 0 4px #684c2a; color: #e0b570; }
+.sound-button { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .8rem; border: 1px solid #80613a; color: #ecd7b3; background: #100d0bdd; font: .73rem/1 var(--font-typewriter); white-space: nowrap; }
+.sound-button b { color: #d4ae70; font-weight: normal; }
+.sound-button:hover { background: #39291b; }
+.menu-body { display: flex; align-items: center; flex: 1; padding: clamp(2.8rem, 7vh, 5.5rem) 0; }
+.menu-content { width: min(100%, 840px); }
+.title-kicker { display: flex; align-items: center; gap: .65rem; color: #e7bc79; font: clamp(.61rem, 1.2vw, .72rem)/1.3 var(--font-code); letter-spacing: .22em; text-transform: uppercase; }
+.title-kicker span { display: inline-block; width: 26px; height: 1px; background: #b08d3c; }
+.game-title { margin: .8rem 0 0 -.065em; color: var(--cream); font: 650 clamp(4.7rem, 9.15vw, 9rem)/.89 var(--font-display); letter-spacing: -.064em; text-shadow: 0 7px 25px #0007; }
+.game-title span, .game-title em { display: block; width: max-content; max-width: 100%; animation: write-title .75s steps(12, end) both; }
+.game-title em { padding: .04em .14em .16em .04em; margin-top: .03em; color: var(--stamped-ink); font-size: .73em; font-weight: 530; font-style: italic; letter-spacing: -.085em; animation-delay: .38s; text-shadow: 2px 3px #6b1e1e99, 0 6px 25px #000b; }
+.tagline { margin: .95rem 0 1.7rem; color: #e4cfaa; font: italic clamp(1.1rem, 2vw, 1.53rem)/1.35 var(--font-print); }
+.menu-actions { display: grid; gap: .65rem; width: min(100%, 410px); }
+.brass-primary, .continue-button { display: flex; align-items: center; gap: .75rem; min-height: 53px; padding: .6rem .85rem; font: .95rem/1.2 var(--font-typewriter); }
+.brass-primary { color: #241707; background: linear-gradient(172deg, #e8c78a, #c69c53); border: 1px solid #f0d69f; box-shadow: inset 0 0 0 2px #ae8243, 0 6px 18px #0007; }
+.brass-primary:hover { background: #efd196; }
+.brass-primary span { flex: 1; }
+.continue-button { color: #b9a68b; border: 1px solid #79613d; background: #211914c7; text-align: left; }
+.continue-button small { margin-left: auto; font-family: var(--font-code); font-size: .62rem; color: #c1b095; }
+.secondary-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+.secondary-menu a { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; border: 1px solid #957247; background: #2a2119d9; color: #ebd8b7; font: .72rem/1.2 var(--font-typewriter); white-space: nowrap; transition: background .2s, border-color .2s; }
+.secondary-menu a:hover { background: #44321e; border-color: #deb46d; }
+.secondary-menu svg { color: #dbb474; flex-shrink: 0; }
+.menu-footer { color: #c9b99b; font: .65rem/1.4 var(--font-code); letter-spacing: .12em; }
+.menu-footer span { display: flex; align-items: center; gap: .45rem; }
+.menu-footer svg { color: #d3a864; flex-shrink: 0; }
+.lamp-halo { animation: flicker 5.2s infinite alternate; }
+.window-rain { position: absolute; inset: -150px -32px; opacity: .34; background: repeating-linear-gradient(107deg, transparent 0 54px, #c5d4cf45 55px, transparent 56px 91px); mask-image: repeating-linear-gradient(0deg, transparent 0 39px, #000 69px, transparent 132px); animation: falling-rain .8s linear infinite; }
+
+@keyframes falling-rain { to { transform: translate(-40.4px, 132px); } }
+@keyframes flicker { 0%, 63%, 69%, 81%, 100% { opacity: .92; } 66%, 73% { opacity: .69; } }
+@keyframes write-title { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -12% 0 -10%); } }
+
+@media (max-width: 800px) {
+  .london-scene { inset: 0 0 0 17%; }
+  .london-art { width: 130%; margin-left: -25%; }
+  .menu-shade { background: linear-gradient(90deg, #100d0b 0%, #100d0bdc 31%, #100d0b70 68%, #100d0b39), linear-gradient(0deg, #100d0b 0%, transparent 32%); }
+}
+@media (max-width: 480px) {
+  .london-scene { inset: 0; }
+  .london-art { width: 155%; margin-left: -46%; }
+  .menu-shade { background: linear-gradient(90deg, #100d0be6 0%, #100d0bb3 50%, #100d0b4a), linear-gradient(0deg, #100d0b 0%, transparent 50%); }
+  .menu-footer { font-size: .56rem; letter-spacing: .05em; }
+  .menu-footer .location { text-align: right; }
+  .menu-footer .location svg { display: none; }
+  .game-title { font-size: clamp(3.1rem, 16vw, 4.75rem); }
+  .secondary-menu a { gap: .28rem; font-size: .63rem; }
+  .secondary-menu svg { width: 13px; }
+}
