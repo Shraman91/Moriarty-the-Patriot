@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Play, Square } from "lucide-react";
+import study from "../../content/study.json";
+import type { Language } from "@/engine/schema";
+import { useGame } from "@/engine/store";
+import { execute } from "@/runner/sandbox";
+import { inspectorNote, timeoutNote, unavailableNote } from "@/runner/notes";
+import type { ExecutionResult } from "@/runner/types";
+
+export function StudyDesk() {
+  const [language, setLanguage] = useState<Language>("python");
+  const [stdin, setStdin] = useState("");
+  const [result, setResult] = useState<ExecutionResult>();
+  const [busy, setBusy] = useState(false);
+  const currentRun = useRef<AbortController | null>(null);
+  const saved = useGame((state) => state.snippets[language]);
+  const saveSnippet = useGame((state) => state.saveSnippet);
+  const source = saved ?? study[language];
+  const sample = result?.status === "complete" ? result.samples[0] : undefined;
+
+  useEffect(() => () => currentRun.current?.abort(), []);
+
+  async function run() {
+    if (currentRun.current) return;
+    const controller = new AbortController();
+    currentRun.current = controller;
+    setBusy(true);
+    setResult(undefined);
+    const next = await execute({
+      language,
+      source,
+      target: { mode: "stdout" },
+      inputs: [{ args: [], stdin: stdin ? stdin.replaceAll("\r\n", "\n").split("\n") : [] }],
+    }, controller.signal);
+    if (currentRun.current !== controller) return;
+    setResult(next);
+    setBusy(false);
+    currentRun.current = null;
+  }
+
+  function stop() {
+    currentRun.current?.abort();
+    currentRun.current = null;
+    setBusy(false);
+  }
+
+  return (
+    <section className="study-desk">
+      <p>{study.intro}</p>
+      <div className="study-toolbar">
+        <label>Language <select value={language} disabled={busy} onChange={(event) => {
+          setLanguage(event.target.value === "javascript" ? "javascript" : "python");
+          setResult(undefined);
+        }}>
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+        </select></label>
+        <button type="button" className="brass-primary" onClick={busy ? stop : run}>
+          {busy ? <><Square size={15} /> Stop</> : <><Play size={15} /> Run code</>}
+        </button>
+      </div>
+      <label className="study-field">Code
+        <textarea value={source} onChange={(event) => saveSnippet(language, event.target.value)} rows={9} spellCheck={false} />
+      </label>
+      <label className="study-field">Program input <small>One response per line.</small>
+        <textarea value={stdin} onChange={(event) => setStdin(event.target.value)} rows={2} spellCheck={false} />
+      </label>
+      <section className="study-output" aria-label="Workshop output" aria-live="polite" aria-busy={busy}>
+        <h2>Lab report</h2>
+        {busy && <p>Preparing the workshop and running your code…</p>}
+        {!busy && !result && <p>Your program’s output will appear here.</p>}
+        {result?.status === "timeout" && <p>{timeoutNote}</p>}
+        {result?.status === "unavailable" && <p>{unavailableNote}</p>}
+        {sample?.error && <p><strong>Inspector’s notes.</strong> {inspectorNote(sample.error)}</p>}
+        {sample && <pre>{[sample.stdout, sample.stderr, sample.error].filter(Boolean).join("\n") || "The program returned no output."}</pre>}
+      </section>
+    </section>
+  );
+}

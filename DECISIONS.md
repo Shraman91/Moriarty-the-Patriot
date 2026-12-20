@@ -14,3 +14,9 @@
 - JSON case files can be drafts or playable investigations. A playable case must supply complete rooms and a separate accusation puzzle. Drafts appear as pending in Case Files.
 - The validator and game share their progression rules. To check reachability, the validator repeatedly awards clues from newly eligible puzzles and verifies that every room and puzzle can be reached.
 - Unlocks, Insight, XP, and notes persist behind the browser storage adapter. Scoring happens once per puzzle, and incorrect submissions leave collected clues in place.
+
+## Phase 3
+
+- Study uses the same executor as the puzzle harness. It saves one draft per language in local storage and currently uses a plain text editor.
+- Execution creates a worker in a sandboxed frame with an opaque origin. The JavaScript frame blocks network connections. The Python frame permits only the pinned Pyodide distribution path for runtime assets. The worker loads on demand, and the startup deadline is separate from the 2.8-second execution budget shared by a submission's tests.
+- The lab report shows expected and actual values for visible tests. Sealed tests report their outcome without displaying their inputs or expected values. All case data is shipped to the browser.

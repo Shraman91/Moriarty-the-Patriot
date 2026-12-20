@@ -1,0 +1,5 @@
+{
+  "intro": "Test a line of reasoning before it finds its way into the case file. The Yard keeps your draft on this device.",
+  "python": "print(\"The game is afoot.\")\n",
+  "javascript": "console.log(\"The game is afoot.\");\n"
+}
