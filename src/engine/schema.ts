@@ -66,7 +66,10 @@ export const roomSchema = z.strictObject({
   id,
   title: text,
   description: text,
-  scene: z.enum(["counting-house", "study", "cellar", "archive", "workshop", "office", "observatory"]),
+  scene: z.enum([
+    "counting-house", "study", "cellar", "archive", "workshop", "office", "observatory",
+    "clockworks", "printworks", "registry", "signal-house", "tower",
+  ]),
   hotspots: z.array(z.strictObject({
     id,
     label: text,

@@ -1,44 +1,504 @@
 {
   "id": "forgers-workshop",
   "number": 4,
-  "status": "draft",
+  "status": "playable",
   "title": "The Forger’s Workshop",
   "location": "Southwark",
-  "introduction": "A false warrant has a signature that passes every clerk’s inspection. The workshop may contain the original and an explanation.",
+  "introduction": "The seal from the locked study matches a relief warrant down to a chipped letter. One of the two papers made a respectable lie legal.",
   "curriculum": [
+    { "id": "functions", "title": "Functions", "note": "Define a named set of instructions with def. The body runs when you call the function." },
+    { "id": "parameters", "title": "Parameters", "note": "A parameter is a name in a function definition. It receives an argument value when you call the function." },
+    { "id": "return-values", "title": "Return values", "note": "return sends a value back to the caller and ends the function call. print sends text to the output." },
+    { "id": "scope", "title": "Scope", "note": "A function’s parameters and names assigned in its body are local to that call. Another name spelled the same outside can hold its own value." }
+  ],
+  "briefing": {
+    "title": "A printer’s proof",
+    "passages": [
+      "Bess Rennet wipes a line of ink from her thumb. “If you set every letter by hand every time, the morning edition comes out on Thursday.” A function is a reusable set of steps. Define it once with def, then call it by name with parentheses.",
+      "The names in the definition are parameters. The values you hand to it in a call are arguments. Change one argument in the sample and see how the same function makes a different label. str(number) makes text from a number so it can be joined to other text.",
+      "return hands a value to the caller, ready to save or print. A print inside the function sends text straight to the output. If you want the next function to use a value, return it.",
+      "A parameter is a name for this call. The second example has two things called ink. The ink outside the function still says blue, even when the caller hands the function red."
+    ],
+    "snippets": [
+      { "id": "reuse-a-label", "title": "Set the type once", "language": "python", "code": "def make_label(district, serial):\n    return district.upper() + \"-\" + str(serial)\n\nprint(make_label(\"south\", 4))\nprint(make_label(\"east\", 7))" },
+      { "id": "find-the-scope", "title": "Check which ink the call uses", "language": "python", "code": "ink = \"blue\"\ndef proof(ink):\n    return ink.upper()\n\nprint(proof(\"red\"))\nprint(ink)" }
+    ]
+  },
+  "suspects": [
+    { "id": "rennet", "name": "Bess Rennet", "description": "Compositor. Knows the nick in the press type and keeps a drawer of proofs she was told to burn." },
+    { "id": "tern", "name": "Lionel Tern", "description": "Council surveyor. Filed the relief warrant, then insisted the press had invented it." },
+    { "id": "dallow", "name": "Commissioner Abel Dallow", "description": "Authorized the council’s relief inspections. His office marks every outgoing warrant with a matching counterfoil." }
+  ],
+  "evidence": [
     {
-      "id": "functions",
-      "title": "Functions",
-      "note": "Lesson material is in preparation."
+      "id": "type-key",
+      "title": "Type drawer key",
+      "body": "Rennet keeps each reusable type setting under a name. The mark of the chipped R appears in both impressions of the relief warrant.",
+      "links": ["galley-proof"]
     },
     {
-      "id": "parameters",
-      "title": "Parameters",
-      "note": "Lesson material is in preparation."
+      "id": "galley-proof",
+      "title": "Rennet’s galley proof",
+      "body": "A district label and serial are printed from two separate values. The proof includes a small chipped R at the press margin.",
+      "links": ["warrant-impression"]
     },
     {
-      "id": "return-values",
-      "title": "Return values",
-      "note": "Lesson material is in preparation."
+      "id": "warrant-impression",
+      "title": "The suspect impression",
+      "body": "Taken from the coach. Under a cleaner heading, the relief warrant's orders still direct the funds away from the intended ward.",
+      "links": ["counterfoil", "original-order"]
     },
     {
-      "id": "scope",
-      "title": "Scope",
-      "note": "Lesson material is in preparation."
+      "id": "ink-plate",
+      "title": "Two-colour ink plate",
+      "body": "The changing ink follows the argument supplied to a proof. Rennet used blue for a private copy and red for a release to the council.",
+      "links": ["batch-slip"]
+    },
+    {
+      "id": "batch-slip",
+      "title": "Ink batch slip",
+      "body": "The old cross-reference kept printing the fallback batch number. The corrected slip identifies the original red ink run.",
+      "links": ["counterfoil"]
+    },
+    {
+      "id": "counterfoil",
+      "title": "Council counterfoil",
+      "body": "Dallow’s office attached the file copy to the original Southwark run. Its red file reference matches the batch slip.",
+      "links": ["original-order", "press-roster"]
+    },
+    {
+      "id": "press-roster",
+      "title": "Press custody roster",
+      "body": "The compositor kept the proof. The council surveyor carried the counterfoil. Dallow retained the original order.",
+      "links": ["original-order"]
+    },
+    {
+      "id": "local-mark",
+      "title": "Press-room mark",
+      "body": "The proof’s internal tag can change without altering the Yard’s tag on the outside. The press keeps each stored label in its own place.",
+      "links": ["original-order"]
+    },
+    {
+      "id": "original-order",
+      "title": "Signed relief order",
+      "body": "Dallow’s red order reroutes three relief grants to Tern’s survey office. Rennet’s blue proof reproduced the instruction before it could be quietly withdrawn.",
+      "links": []
+    },
+    {
+      "id": "galley-letter",
+      "title": "Moriarty’s galley card",
+      "body": "PROOF. Compare who set the type with who approved the instruction.",
+      "links": ["warrant-impression"]
+    },
+    {
+      "id": "ink-letter",
+      "title": "Moriarty’s ink card",
+      "body": "LEDGER. Look for the outgoing grant reference that matches the red batch.",
+      "links": ["counterfoil"]
+    },
+    {
+      "id": "press-letter",
+      "title": "Moriarty’s press card",
+      "body": "FOLLOW RELIEF. The original grant records are in Westminster.",
+      "links": ["original-order"]
     }
   ],
   "rooms": [
     {
       "id": "print-room",
-      "title": "Print Room"
+      "title": "Print Room",
+      "description": "Commas, letters and tiny brass rules sleep in their trays. Rennet has set aside the one piece of type that every copy has in common.",
+      "scene": "printworks",
+      "hotspots": [
+        { "id": "the-type-drawer-spot", "label": "Question Rennet", "object": "desk", "x": 36, "y": 78, "puzzle": "the-type-drawer" },
+        { "id": "set-the-galley-spot", "label": "Galley proof", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "set-the-galley" },
+        { "id": "label-the-warrant-spot", "label": "Warrant drawer", "object": "safe", "x": 67, "y": 63, "puzzle": "label-the-warrant" },
+        { "id": "press-blackboard-spot", "label": "Moriarty’s blackboard", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "press-blackboard" }
+      ],
+      "puzzles": [
+        {
+          "id": "the-type-drawer",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "functions",
+          "title": "The compositor’s question",
+          "prompt": "Rennet points to a definition headed def mark():. “It has a name and a set of steps. What will actually make it run?”",
+          "awards": ["type-key"],
+          "hints": [
+            "A definition is the instruction sheet.",
+            "A call uses the function’s name with parentheses.",
+            "Write mark() on its own line to call it."
+          ],
+          "success": "Rennet returns the type key to its hook and hands it over to you.",
+          "feedback": "Distinguish the instruction that prepares the function from the instruction that runs it.",
+          "choices": [
+            { "id": "definition", "text": "Writing def mark(): by itself.", "feedback": "The definition sets up the function so it can be called later." },
+            { "id": "bare-name", "text": "Writing mark without parentheses.", "feedback": "That refers to the function. Add parentheses to make a call." },
+            { "id": "call", "text": "Calling it with mark()." }
+          ],
+          "answer": "call"
+        },
+        {
+          "id": "set-the-galley",
+          "type": "parsons",
+          "layer": 2,
+          "concept": "parameters",
+          "title": "Reassemble the label plate",
+          "prompt": "Put the plate in order. Define reference with two parameters, return their joined label, then call it with R and 4 to print R4.",
+          "requires": ["type-key"],
+          "awards": ["galley-proof"],
+          "hints": [
+            "The press must know the definition before the print line can use it.",
+            "The return line is indented inside the function. The call stands outside it.",
+            "Start with def reference(prefix, number):, then return prefix + str(number), then print the call."
+          ],
+          "success": "R4 appears beside the chipped R on the proof.",
+          "feedback": "Rennet follows the indentation. Her press needs its return inside the definition.",
+          "lines": [
+            { "id": "print", "text": "print(reference(\"R\", 4))" },
+            { "id": "return", "text": "    return prefix + str(number)" },
+            { "id": "define", "text": "def reference(prefix, number):" }
+          ],
+          "answer": ["define", "return", "print"]
+        },
+        {
+          "id": "label-the-warrant",
+          "type": "write",
+          "layer": 3,
+          "concept": "return-values",
+          "title": "The warrant drawer",
+          "prompt": "The galley proof calls for a reusable label. Complete warrant_label(district, serial) to return the district in uppercase, a hyphen, and the serial number as text. For south and 7, return SOUTH-7.",
+          "requires": ["galley-proof"],
+          "awards": ["warrant-impression"],
+          "hints": [
+            "There are three pieces to the label.",
+            "Use .upper() on the district and str on the number so all the pieces are text.",
+            "Return district.upper() + \"-\" + str(serial)."
+          ],
+          "success": "The drawer releases the coach’s warrant. The ink is still faintly tacky.",
+          "feedback": "Run a second serial through the same function. It needs to use the values from the call.",
+          "language": "python",
+          "starter": "def warrant_label(district, serial):\n    # Compose the label and return it.\n    pass",
+          "target": { "mode": "function", "name": "warrant_label" },
+          "tests": [
+            { "id": "south", "label": "Southwark run seven", "args": ["south",7], "expected": "SOUTH-7" },
+            { "id": "other", "label": "An Auric run", "args": ["Auric",12], "expected": "AURIC-12", "hidden": true },
+            { "id": "zero", "label": "The proof run", "args": ["test",0], "expected": "TEST-0", "hidden": true }
+          ]
+        },
+        {
+          "id": "print-room-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "parameters",
+          "title": "A card in the type drawer",
+          "prompt": "Two pieces of type were set apart in the drawer. Complete decode(left, right) to return them joined in the order received, without adding a space. For PR and OOF return PROOF.",
+          "awards": ["galley-letter"],
+          "hints": [
+            "The slash separates two inputs on paper.",
+            "Each parameter is already a string. + joins the two pieces.",
+            "Return left + right."
+          ],
+          "success": "The letters set together with the nick in the correct place.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "PR / OOF",
+          "language": "python",
+          "starter": "def decode(left, right):\n    # Join the two pieces.\n    pass",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "proof", "label": "Join the drawer’s type", "args": ["PR","OOF"], "expected": "PROOF" },
+            { "id": "press", "label": "Join another setting", "args": ["PRE","SS"], "expected": "PRESS", "hidden": true },
+            { "id": "empty", "label": "A missing first piece", "args": ["","M"], "expected": "M", "hidden": true }
+          ]
+        },
+        {
+          "id": "press-blackboard",
+          "type": "trace",
+          "layer": 2,
+          "concept": "return-values",
+          "title": "A proof in chalk",
+          "prompt": "Moriarty has left the output space empty. The function hands back a value, which the next line stores. What appears on the final line?",
+          "requires": ["type-key"],
+          "hints": [
+            "The function runs once, where its name is followed by a pair of parentheses.",
+            "return sends the joined text to the assignment.",
+            "The print reads the returned text PROOF!."
+          ],
+          "success": "The Professor has marked the space with a small check in chalk.",
+          "feedback": "Follow the value from return to the variable and then to print.",
+          "language": "python",
+          "snippet": "def proof(word):\n    return word + \"!\"\n\nlabel = proof(\"PROOF\")\nprint(label)",
+          "answer": "PROOF!"
+        }
+      ],
+      "lock": "label-the-warrant",
+      "callingCard": { "puzzle": "print-room-card", "title": "A card in the type drawer", "message": "You have seen the hand that set the type. Kindly reserve your indignation for the hand that supplied the words. The margin will show you where to look." },
+      "blackboard": "press-blackboard"
     },
     {
       "id": "the-ink-store",
-      "title": "The Ink Store"
+      "title": "The Ink Store",
+      "description": "Glass jars turn the lamplight red and blue. One batch slip has been copied so often that every number looks like the same number.",
+      "scene": "cellar",
+      "hotspots": [
+        { "id": "two-impressions-spot", "label": "Ink samples", "object": "globe", "x": 47, "y": 73, "puzzle": "two-impressions" },
+        { "id": "batch-number-spot", "label": "Batch slip", "object": "desk", "x": 36, "y": 78, "puzzle": "batch-number" },
+        { "id": "file-the-counterfoil-spot", "label": "Counterfoil safe", "object": "safe", "x": 67, "y": 63, "puzzle": "file-the-counterfoil" }
+      ],
+      "puzzles": [
+        {
+          "id": "two-impressions",
+          "type": "trace",
+          "layer": 1,
+          "concept": "parameters",
+          "title": "One plate, two impressions",
+          "prompt": "The suspect impression has a red border and the proof has a blue one. Read the two lines this plate prints from its two calls.",
+          "requires": ["warrant-impression"],
+          "awards": ["ink-plate"],
+          "hints": [
+            "There are two calls to the same plate.",
+            "In each call, the parameter ink receives the argument for that call.",
+            "The first line is RED, the second is BLUE."
+          ],
+          "success": "Rennet puts a fresh red ink sample beside the red warrant.",
+          "feedback": "Treat each call separately and watch what .upper() does to its argument.",
+          "language": "python",
+          "snippet": "def impression(ink):\n    return ink.upper()\n\nprint(impression(\"red\"))\nprint(impression(\"blue\"))",
+          "answer": "RED\nBLUE"
+        },
+        {
+          "id": "batch-number",
+          "type": "debug",
+          "layer": 2,
+          "concept": "scope",
+          "title": "The batch that repeats",
+          "prompt": "batch_ref(prefix, number) should return the prefix and the supplied number as joined text. It is reading the outside fallback batch every time. Repair the function so a call with R and 7 returns R7.",
+          "requires": ["ink-plate"],
+          "awards": ["batch-slip"],
+          "hints": [
+            "Look at the two numbers available to the return line.",
+            "number is the function’s parameter. batch was assigned outside the function.",
+            "Use return prefix + str(number)."
+          ],
+          "success": "The recovered reference matches the original red ink run.",
+          "feedback": "The outside setting is just a fallback marked on the wall. Use the argument supplied to this particular call.",
+          "language": "python",
+          "starter": "batch = 48\n\ndef batch_ref(prefix, number):\n    return prefix + str(batch)",
+          "target": { "mode": "function", "name": "batch_ref" },
+          "tests": [
+            { "id": "red", "label": "Red batch seven", "args": ["R",7], "expected": "R7" },
+            { "id": "blue", "label": "Blue batch twelve", "args": ["B",12], "expected": "B12", "hidden": true },
+            { "id": "trial", "label": "Proof run zero", "args": ["P",0], "expected": "P0", "hidden": true }
+          ]
+        },
+        {
+          "id": "file-the-counterfoil",
+          "type": "write",
+          "layer": 3,
+          "concept": "functions",
+          "title": "File the counterfoil",
+          "prompt": "The warrant label maker has been copied into the cabinet. Complete file_label(place, number) so it calls warrant_label and returns that label after the text FILE and a single space. For south and 7, return FILE SOUTH-7.",
+          "requires": ["warrant-impression", "batch-slip"],
+          "awards": ["counterfoil"],
+          "hints": [
+            "You already have a tool that builds SOUTH-7.",
+            "Call warrant_label with the parameters you received and join its return value to the prefix.",
+            "Return \"FILE \" + warrant_label(place, number)."
+          ],
+          "success": "The safe hands back a counterfoil from Dallow’s office.",
+          "feedback": "Watson.js tries a different place and number. Reuse the helper and pass both pieces to it.",
+          "language": "python",
+          "starter": "def warrant_label(district, serial):\n    return district.upper() + \"-\" + str(serial)\n\ndef file_label(place, number):\n    # Use the helper above.\n    pass",
+          "target": { "mode": "function", "name": "file_label" },
+          "tests": [
+            { "id": "south", "label": "The filed Southwark warrant", "args": ["south",7], "expected": "FILE SOUTH-7" },
+            { "id": "east", "label": "Another file tab", "args": ["east",3], "expected": "FILE EAST-3", "hidden": true },
+            { "id": "proof", "label": "The zero serial", "args": ["test",0], "expected": "FILE TEST-0", "hidden": true }
+          ]
+        },
+        {
+          "id": "ink-store-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "return-values",
+          "title": "A card on the ink bottle",
+          "prompt": "Each strip includes a word followed by a scrap of waste type. Complete decode(strip, length) to return its first length characters. A slice strip[:length] takes that much from the start. For MAPxxx and 3 return MAP.",
+          "awards": ["ink-letter"],
+          "hints": [
+            "The first parameter is the entire strip.",
+            "Use the second parameter as the stop in a text slice.",
+            "Return strip[:length]."
+          ],
+          "success": "The spare letters drop away like flakes of dry ink.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "LEDGERxxx · 6",
+          "language": "python",
+          "starter": "def decode(strip, length):\n    # Keep the useful piece of the strip.\n    pass",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "map", "label": "Trim a short strip", "args": ["MAPxxx",3], "expected": "MAP" },
+            { "id": "ledger", "label": "The bottle’s inscription", "args": ["LEDGERxxx",6], "expected": "LEDGER", "hidden": true },
+            { "id": "none", "label": "A zero-length label", "args": ["INK",0], "expected": "", "hidden": true }
+          ]
+        }
+      ],
+      "lock": "file-the-counterfoil",
+      "callingCard": { "puzzle": "ink-store-card", "title": "A card on the ink bottle", "message": "Observe how meticulously the office filed the original. I find the respectable professions most obliging when they believe nobody will consult their records." }
     },
     {
       "id": "the-press",
-      "title": "The Press"
+      "title": "The Press",
+      "description": "The press sits with one great jaw lowered. On the platen, two impressions of the same order bear different shades of ink.",
+      "scene": "printworks",
+      "hotspots": [
+        { "id": "press-custody-spot", "label": "Custody roster", "object": "portrait", "x": 77, "y": 26, "puzzle": "press-custody" },
+        { "id": "proof-within-proof-spot", "label": "Press-room mark", "object": "desk", "x": 36, "y": 78, "puzzle": "proof-within-proof" },
+        { "id": "compare-impressions-spot", "label": "Impression case", "object": "safe", "x": 67, "y": 63, "puzzle": "compare-impressions" },
+        { "id": "press-accusation-spot", "label": "Present your accusation", "object": "door", "x": 88, "y": 45, "puzzle": "press-accusation" }
+      ],
+      "puzzles": [
+        {
+          "id": "press-custody",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "parameters",
+          "title": "Who held which paper?",
+          "prompt": "Match each person to a single document. Take the red file reference and the first proof together. They establish who actually held the instruction.",
+          "requires": ["counterfoil", "galley-proof"],
+          "awards": ["press-roster"],
+          "hints": [
+            "Start with the person who set the type.",
+            "The counterfoil and the signed instruction were in separate hands.",
+            "Rennet kept the proof, Tern carried the counterfoil, and Dallow kept the original."
+          ],
+          "success": "The marks agree with the custody record. Vale signs each entry.",
+          "feedback": "Check the distinction between the file copy and the instruction it accompanies.",
+          "rows": [
+            { "id": "rennet", "text": "Rennet" },
+            { "id": "tern", "text": "Tern" },
+            { "id": "dallow", "text": "Dallow" }
+          ],
+          "columns": [
+            { "id": "proof", "text": "Proof" },
+            { "id": "counterfoil", "text": "Counterfoil" },
+            { "id": "order", "text": "Original" }
+          ],
+          "observations": [
+            "Rennet kept the sheet calling attention to the chipped R. That sheet was the proof.",
+            "Tern carried the file slip from the commissioner’s office to the press.",
+            "The original and the file slip changed hands separately. Each person held one document."
+          ],
+          "answer": { "rennet": "proof", "tern": "counterfoil", "dallow": "order" }
+        },
+        {
+          "id": "proof-within-proof",
+          "type": "fill",
+          "layer": 2,
+          "concept": "scope",
+          "title": "Two labels, two places",
+          "prompt": "Complete the test so it prints PRESS from inside the function and yard from the tag on the outside. The names look alike because the function parameter has its own scope.",
+          "requires": ["press-roster"],
+          "awards": ["local-mark"],
+          "hints": [
+            "The first line inside the function needs to send a value back.",
+            "The second print is outside the function. It can read the outside tag.",
+            "Use return for the first blank and tag for the second."
+          ],
+          "success": "You can now tell the press tag from the Yard’s label on the same file.",
+          "feedback": "Watson.js checks which instruction sends a value back to the call and which name lives outside.",
+          "template": "tag = \"yard\"\ndef proof(tag):\n    ___ tag.upper()\n\nprint(proof(\"press\"))\nprint(___)",
+          "tokens": [
+            { "id": "return", "text": "return" },
+            { "id": "print", "text": "print" },
+            { "id": "tag", "text": "tag" },
+            { "id": "argument", "text": "\"press\"" }
+          ],
+          "answer": ["return", "tag"]
+        },
+        {
+          "id": "compare-impressions",
+          "type": "write",
+          "layer": 3,
+          "concept": "return-values",
+          "title": "Compare the impressions",
+          "prompt": "The cabinet contains a helper that removes spaces from the ends of a label and makes its letters uppercase. Complete compare_labels(first, second). Return same if the two normalized labels match, or different if they do not. For ' R-7 ' and 'r-7', return same.",
+          "requires": ["counterfoil", "local-mark", "warrant-impression"],
+          "awards": ["original-order"],
+          "hints": [
+            "Use the same cleanup for both labels.",
+            "Let normalize return each clean label, then compare them with ==.",
+            "If normalize(first) == normalize(second), return \"same\". Otherwise return \"different\"."
+          ],
+          "success": "The impressions match. Inside the case is the red, signed order.",
+          "feedback": "Run one matching pair and one different pair. The two calls to normalize need two different arguments.",
+          "language": "python",
+          "starter": "def normalize(label):\n    return label.strip().upper()\n\ndef compare_labels(first, second):\n    # Compare the cleaned labels.\n    pass",
+          "target": { "mode": "function", "name": "compare_labels" },
+          "tests": [
+            { "id": "match", "label": "The two impressions", "args": [" R-7 ","r-7"], "expected": "same" },
+            { "id": "mismatch", "label": "Different order numbers", "args": [" R-7 "," R-8 "], "expected": "different", "hidden": true },
+            { "id": "blank", "label": "Two empty margins", "args": [" ",""], "expected": "same", "hidden": true }
+          ]
+        },
+        {
+          "id": "press-letter-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "functions",
+          "title": "A card beneath the platen",
+          "prompt": "Moriarty set the two headline words in reverse order. Complete decode(first, second) to return the second word, a space, and the first. Reuse the supplied headline helper.",
+          "awards": ["press-letter"],
+          "hints": [
+            "Look at the order in which the helper prints its words.",
+            "The helper returns its first argument, a space, then its second argument.",
+            "Return headline(second, first)."
+          ],
+          "success": "The headline is ready for whatever the next file reveals.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "RELIEF / FOLLOW",
+          "language": "python",
+          "starter": "def headline(left, right):\n    return left + \" \" + right\n\ndef decode(first, second):\n    # Set the words in reading order.\n    pass",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "headline", "label": "The headline in the press", "args": ["RELIEF","FOLLOW"], "expected": "FOLLOW RELIEF" },
+            { "id": "alternate", "label": "Another edition", "args": ["PROOF","KEEP"], "expected": "KEEP PROOF", "hidden": true }
+          ]
+        },
+        {
+          "id": "press-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "scope",
+          "title": "The Southwark accusation",
+          "prompt": "The false warrant and the original contain the same instructions. Who authorized the diversion, and why did the workshop make its proof?",
+          "requires": [
+            "warrant-impression",
+            "counterfoil",
+            "original-order",
+            "press-roster",
+            "galley-letter",
+            "ink-letter",
+            "press-letter"
+          ],
+          "hints": [
+            "Follow the signed red sheet, then ask why the blue one was kept.",
+            "The compositor could reproduce an order, but the council’s signature authorized it.",
+            "Dallow signed the diversion. Rennet saved a proof of what the original said."
+          ],
+          "success": "Vale keeps the signed original next to the copy. Both will be needed in Westminster.",
+          "feedback": "The account has to explain the custody record as well as the matching text.",
+          "choices": [
+            { "id": "rennet-sole", "text": "Rennet invented the diversion when she set the blue proof.", "feedback": "The order appears in the red original with Dallow’s signature and counterfoil." },
+            { "id": "dallow-record", "text": "Dallow approved the diversion. Rennet preserved a copy of his order." },
+            { "id": "tern-only", "text": "The surveyor’s name on a file slip proves he signed the order.", "feedback": "The slip identifies the file carrier. Compare it with the signature on the original." }
+          ],
+          "answer": "dallow-record"
+        }
+      ],
+      "lock": "compare-impressions",
+      "callingCard": { "puzzle": "press-letter-card", "title": "A card beneath the platen", "message": "Follow relief. Compare what the city promised to pay with what it paid. A man may be called a forger for reproducing a lie faithfully enough to expose it." }
     }
-  ]
+  ],
+  "accusation": "press-accusation",
+  "summary": "Case closed. You defined functions, supplied arguments, used returned values in new calls, and kept local names separate. The signed order sends Vale to the Westminster grant archive."
 }

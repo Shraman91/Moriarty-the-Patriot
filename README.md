@@ -2,7 +2,7 @@
 
 *Every lock is a lesson. Every lesson is a clue.*
 
-Investigate impossible crimes in Victorian London, follow the evidence, and learn to program by opening locks with Python. **The Missing Ledger** and **The Locked Study** each have three rooms, a runnable lesson briefing, calling cards, and a final accusation. Cases 3–7 are drafts.
+Investigate impossible crimes in Victorian London, follow the evidence, and learn to program by opening locks with Python. The first four cases are playable, from **The Missing Ledger** through **The Forger’s Workshop**. Each has three rooms, a runnable briefing, calling cards, and a final accusation. Cases 5–7 are drafts.
 
 ## Run locally
 

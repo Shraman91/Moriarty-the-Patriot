@@ -2,10 +2,13 @@ import { useId } from "react";
 import { Check, LockKeyhole, Search } from "lucide-react";
 import type { Room } from "@/engine/schema";
 import { DoorTransition } from "./door-transition";
+import { SceneIllustration } from "./scene-illustration";
 
 const shades: Record<Room["scene"], string> = {
   "counting-house": "#453528", study: "#334238", cellar: "#34404a",
   archive: "#40383e", workshop: "#4a362a", office: "#3a3e48", observatory: "#2b3b49",
+  clockworks: "#4d3931", printworks: "#44352e", registry: "#424237",
+  "signal-house": "#334747", tower: "#30374b",
 };
 
 const spines = ["#794f3c", "#7a6948", "#435960", "#684749", "#93815a", "#455b50"];
@@ -55,6 +58,7 @@ export function RoomScene({ scene, hotspots, states, inspect }: {
             <path fill="#664831" d={`M58 ${row + 51}h180v8H58z`} />
           </g>
         ))}
+        <SceneIllustration scene={scene} />
         <path d="M305 221h184v186H305z" fill="#594c43" stroke="#a88359" strokeWidth="5" />
         <path d="M331 398v-80a66 66 0 0 1 132 0v80z" fill="#171415" stroke="#392a24" strokeWidth="6" />
         <path d="M291 210h212v23H291z" fill="#6d4c36" stroke="#a47850" strokeWidth="3" />

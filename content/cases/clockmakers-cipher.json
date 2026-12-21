@@ -1,39 +1,510 @@
 {
   "id": "clockmakers-cipher",
   "number": 3,
-  "status": "draft",
+  "status": "playable",
   "title": "The Clockmaker’s Cipher",
   "location": "Clerkenwell",
-  "introduction": "Seven clocks stopped exactly one tick apart. A collector claims they all stopped together.",
+  "introduction": "Seven clocks stopped one tick apart. Their owner swears they all stopped together, and a card from Moriarty has appeared inside a sealed clock.",
   "curriculum": [
+    { "id": "loops", "title": "Loops", "note": "A for loop visits each item in turn. A while loop repeats as long as its condition is true. Give a while loop a way to reach its stopping condition." },
+    { "id": "range", "title": "Range", "note": "range(start, stop) starts at start and leaves stop out. An optional third number is the step." },
+    { "id": "string-operations", "title": "String operations", "note": "A for loop can visit the characters in a string. Use + to join text and .upper() to make an uppercase copy." }
+  ],
+  "briefing": {
+    "title": "The clockmaker’s bench",
+    "passages": [
+      "Nell Calder sets seven clocks on the bench. “An honest clock is bad company,” she says. “It keeps repeating itself.” Python can do the repeating for you. A loop runs its indented instructions once for each tick.",
+      "Use for with range when you know the numbers you need. range(1, 4) gives 1, 2, 3. The last argument marks where to stop. Try changing 4 to 5 and count the lines.",
+      "Use while when you want to keep going as long as a condition is true. Give the loop something to change on every pass. A clock that never loses a tick is a fine clock and a terrible countdown.",
+      "Text is a row of characters. You can visit each one with for, join it to a growing string with +, or make letters uppercase with .upper(). Watch the second example change the inscription a character at a time."
+    ],
+    "snippets": [
+      { "id": "trial-chimes", "title": "Read the numbered chimes", "language": "python", "code": "for tick in range(1, 4):\n    print(tick)\n\nleft = 2\nwhile left > 0:\n    print(\"wind\", left)\n    left = left - 1" },
+      { "id": "trial-mark", "title": "Copy the plate one character at a time", "language": "python", "code": "mark = \"e-s\"\ncopy = \"\"\nfor letter in mark:\n    if letter != \"-\":\n        copy = copy + letter\nprint(copy.upper())" }
+    ]
+  },
+  "suspects": [
+    { "id": "calder", "name": "Nell Calder", "description": "Clockmaker to the borough. Found the first stopped clock and refused to put it right until someone wrote down the time." },
+    { "id": "searle", "name": "Edwin Searle", "description": "Collector and municipal contractor. Swears that the simultaneous stoppage made a relief inspection impossible." },
+    { "id": "nokes", "name": "Bram Nokes", "description": "Watchman on the Clerkenwell arch. Wrote down what he heard while the night coach was passing." }
+  ],
+  "evidence": [
     {
-      "id": "loops",
-      "title": "Loops",
-      "note": "Lesson material is in preparation."
+      "id": "bench-scale",
+      "title": "Calder’s brass scale",
+      "body": "The test dial has seven numbered positions, from 1 to 7. The collector asked Calder to set a separate pin for each position.",
+      "links": ["test-strip"]
     },
     {
-      "id": "range",
-      "title": "Range",
-      "note": "Lesson material is in preparation."
+      "id": "test-strip",
+      "title": "Three-chime test strip",
+      "body": "After the numbered ticks, the little printer writes one final word to show it has stopped. No tick is missing.",
+      "links": ["stagger-record"]
     },
     {
-      "id": "string-operations",
-      "title": "String operations",
-      "note": "Lesson material is in preparation."
+      "id": "stagger-record",
+      "title": "Staggered stop record",
+      "body": "Each clock stopped one tick after the previous one. The final tick lines up with the gate used by the relief coach.",
+      "links": ["notched-strip", "cancelled-inspection"]
+    },
+    {
+      "id": "falling-weight",
+      "title": "Spring weight chart",
+      "body": "The countdown drum is active at three, two and one. The zero mark is where the counter rests.",
+      "links": ["notched-strip"]
+    },
+    {
+      "id": "notched-strip",
+      "title": "Clockwork test strip",
+      "body": "An X records an actual strike. The clockmaker used dots for empty spaces. Counting marks shows which drum was running.",
+      "links": ["service-order"]
+    },
+    {
+      "id": "service-order",
+      "title": "After-hours service order",
+      "body": "Edwin Searle ordered the offset pins in his own name. The regulator stores service orders under the operator’s uppercase initials.",
+      "links": ["operator-tag", "cancelled-inspection"]
+    },
+    {
+      "id": "operator-tag",
+      "title": "Operator’s brass tag",
+      "body": "The tag reads ES. Its matching run is printed as ES 1, ES 2 and so on, on separate lines.",
+      "links": ["cancelled-inspection"]
+    },
+    {
+      "id": "watchmans-notes",
+      "title": "Watchman’s station notes",
+      "body": "Calder remained at the bench. Nokes heard the sequential chimes from the arch. Only Searle was at the cabinet during the test.",
+      "links": ["service-order", "cancelled-inspection"]
+    },
+    {
+      "id": "cancelled-inspection",
+      "title": "Cancelled inspection order",
+      "body": "Searle signed the separate stops into service. He then used their supposed simultaneous failure to send the relief coach out without inspection.",
+      "links": []
+    },
+    {
+      "id": "pendulum-letter",
+      "title": "Moriarty’s pendulum card",
+      "body": "COUNT THE TICKS. The exact spacing means the stoppage was arranged.",
+      "links": ["stagger-record"]
+    },
+    {
+      "id": "spring-letter",
+      "title": "Moriarty’s spring card",
+      "body": "READ THE DRUM. The motion carries a record of the person who paid for it.",
+      "links": ["service-order"]
+    },
+    {
+      "id": "regulator-letter",
+      "title": "Moriarty’s regulator card",
+      "body": "WATCH THE COACH. The forgery from the locked study bears a Southwark imprint.",
+      "links": ["cancelled-inspection"]
     }
   ],
   "rooms": [
     {
       "id": "clock-hall",
-      "title": "Clock Hall"
+      "title": "Clock Hall",
+      "description": "Seven clock faces stare down from the wall. At the bench, Calder holds a brass pin between ink-stained fingers.",
+      "scene": "clockworks",
+      "hotspots": [
+        { "id": "count-the-dial-spot", "label": "Ask Calder about the dial", "object": "desk", "x": 36, "y": 78, "puzzle": "count-the-dial" },
+        { "id": "test-chimes-spot", "label": "Test strip", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "test-chimes" },
+        { "id": "bell-sequence-spot", "label": "Chime interlock", "object": "door", "x": 88, "y": 45, "puzzle": "bell-sequence" },
+        { "id": "two-step-dial-spot", "label": "Moriarty’s blackboard", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "two-step-dial" }
+      ],
+      "puzzles": [
+        {
+          "id": "count-the-dial",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "range",
+          "title": "Calder’s numbered dial",
+          "prompt": "“One to seven, inclusive,” says Calder. “What should go after for tick in so the test touches every number on my dial?”",
+          "awards": ["bench-scale"],
+          "hints": [
+            "Start on the first number stamped on the dial.",
+            "range includes the start and leaves out the stop.",
+            "Use 1 as the start and 8 as the stop."
+          ],
+          "success": "Calder turns the dial all the way round and hands you the scale.",
+          "feedback": "Watson.js runs a finger over all seven numbers.",
+          "choices": [
+            { "id": "starts-zero", "text": "range(0, 7)", "feedback": "That produces seven numbers, but they are 0 through 6. The dial begins at 1." },
+            { "id": "stops-eight", "text": "range(1, 8)" },
+            { "id": "stops-seven", "text": "range(1, 7)", "feedback": "The stop is excluded. This range would never touch position 7." }
+          ],
+          "answer": "stops-eight"
+        },
+        {
+          "id": "test-chimes",
+          "type": "parsons",
+          "layer": 2,
+          "concept": "loops",
+          "title": "The three-chime test",
+          "prompt": "Reassemble the strip so it prints the test positions 1, 2, 3, then prints rest once after the loop has finished.",
+          "requires": ["bench-scale"],
+          "awards": ["test-strip"],
+          "hints": [
+            "A chime belongs inside the repeating part.",
+            "Indent the line that runs on each pass; the unindented line runs after the loop.",
+            "Put the for line first, its indented print next, then print(\"rest\")."
+          ],
+          "success": "The strip chirps three times and falls still. The full test pattern is yours.",
+          "feedback": "Watson.js waits for the final word. Give the for line its indented instruction before the rest.",
+          "lines": [
+            { "id": "rest", "text": "print(\"rest\")" },
+            { "id": "tick", "text": "    print(tick)" },
+            { "id": "turn", "text": "for tick in range(1, 4):" }
+          ],
+          "answer": ["turn", "tick", "rest"]
+        },
+        {
+          "id": "bell-sequence",
+          "type": "write",
+          "layer": 3,
+          "concept": "loops",
+          "title": "The chime interlock",
+          "prompt": "Calder’s test strip has one number per line. Read a whole number called limit and print the integers from 1 through limit, each on its own line. For 0, leave the strip empty.",
+          "requires": ["test-strip"],
+          "awards": ["stagger-record"],
+          "hints": [
+            "The input line has already wound the mechanism. Decide which ticks to visit.",
+            "for tick in range(1, limit + 1) visits the last tick too.",
+            "Write for tick in range(1, limit + 1): and indent print(tick) beneath it."
+          ],
+          "success": "The interlock opens on a record of seven distinct stops.",
+          "feedback": "Check the very last tick. A range ends just before its stop number.",
+          "language": "python",
+          "starter": "limit = int(input())\n# Print each tick on its own line.",
+          "target": { "mode": "stdout" },
+          "tests": [
+            { "id": "three", "label": "A three-tick test", "stdin": ["3"], "expected": "1\n2\n3" },
+            { "id": "one", "label": "One tick", "stdin": ["1"], "expected": "1", "hidden": true },
+            { "id": "quiet", "label": "An unwound dial", "stdin": ["0"], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "clock-hall-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "string-operations",
+          "title": "A card in the pendulum",
+          "prompt": "The card has little dashes between its letters. Complete decode(mark) to return the same text with every dash removed and the remaining characters in order. For example, T-I-C-K becomes TICK.",
+          "awards": ["pendulum-letter"],
+          "hints": [
+            "Build an empty copy, then look at one mark at a time.",
+            "Use a for loop on the text. An if can skip the dashes.",
+            "Start with copy = \"\". For every character other than \"-\", add it to copy, then return copy after the loop."
+          ],
+          "success": "The pendulum swings free, with a folded note tucked under it.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "C-O-U-N-T T-H-E T-I-C-K-S",
+          "language": "python",
+          "starter": "def decode(mark):\n    copy = \"\"\n    # Add only the characters that belong.\n    return copy",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "tick", "label": "Clean a short inscription", "args": ["T-I-C-K"], "expected": "TICK" },
+            { "id": "actual", "label": "The full inscription", "args": ["C-O-U-N-T T-H-E T-I-C-K-S"], "expected": "COUNT THE TICKS", "hidden": true },
+            { "id": "only-dashes", "label": "A strip of dashes", "args": ["---"], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "two-step-dial",
+          "type": "trace",
+          "layer": 2,
+          "concept": "range",
+          "title": "Moriarty’s unequal ticks",
+          "prompt": "Chalk in the corner reads, “A clock needn’t count by ones.” The third argument of range is the step size. Trace the three marks the chalkboard would print.",
+          "requires": ["bench-scale"],
+          "hints": [
+            "Start where the range tells you.",
+            "The third value is how far to move each time. The stop is still excluded.",
+            "Begin at 0 and add 2 until the next value would be 6."
+          ],
+          "success": "A small M emerges in the chalk dust.",
+          "feedback": "Follow the step between prints and stop before 6.",
+          "language": "python",
+          "snippet": "for tick in range(0, 6, 2):\n    print(tick)",
+          "answer": "0\n2\n4"
+        }
+      ],
+      "lock": "bell-sequence",
+      "callingCard": { "puzzle": "clock-hall-card", "title": "A card in the pendulum", "message": "An expensive claim. A cheap test. Count the intervals, investigator. The gentleman who says the clocks failed together is paying rather a lot to be believed." },
+      "blackboard": "two-step-dial"
     },
     {
       "id": "the-spring-loft",
-      "title": "The Spring Loft"
+      "title": "The Spring Loft",
+      "description": "The loft is warm from the running drums. A winding weight hangs just above the floor, almost spent.",
+      "scene": "cellar",
+      "hotspots": [
+        { "id": "falling-spring-spot", "label": "Watch the falling weight", "object": "globe", "x": 47, "y": 73, "puzzle": "falling-spring" },
+        { "id": "repair-the-counter-spot", "label": "Winding drum", "object": "safe", "x": 67, "y": 63, "puzzle": "repair-the-counter" },
+        { "id": "strike-counter-spot", "label": "Loft interlock", "object": "door", "x": 88, "y": 45, "puzzle": "strike-counter" }
+      ],
+      "puzzles": [
+        {
+          "id": "falling-spring",
+          "type": "trace",
+          "layer": 1,
+          "concept": "loops",
+          "title": "The falling weight",
+          "prompt": "The stop record showed separate ticks. Here the weight counts down instead. Write the numbers it displays, one per line.",
+          "requires": ["stagger-record"],
+          "awards": ["falling-weight"],
+          "hints": [
+            "The weight begins with 3 turns left.",
+            "Each pass prints first, then subtracts one. When the condition is false, the loop ends.",
+            "The last printed value is 1; the next pass sees 0 > 0, which is false."
+          ],
+          "success": "The floorboards fall quiet at zero.",
+          "feedback": "Trace what is printed before turns changes on each pass.",
+          "language": "python",
+          "snippet": "turns = 3\nwhile turns > 0:\n    print(turns)\n    turns = turns - 1",
+          "answer": "3\n2\n1"
+        },
+        {
+          "id": "repair-the-counter",
+          "type": "debug",
+          "layer": 2,
+          "concept": "loops",
+          "title": "One chime too many",
+          "prompt": "The weight chart says the drum only chimes while turns is positive. It currently prints a stray 0. Repair the condition so the input 2 prints 2 and 1 on separate lines, and an input of 0 is silent.",
+          "requires": ["falling-weight"],
+          "awards": ["notched-strip"],
+          "hints": [
+            "The line that lowers the weight works.",
+            "Greater than or equal includes zero. Strictly greater leaves it out.",
+            "Change while turns >= 0: to while turns > 0:."
+          ],
+          "success": "The drum stops at rest. An old test strip falls out of its casing.",
+          "feedback": "Run the case for a weight already at rest. It should print nothing.",
+          "language": "python",
+          "starter": "turns = int(input())\nwhile turns >= 0:\n    print(turns)\n    turns = turns - 1",
+          "target": { "mode": "stdout" },
+          "tests": [
+            { "id": "two", "label": "Two turns remaining", "stdin": ["2"], "expected": "2\n1" },
+            { "id": "rest", "label": "Weight at rest", "stdin": ["0"], "expected": "", "hidden": true },
+            { "id": "single", "label": "One turn", "stdin": ["1"], "expected": "1", "hidden": true }
+          ]
+        },
+        {
+          "id": "strike-counter",
+          "type": "write",
+          "layer": 3,
+          "concept": "string-operations",
+          "title": "Read the strike strip",
+          "prompt": "An uppercase X on the strip marks a strike. Complete count_strikes(strip) to return how many uppercase X characters it contains, ignoring all the other marks. For X.X it should return 2.",
+          "requires": ["notched-strip", "stagger-record"],
+          "awards": ["service-order"],
+          "hints": [
+            "Begin the count at zero and read the strip left to right.",
+            "A for loop visits each character. Add 1 only when the character equals \"X\".",
+            "Use for mark in strip: and if mark == \"X\": count = count + 1. Return count after the loop."
+          ],
+          "success": "A count that agrees with the stop record releases Searle’s service order.",
+          "feedback": "Try the strip with no strikes. The result should be zero, even if the strip contains other marks.",
+          "language": "python",
+          "starter": "def count_strikes(strip):\n    count = 0\n    # Search for one kind of mark.\n    return count",
+          "target": { "mode": "function", "name": "count_strikes" },
+          "tests": [
+            { "id": "two", "label": "Two audible strikes", "args": ["X.X"], "expected": 2 },
+            { "id": "empty", "label": "Blank paper", "args": [""], "expected": 0, "hidden": true },
+            { "id": "false-marks", "label": "Mixed inspection marks", "args": [".xXX-X."], "expected": 3, "hidden": true }
+          ]
+        },
+        {
+          "id": "spring-loft-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "string-operations",
+          "title": "A card in the winding key",
+          "prompt": "The key reads from right to left. Complete decode(text) to return the characters in reverse order, including spaces. For TFIG return GIFT.",
+          "awards": ["spring-letter"],
+          "hints": [
+            "Read the example backwards, one character at a time.",
+            "Make an empty copy. As you visit each character, put it in front of the copy.",
+            "Inside a for loop, set copy = character + copy. Return copy when the loop is done."
+          ],
+          "success": "The message reads right side up.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "MURD EHT DAER",
+          "language": "python",
+          "starter": "def decode(text):\n    copy = \"\"\n    # Reassemble the inscription.\n    return copy",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "gift", "label": "Read a four-letter stamp", "args": ["TFIG"], "expected": "GIFT" },
+            { "id": "actual", "label": "The full inscription", "args": ["MURD EHT DAER"], "expected": "READ THE DRUM", "hidden": true },
+            { "id": "single", "label": "One letter", "args": ["M"], "expected": "M", "hidden": true }
+          ]
+        }
+      ],
+      "lock": "strike-counter",
+      "callingCard": {
+        "puzzle": "spring-loft-card",
+        "title": "A card in the winding key",
+        "message": "One may train a drum to mislead a roomful of witnesses. One cannot train a recorded interval to agree with sworn nonsense. Searle has a receipt. I should like you to read it."
+      }
     },
     {
       "id": "the-regulator",
-      "title": "The Regulator"
+      "title": "The Regulator",
+      "description": "A cabinet peers over the night gate. Someone has taken pains to polish away the thumbprints and leave the operator’s tag.",
+      "scene": "clockworks",
+      "hotspots": [
+        { "id": "polish-the-tag-spot", "label": "Operator’s tag", "object": "portrait", "x": 77, "y": 26, "puzzle": "polish-the-tag" },
+        { "id": "clock-stations-spot", "label": "Watch stations", "object": "desk", "x": 36, "y": 78, "puzzle": "clock-stations" },
+        { "id": "regulator-run-spot", "label": "Service cabinet", "object": "safe", "x": 67, "y": 63, "puzzle": "regulator-run" },
+        { "id": "clock-accusation-spot", "label": "Present your accusation", "object": "door", "x": 88, "y": 45, "puzzle": "clock-accusation" }
+      ],
+      "puzzles": [
+        {
+          "id": "polish-the-tag",
+          "type": "fill",
+          "layer": 1,
+          "concept": "string-operations",
+          "title": "The operator’s tag",
+          "prompt": "The service order calls for uppercase initials. Complete the line to print ES from the tag exactly as the cabinet expects it.",
+          "requires": ["service-order"],
+          "awards": ["operator-tag"],
+          "hints": [
+            "The letters already have the right order.",
+            "A string method can make an uppercase copy.",
+            "Complete tag.upper() inside print."
+          ],
+          "success": "ES catches the light on the tag.",
+          "feedback": "Watson.js holds the brass against the manual. The cabinet expects capital letters.",
+          "template": "tag = \"es\"\nprint(tag.___)",
+          "tokens": [
+            { "id": "lower", "text": "lower()" },
+            { "id": "upper", "text": "upper()" },
+            { "id": "strip", "text": "strip()" }
+          ],
+          "answer": ["upper"]
+        },
+        {
+          "id": "clock-stations",
+          "type": "deduction",
+          "layer": 2,
+          "concept": "loops",
+          "title": "The stations during the test",
+          "prompt": "Assign one person to each station. The watchman counted the chimes separately. Look for the only person close enough to change the cabinet while they rang.",
+          "requires": ["operator-tag", "stagger-record"],
+          "awards": ["watchmans-notes"],
+          "hints": [
+            "Begin with Calder’s signed measurement.",
+            "One person stood at each station. Once Calder and Nokes are placed, the remaining station belongs to Searle.",
+            "Calder was at the bench, Nokes at the arch, and Searle at the cabinet."
+          ],
+          "success": "Nokes signs the statement. The service order and testimony agree.",
+          "feedback": "Check each placement against the time in the stop record.",
+          "rows": [
+            { "id": "calder", "text": "Calder" },
+            { "id": "searle", "text": "Searle" },
+            { "id": "nokes", "text": "Nokes" }
+          ],
+          "columns": [
+            { "id": "bench", "text": "Bench" },
+            { "id": "arch", "text": "Arch" },
+            { "id": "cabinet", "text": "Cabinet" }
+          ],
+          "observations": [
+            "Calder recorded the weight on the bench throughout the numbered test.",
+            "Nokes heard all seven chimes from his station beside the arch.",
+            "Each person kept one station until the last bell."
+          ],
+          "answer": { "calder": "bench", "searle": "cabinet", "nokes": "arch" }
+        },
+        {
+          "id": "regulator-run",
+          "type": "write",
+          "layer": 3,
+          "concept": "loops",
+          "title": "Print the regulator run",
+          "prompt": "The brass tag supplies the operator’s initials. The machine reads an initials line and then a whole number count. Print the initials in uppercase followed by each number from 1 through count, with one space between the initials and number. For es and 2, print ES 1 and ES 2 on separate lines. With count 0, print nothing.",
+          "requires": ["operator-tag", "watchmans-notes", "test-strip"],
+          "awards": ["cancelled-inspection"],
+          "hints": [
+            "Read the operator once and then read how many positions to print.",
+            "Convert the initials with .upper() and repeat print with a range that includes the last tick.",
+            "Use print(initials.upper(), tick) inside for tick in range(1, count + 1):."
+          ],
+          "success": "The service cabinet stamps the run. Behind it sits Searle’s reason for the stoppage.",
+          "feedback": "Watson.js checks the stamp and the last number on the same line. Both have to agree.",
+          "language": "python",
+          "starter": "initials = input()\ncount = int(input())\n# Print the numbered service run.",
+          "target": { "mode": "stdout" },
+          "tests": [
+            { "id": "searle", "label": "Searle, two positions", "stdin": ["es","2"], "expected": "ES 1\nES 2" },
+            { "id": "other", "label": "A different operator", "stdin": ["nc","3"], "expected": "NC 1\nNC 2\nNC 3", "hidden": true },
+            { "id": "quiet", "label": "Nothing scheduled", "stdin": ["bn","0"], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "regulator-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "range",
+          "title": "A card behind the regulator",
+          "prompt": "A hairline crack runs through every other letter. Complete decode(text) to return the characters at positions 0, 2, 4 and so on. For CxOxAxCxHx, return COACH. The first character is at position 0.",
+          "awards": ["regulator-letter"],
+          "hints": [
+            "Start with the first character and skip the next.",
+            "range(0, len(text), 2) gives the positions you want. text[index] reads one character.",
+            "Loop over range(0, len(text), 2), add text[index] to a growing copy, and return it."
+          ],
+          "success": "The gaps yield a route to Southwark.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "WxAxTxCxHx xTxHxEx xCxOxAxCxHx",
+          "language": "python",
+          "starter": "def decode(text):\n    copy = \"\"\n    # Follow the uncracked positions.\n    return copy",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "coach", "label": "Read a sample", "args": ["CxOxAxCxHx"], "expected": "COACH" },
+            { "id": "actual", "label": "The full inscription", "args": ["WxAxTxCxHx xTxHxEx xCxOxAxCxHx"], "expected": "WATCH THE COACH", "hidden": true },
+            { "id": "odd", "label": "An unpaired final letter", "args": ["NxExT"], "expected": "NET", "hidden": true }
+          ]
+        },
+        {
+          "id": "clock-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "range",
+          "title": "The Clerkenwell accusation",
+          "prompt": "Vale needs an account that fits the timings, the stations and the cancellation. Which account can you put in the report?",
+          "requires": [
+            "cancelled-inspection",
+            "service-order",
+            "watchmans-notes",
+            "pendulum-letter",
+            "spring-letter",
+            "regulator-letter"
+          ],
+          "hints": [
+            "Check the printed spacing before trusting the collector’s story.",
+            "The separate stops match a paid service order and a coach leaving uninspected.",
+            "Searle arranged the individual stops and called them one failure to cancel the inspection."
+          ],
+          "success": "Vale signs the report. The relief coach’s papers point to a printer in Southwark.",
+          "feedback": "The explanation must fit the exact timing and the signed paperwork.",
+          "choices": [
+            { "id": "common-failure", "text": "One failure stopped everything at once.", "feedback": "A common failure would not leave the staggered ticks on the stop record." },
+            { "id": "paid-offsets", "text": "Searle ordered the staggered stops and used them to cancel the coach inspection." },
+            { "id": "calder-guess", "text": "Calder stopped the clocks while Nokes watched the cabinet.", "feedback": "Calder and Nokes were at the bench and arch. Searle had the cabinet and the service order." }
+          ],
+          "answer": "paid-offsets"
+        }
+      ],
+      "lock": "regulator-run",
+      "callingCard": {
+        "puzzle": "regulator-card",
+        "title": "A card behind the regulator",
+        "message": "Watch the coach. You may find that a man can steal an entire evening from a city and spend it in the space of seven ticks. The forged seal came from Southwark. Go there."
+      }
     }
-  ]
+  ],
+  "accusation": "clock-accusation",
+  "summary": "Case closed. You used for to count a known sequence, while to follow a changing condition, and string operations to rebuild a message. Searle’s coach is in custody. Its order bears the same false seal as the locked study."
 }

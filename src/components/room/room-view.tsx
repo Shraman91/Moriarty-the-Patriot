@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, KeyRound, LockKeyhole, Network, Sparkle } from "lucide-react";
 import { AudioToggle } from "@/components/preferences";
-import { emptyProgress, hasSolved, puzzleBlock, roomOpen } from "@/engine/room";
+import { caseFinished, emptyProgress, hasSolved, puzzleBlock, roomOpen } from "@/engine/room";
 import type { PlayableCase, Room } from "@/engine/schema";
 import { rankFor } from "@/engine/scoring";
 import { useGame } from "@/engine/store";
@@ -17,7 +17,11 @@ import { LessonBriefing } from "./lesson-briefing";
 import { RoomTimer } from "./room-timer";
 import { useGameReady } from "./game-ready";
 
-export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
+export function RoomView({ file, room, nextInvestigation }: {
+  file: PlayableCase;
+  room: Room;
+  nextInvestigation?: { title: string; href: string };
+}) {
   const ready = useGameReady();
   const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
   const insight = useGame((state) => state.insight);
@@ -84,6 +88,9 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
                   <KeyRound size={15} /> {room.callingCard.title}
                 </button>}
                 {masterOpen && next && <Link className="small-brass" href={`/play/${file.id}/${next.id}`}>Next room <ArrowRight size={16} /></Link>}
+                {!next && nextInvestigation && caseFinished(file, progress) && (
+                  <Link className="small-brass" href={nextInvestigation.href}>Next case · {nextInvestigation.title} <ArrowRight size={16} /></Link>
+                )}
                 {masterOpen && <button className="small-brass" type="button" onClick={() => setReplay(replay ? undefined : { started: Date.now() })}>{replay ? "Leave replay" : "Replay this room"}</button>}
               </section>
               <Inventory evidence={file.evidence} collected={progress.evidence} onRead={(id) => setExamining({ type: "evidence", id })} />

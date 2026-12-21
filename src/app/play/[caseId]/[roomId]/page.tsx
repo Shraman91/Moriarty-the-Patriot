@@ -18,5 +18,7 @@ export default async function PlayPage({ params }: { params: Promise<Params> }) 
   if (file?.status !== "playable") notFound();
   const room = file.rooms.find(({ id }) => roomId === id);
   if (!room) notFound();
-  return <RoomView key={`${caseId}/${roomId}`} file={file} room={room} />;
+  const next = files.find((candidate) => candidate.number > file.number && candidate.status === "playable");
+  const nextInvestigation = next && { title: next.title, href: `/play/${next.id}/${next.rooms[0].id}` };
+  return <RoomView key={`${caseId}/${roomId}`} file={file} room={room} nextInvestigation={nextInvestigation} />;
 }
