@@ -127,6 +127,12 @@
   .room-actions .small-brass { justify-content: flex-start; text-align: left; min-width: 0; }
 }
 .lesson-briefing, .lesson-example { display: grid; gap: .85rem; }
+.briefing-illustration {
+  width: min(100%, 12rem);
+  border: 1px solid #7b603d;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 38%, #514236, #29201a 75%);
+}
 .lesson-example { padding: .7rem; border: 1px solid #7b603d; }
 .lesson-example > :not(summary) { margin-top: .65rem; }
 .lesson-example summary, .lesson-briefing details summary { cursor: pointer; color: var(--cream); }

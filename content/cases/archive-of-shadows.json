@@ -1,44 +1,517 @@
 {
   "id": "archive-of-shadows",
   "number": 5,
-  "status": "draft",
+  "status": "playable",
   "title": "The Archive of Shadows",
   "location": "Westminster",
-  "introduction": "Unclaimed grants keep appearing in a civic archive. Names are repeated and the sums add up precisely.",
+  "introduction": "The public account calls the grants unclaimed. The archive has three receipts for the same grant, each bearing a different payee name.",
   "curriculum": [
+    { "id": "lists", "title": "Lists", "note": "A list holds items in order, including repeats. Use positions starting at 0 to read items and .append(value) to add one." },
+    { "id": "dictionaries", "title": "Dictionaries", "note": "A dictionary connects keys to values. It can represent a record with named fields or a catalogue indexed by ID." },
+    { "id": "iteration", "title": "Iteration", "note": "Visit items with for item in collection. Keep a running total or build a new list as you go." },
+    { "id": "data-lookup", "title": "Data lookup", "note": "Look up a known key with brackets. Use .get(key, default) when the key may be absent." }
+  ],
+  "briefing": {
+    "title": "How the archive keeps its books",
+    "passages": [
+      "Mina Cress puts two books on the table. “The tray tells me what came in. The index tells me where to look.” A list keeps entries in order and can hold the same value twice. Its first position is 0. Try printing the third entry, at position 2.",
+      "A dictionary connects a key to a value. A grant ID can lead to a ward, and a payment record can have fields named ward and amount. Read a field with record[\"ward\"]. When a key might be missing, use .get with a default.",
+      "Walk a list with for, use if to keep relevant items, and build a new list with .append. To turn a list of words into a line, \" \".join(parts) places one space between its words. An empty list gives empty text."
+    ],
+    "snippets": [
+      { "id": "receipt-index", "title": "Read a tray in order", "language": "python", "code": "receipts = [\"A12\", \"G08\", \"A12\"]\nprint(receipts[0])\nfor receipt in receipts:\n    print(receipt)" },
+      { "id": "ward-lookup", "title": "Look up a grant or report an absent one", "language": "python", "code": "wards = {\"G08\": \"Market\", \"H03\": \"Bridge\"}\nfor code in [\"H03\", \"X99\"]:\n    print(wards.get(code, \"unknown\"))" },
+      {
+        "id": "payment-pages",
+        "title": "Read two fields from each record",
+        "language": "python",
+        "code": "pages = [{\"ward\": \"Market\", \"amount\": 4},\n         {\"ward\": \"Bridge\", \"amount\": 7}]\nfor page in pages:\n    print(page[\"ward\"], page[\"amount\"])"
+      }
+    ]
+  },
+  "suspects": [
+    { "id": "cress", "name": "Mina Cress", "description": "Archivist. Kept receipts after being ordered to replace the old payment ledger." },
+    { "id": "tern", "name": "Lionel Tern", "description": "Surveyor. The printed catalogue shows three payees, all drawing on his office’s account." },
+    { "id": "dallow", "name": "Commissioner Abel Dallow", "description": "Signed the diversion order. His office maintains the grants were unclaimed." }
+  ],
+  "evidence": [
     {
-      "id": "lists",
-      "title": "Lists",
-      "note": "Lesson material is in preparation."
+      "id": "numbered-tray",
+      "title": "Numbered archive tray",
+      "body": "Each position holds one slip in arrival order. The first row, from left to right, is A12, G08, H03.",
+      "links": ["middle-slip"]
     },
     {
-      "id": "dictionaries",
-      "title": "Dictionaries",
-      "note": "Lesson material is in preparation."
+      "id": "middle-slip",
+      "title": "Payment slip G08",
+      "body": "The middle shelf holds G08. Count occurrences by grant ID across the tray to see how many G08 slips were filed.",
+      "links": ["repeated-claims"]
     },
     {
-      "id": "iteration",
-      "title": "Iteration",
-      "note": "Lesson material is in preparation."
+      "id": "repeated-claims",
+      "title": "Repeated grant slips",
+      "body": "Three slips repeat G08. They carry different payee names but share a receiving ledger reference.",
+      "links": ["ward-index", "survey-payments"]
     },
     {
-      "id": "data-lookup",
-      "title": "Data lookup",
-      "note": "Lesson material is in preparation."
+      "id": "ward-index",
+      "title": "Ward index",
+      "body": "G08 is Market and H03 is Bridge. Look up the ward by its grant ID.",
+      "links": ["corrected-index"]
+    },
+    {
+      "id": "corrected-index",
+      "title": "Corrected grant catalogue",
+      "body": "One loose slip has no grant entry. The cabinet leaves the ward unknown and excludes the slip from verified totals.",
+      "links": ["survey-payments"]
+    },
+    {
+      "id": "survey-payments",
+      "title": "Survey office receipts",
+      "body": "The Market amounts on the G08 slips entered Tern’s survey account before the grants were declared unclaimed.",
+      "links": ["custody-ledger", "disbursement-record"]
+    },
+    {
+      "id": "custody-ledger",
+      "title": "Archive custody ledger",
+      "body": "Cress kept the catalogue, Tern received the payments, and Dallow’s office sealed the order that moved them.",
+      "links": ["disbursement-record"]
+    },
+    {
+      "id": "exception-sheet",
+      "title": "Unmatched grant codes",
+      "body": "Several entries lack a catalogue match. The audit holds unmatched codes apart from verified payments.",
+      "links": ["disbursement-record"]
+    },
+    {
+      "id": "disbursement-record",
+      "title": "Verified disbursement record",
+      "body": "Dallow approved the payment to Tern. The receipts match the duplicate entries in Fenwick’s ledger and the signed warrant from Southwark.",
+      "links": []
+    },
+    {
+      "id": "tray-letter",
+      "title": "Moriarty’s catalogue card",
+      "body": "KEEP THE REPEATS. Two slips with the same code can record two payments.",
+      "links": ["repeated-claims"]
+    },
+    {
+      "id": "stack-letter",
+      "title": "Moriarty’s stack card",
+      "body": "COUNT THE PAYMENTS. Read the receiving account beneath the printed names.",
+      "links": ["survey-payments"]
+    },
+    {
+      "id": "register-letter",
+      "title": "Moriarty’s register card",
+      "body": "CHECK THE SOURCE. A failure log in Limehouse names a witness nobody saw.",
+      "links": ["disbursement-record"]
     }
   ],
   "rooms": [
     {
       "id": "catalogue",
-      "title": "Catalogue"
+      "title": "Catalogue",
+      "description": "Cress has left a drawer open a finger’s width. Inside lies a paper trail the public catalogue says never existed.",
+      "scene": "registry",
+      "hotspots": [
+        { "id": "lists-keep-order-spot", "label": "Ask Cress about the tray", "object": "desk", "x": 36, "y": 78, "puzzle": "lists-keep-order" },
+        { "id": "middle-grant-spot", "label": "Middle payment slip", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "middle-grant" },
+        { "id": "count-the-claims-spot", "label": "Catalogue interlock", "object": "door", "x": 88, "y": 45, "puzzle": "count-the-claims" },
+        { "id": "archive-blackboard-spot", "label": "Moriarty’s blackboard", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "archive-blackboard" }
+      ],
+      "puzzles": [
+        {
+          "id": "lists-keep-order",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "lists",
+          "title": "Three slips in one tray",
+          "prompt": "Cress lays out [\"G08\", \"H03\", \"G08\"]. “The first and third slips carry the same code. What happens when you loop over the list?”",
+          "awards": ["numbered-tray"],
+          "hints": [
+            "Count positions even when the printed words repeat.",
+            "A list remembers order and keeps duplicate items.",
+            "The loop visits G08, then H03, then G08 again."
+          ],
+          "success": "Cress slides the numbered tray under your lamp.",
+          "feedback": "A repeated value sits in its own position on the list.",
+          "choices": [
+            { "id": "three", "text": "It visits G08, H03, G08 in that order." },
+            { "id": "two", "text": "It visits G08 and H03 once each.", "feedback": "Both copies of G08 stay in the list." },
+            { "id": "sorted", "text": "It rearranges the slips before visiting them.", "feedback": "A plain loop follows the original order." }
+          ],
+          "answer": "three"
+        },
+        {
+          "id": "middle-grant",
+          "type": "fill",
+          "layer": 2,
+          "concept": "lists",
+          "title": "The middle payment slip",
+          "prompt": "The numbered tray reads A12, G08, H03. Retrieve the middle slip by placing its position inside the brackets.",
+          "requires": ["numbered-tray"],
+          "awards": ["middle-slip"],
+          "hints": [
+            "The middle slip is one step after the first.",
+            "Python positions start at 0.",
+            "The positions are 0, 1, 2. Use 1."
+          ],
+          "success": "Cress hands over G08. Its fold looks suspiciously new.",
+          "feedback": "Check the tray from position 0 before counting to the middle.",
+          "template": "tray = [\"A12\", \"G08\", \"H03\"]\nprint(tray[___])",
+          "tokens": [
+            { "id": "first", "text": "0" },
+            { "id": "middle", "text": "1" },
+            { "id": "last", "text": "2" }
+          ],
+          "answer": ["middle"]
+        },
+        {
+          "id": "count-the-claims",
+          "type": "write",
+          "layer": 3,
+          "concept": "iteration",
+          "title": "Count matching slips",
+          "prompt": "Complete count_claims(codes, target) to return how often target appears in codes. With [\"G08\", \"B01\", \"G08\"] and \"G08\", return 2. An empty list has zero matches.",
+          "requires": ["middle-slip"],
+          "awards": ["repeated-claims"],
+          "hints": [
+            "Make a tally for this one target.",
+            "Loop over the list and increase the tally each time a code equals target.",
+            "Use for code in codes: with if code == target:, then return count after the loop."
+          ],
+          "success": "Three G08 claims fall from the interlock, each filed under a different name.",
+          "feedback": "Add to the tally only when the code matches.",
+          "language": "python",
+          "starter": "def count_claims(codes, target):\n    count = 0\n    # Visit every incoming slip.\n    return count",
+          "target": { "mode": "function", "name": "count_claims" },
+          "tests": [
+            { "id": "repeat", "label": "Two slips for G08", "args": [["G08","B01","G08"],"G08"], "expected": 2 },
+            { "id": "absent", "label": "A code never used", "args": [["A12","H03"],"G08"], "expected": 0, "hidden": true },
+            { "id": "empty", "label": "An empty tray", "args": [[],"G08"], "expected": 0, "hidden": true },
+            { "id": "all", "label": "An entire run", "args": [["Q","Q","Q"],"Q"], "expected": 3, "hidden": true }
+          ]
+        },
+        {
+          "id": "catalogue-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "lists",
+          "title": "A card in the catalogue drawer",
+          "prompt": "Complete decode(parts) to return the list’s words in order, with one space between words. For [\"KEEP\", \"PROOF\"] return KEEP PROOF. If the list is empty, return empty text.",
+          "awards": ["tray-letter"],
+          "hints": [
+            "The scraps are already in order.",
+            "One space is the glue between each pair of words.",
+            "Return \" \".join(parts)."
+          ],
+          "success": "Three scraps fit into a very small envelope.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "KEEP / THE / REPEATS",
+          "language": "python",
+          "starter": "def decode(parts):\n    # Join the scraps into one line.\n    pass",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "proof", "label": "Read a short line", "args": [["KEEP","PROOF"]], "expected": "KEEP PROOF" },
+            { "id": "full", "label": "The three scraps", "args": [["KEEP","THE","REPEATS"]], "expected": "KEEP THE REPEATS", "hidden": true },
+            { "id": "empty", "label": "No scraps", "args": [[]], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "archive-blackboard",
+          "type": "trace",
+          "layer": 2,
+          "concept": "lists",
+          "title": "Moriarty’s extra slip",
+          "prompt": "Two scribes signed the same claim. Predict the number this machine prints after one more slip is appended.",
+          "requires": ["numbered-tray"],
+          "hints": [
+            "Count list items, including repeats.",
+            ".append adds one item to the end. len counts the items.",
+            "The list begins with two entries and gains one. It prints 3."
+          ],
+          "success": "The extra slip matches the chalk mark on the drawer.",
+          "feedback": "Follow the list after the append and count its positions.",
+          "language": "python",
+          "snippet": "claims = [\"G08\", \"G08\"]\nclaims.append(\"H03\")\nprint(len(claims))",
+          "answer": "3"
+        }
+      ],
+      "lock": "count-the-claims",
+      "callingCard": { "puzzle": "catalogue-card", "title": "A card in the catalogue drawer", "message": "Do keep the repeats. A man who receives payment twice generally takes the trouble to make the paper look like two different men." },
+      "blackboard": "archive-blackboard"
     },
     {
       "id": "stack-room",
-      "title": "Stack Room"
+      "title": "Stack Room",
+      "description": "High shelves close around the lamp. Cress points to a drawer reserved for the entries nobody can find.",
+      "scene": "archive",
+      "hotspots": [
+        { "id": "read-the-index-spot", "label": "Ward index", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "read-the-index" },
+        { "id": "repair-the-index-spot", "label": "Loose payment slip", "object": "desk", "x": 36, "y": 78, "puzzle": "repair-the-index" },
+        { "id": "add-the-ward-spot", "label": "Receiving cabinet", "object": "safe", "x": 67, "y": 63, "puzzle": "add-the-ward" }
+      ],
+      "puzzles": [
+        {
+          "id": "read-the-index",
+          "type": "trace",
+          "layer": 1,
+          "concept": "dictionaries",
+          "title": "Two requests to the catalogue",
+          "prompt": "G08 appears on all three slips. Trace what the catalogue prints for the known ID and then the absent one, on separate lines.",
+          "requires": ["repeated-claims"],
+          "awards": ["ward-index"],
+          "hints": [
+            "Read the two print lines in order.",
+            "Brackets read the stored value. .get supplies the default for an absent key.",
+            "The first line is Market and the second is unknown."
+          ],
+          "success": "The index locates the receiving ward in Cress’s own hand.",
+          "feedback": "Read G08 from the dictionary, then follow the fallback on the second line.",
+          "language": "python",
+          "snippet": "wards = {\"G08\": \"Market\", \"H03\": \"Bridge\"}\nprint(wards[\"G08\"])\nprint(wards.get(\"K09\", \"unknown\"))",
+          "answer": "Market\nunknown"
+        },
+        {
+          "id": "repair-the-index",
+          "type": "debug",
+          "layer": 2,
+          "concept": "data-lookup",
+          "title": "Handle a missing grant",
+          "prompt": "lookup_ward(wards, code) raises an error on a loose slip. Repair it to return the stored ward name when the code is present and the word unknown otherwise.",
+          "requires": ["ward-index"],
+          "awards": ["corrected-index"],
+          "hints": [
+            "The error appears when the dictionary lacks the code.",
+            ".get takes the key and a default value.",
+            "Return wards.get(code, \"unknown\")."
+          ],
+          "success": "The corrected index keeps the loose slip from interrupting the audit.",
+          "feedback": "Try one filed grant and one absent from the catalogue.",
+          "language": "python",
+          "starter": "def lookup_ward(wards, code):\n    return wards[code]",
+          "target": { "mode": "function", "name": "lookup_ward" },
+          "tests": [
+            { "id": "filed", "label": "A grant in the catalogue", "args": [{"G08":"Market","H03":"Bridge"},"H03"], "expected": "Bridge" },
+            { "id": "loose", "label": "An unfiled slip", "args": [{"G08":"Market"},"X99"], "expected": "unknown", "hidden": true },
+            { "id": "empty", "label": "An empty catalogue", "args": [{},"A12"], "expected": "unknown", "hidden": true }
+          ]
+        },
+        {
+          "id": "add-the-ward",
+          "type": "write",
+          "layer": 3,
+          "concept": "iteration",
+          "title": "Add the ward payments",
+          "prompt": "Complete total_for(entries, ward). Every entry has keys ward and amount. Return the sum of amounts for entries belonging to that ward. For [{\"ward\": \"Market\", \"amount\": 4}, {\"ward\": \"Bridge\", \"amount\": 7}] and Market, return 4.",
+          "requires": ["repeated-claims", "corrected-index"],
+          "awards": ["survey-payments"],
+          "hints": [
+            "Start at zero and visit all the entries.",
+            "Read entry[\"ward\"] in the check, then use entry[\"amount\"] for the sum.",
+            "Add entry[\"amount\"] whenever entry[\"ward\"] == ward. Return the total after the loop."
+          ],
+          "success": "The total exactly matches Tern’s survey receipts.",
+          "feedback": "Watson.js holds back the other ward’s slips. Only the matching amounts belong in this total.",
+          "language": "python",
+          "starter": "def total_for(entries, ward):\n    total = 0\n    # Add the amounts from the requested ward.\n    return total",
+          "target": { "mode": "function", "name": "total_for" },
+          "tests": [
+            { "id": "one", "label": "Two wards and one match", "args": [[{"ward":"Market","amount":4},{"ward":"Bridge","amount":7}],"Market"], "expected": 4 },
+            { "id": "many", "label": "Several Market payments", "args": [[{"ward":"Market","amount":8},{"ward":"Bridge","amount":30},{"ward":"Market","amount":5}],"Market"], "expected": 13, "hidden": true },
+            { "id": "empty", "label": "No payments", "args": [[],"Market"], "expected": 0, "hidden": true },
+            { "id": "none", "label": "An unpaid ward", "args": [[{"ward":"Bridge","amount":6}],"Market"], "expected": 0, "hidden": true }
+          ]
+        },
+        {
+          "id": "stack-room-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "data-lookup",
+          "title": "A card among the index slips",
+          "prompt": "Complete decode(phrases, tag) to return the phrase stored for tag, or empty text for an absent tag. With {\"A\": \"OPEN\"} and A return OPEN.",
+          "awards": ["stack-letter"],
+          "hints": [
+            "The tag is the key.",
+            "Use a dictionary lookup with a fallback.",
+            "Return phrases.get(tag, \"\")."
+          ],
+          "success": "The tag points to an entry on the last shelf.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "K → ?",
+          "language": "python",
+          "starter": "def decode(phrases, tag):\n    # Read the indexed entry.\n    pass",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "open", "label": "A sample tag", "args": [{"A":"OPEN"},"A"], "expected": "OPEN" },
+            { "id": "full", "label": "The tag from the card", "args": [{"J":"COUNT THE NAMES","K":"COUNT THE PAYMENTS"},"K"], "expected": "COUNT THE PAYMENTS", "hidden": true },
+            { "id": "unknown", "label": "An uncatalogued tag", "args": [{"P":"PROOF"},"Z"], "expected": "", "hidden": true }
+          ]
+        }
+      ],
+      "lock": "add-the-ward",
+      "callingCard": { "puzzle": "stack-room-card", "title": "A card among the index slips", "message": "Your sum has found the right account. How curious that the names printed above those receipts are those of people who were never paid." }
     },
     {
       "id": "sealed-register",
-      "title": "Sealed Register"
+      "title": "Sealed Register",
+      "description": "A red ribbon holds the register shut. Its three knots were tied by three different hands.",
+      "scene": "registry",
+      "hotspots": [
+        { "id": "receipt-custody-spot", "label": "Custody ledger", "object": "portrait", "x": 77, "y": 26, "puzzle": "receipt-custody" },
+        { "id": "sort-unmatched-spot", "label": "Exception sheet", "object": "desk", "x": 36, "y": 78, "puzzle": "sort-unmatched" },
+        { "id": "audit-disbursements-spot", "label": "Sealed register", "object": "safe", "x": 67, "y": 63, "puzzle": "audit-disbursements" },
+        { "id": "archive-accusation-spot", "label": "Present your accusation", "object": "door", "x": 88, "y": 45, "puzzle": "archive-accusation" }
+      ],
+      "puzzles": [
+        {
+          "id": "receipt-custody",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "dictionaries",
+          "title": "Who kept which record?",
+          "prompt": "Match each person to one paper. The council can file three payments in one account, but the witnesses still have separate records.",
+          "requires": ["survey-payments"],
+          "awards": ["custody-ledger"],
+          "hints": [
+            "Cress’s own notes point to the catalogue.",
+            "The payee and the person who approved the order were separate people.",
+            "Cress held the catalogue, Tern the receipts, and Dallow the order."
+          ],
+          "success": "Vale draws a thread between the custodian, payee and signer.",
+          "feedback": "Follow the records each person actually held.",
+          "rows": [
+            { "id": "cress", "text": "Cress" },
+            { "id": "tern", "text": "Tern" },
+            { "id": "dallow", "text": "Dallow" }
+          ],
+          "columns": [
+            { "id": "catalogue", "text": "Catalogue" },
+            { "id": "receipts", "text": "Receipts" },
+            { "id": "order", "text": "Order" }
+          ],
+          "observations": [
+            "Cress kept the book with the ward lookup.",
+            "The receipts followed the money to Tern’s office.",
+            "Each person held one record. The sealed order stayed with the officer who signed it."
+          ],
+          "answer": { "cress": "catalogue", "tern": "receipts", "dallow": "order" }
+        },
+        {
+          "id": "sort-unmatched",
+          "type": "parsons",
+          "layer": 2,
+          "concept": "data-lookup",
+          "title": "Flag the unfiled slips",
+          "prompt": "The machine supplies codes, a list of grant IDs, and known, a dictionary. Collect the IDs with no dictionary entry, then print the resulting list once. code not in known checks for a missing key.",
+          "requires": ["custody-ledger", "corrected-index"],
+          "awards": ["exception-sheet"],
+          "hints": [
+            "Create an empty list for the missing slips first.",
+            "The append belongs inside the if, inside the loop. Print after the loop.",
+            "Order the empty list, for loop, check, append and print."
+          ],
+          "success": "The machine files unverified slips for separate inquiry.",
+          "feedback": "Check the indentation. Only a missing key should trigger the append.",
+          "lines": [
+            { "id": "append", "text": "        missing.append(code)" },
+            { "id": "print", "text": "print(missing)" },
+            { "id": "if", "text": "    if code not in known:" },
+            { "id": "loop", "text": "for code in codes:" },
+            { "id": "empty", "text": "missing = []" }
+          ],
+          "answer": ["empty", "loop", "if", "append", "print"]
+        },
+        {
+          "id": "audit-disbursements",
+          "type": "write",
+          "layer": 3,
+          "concept": "data-lookup",
+          "title": "Verify the survey disbursements",
+          "prompt": "Complete audit_grants(codes, payees, recipient). Return the grant IDs whose known payee equals recipient, in the same order and with repeats kept. Ignore IDs with no known payee. For [\"A1\", \"X9\", \"A1\"], {\"A1\": \"Survey\"} and Survey, return [\"A1\", \"A1\"]. Recipient is always a nonempty name.",
+          "requires": ["survey-payments", "exception-sheet", "repeated-claims"],
+          "awards": ["disbursement-record"],
+          "hints": [
+            "Walk the incoming list in its own order.",
+            "Look up payees.get(code, \"\") and append the matching IDs.",
+            "For every code, append it to matches if payees.get(code, \"\") == recipient. Return matches."
+          ],
+          "success": "The verified register connects the missing relief to the signature on the warrant.",
+          "feedback": "Recheck an unfiled ID and a repeated payment. Every known match belongs in the result.",
+          "language": "python",
+          "starter": "def audit_grants(codes, payees, recipient):\n    matches = []\n    # Keep the matching slips in order.\n    return matches",
+          "target": { "mode": "function", "name": "audit_grants" },
+          "tests": [
+            { "id": "audit", "label": "Two repeated known payments", "args": [["A1","X9","A1"],{"A1":"Survey"},"Survey"], "expected": ["A1","A1"] },
+            { "id": "order", "label": "One recipient among several", "args": [["B1","A1","C1","B1"],{"A1":"Civic","B1":"Survey","C1":"Survey"},"Survey"], "expected": ["B1","C1","B1"], "hidden": true },
+            { "id": "empty", "label": "No verified payments", "args": [["X9"],{},"Survey"], "expected": [], "hidden": true },
+            { "id": "none", "label": "No incoming slips", "args": [[],{"A1":"Survey"},"Survey"], "expected": [], "hidden": true }
+          ]
+        },
+        {
+          "id": "register-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "iteration",
+          "title": "A card tied to the register",
+          "prompt": "Complete decode(words, keys) to look up each key in the words dictionary, then return the results joined by single spaces. Every supplied key is present. For {\"A\": \"OPEN\", \"B\": \"FILE\"} and [\"A\", \"B\"], return OPEN FILE.",
+          "awards": ["register-letter"],
+          "hints": [
+            "Follow the keys list.",
+            "Collect words[key] for each key, then join the collected words.",
+            "Append words[key] to parts for each key in keys and return \" \".join(parts)."
+          ],
+          "success": "A pinpoint on the back of the card marks Limehouse.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "2 / 7 / 4",
+          "language": "python",
+          "starter": "def decode(words, keys):\n    parts = []\n    # Read the keys from left to right.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "short", "label": "A two-key label", "args": [{"A":"OPEN","B":"FILE"},["A","B"]], "expected": "OPEN FILE" },
+            { "id": "full", "label": "The numbered keys", "args": [{"2":"CHECK","4":"SOURCE","7":"THE"},["2","7","4"]], "expected": "CHECK THE SOURCE", "hidden": true },
+            { "id": "repeat", "label": "A repeated key", "args": [{"a":"KEEP","b":"READ"},["b","a","a"]], "expected": "READ KEEP KEEP", "hidden": true }
+          ]
+        },
+        {
+          "id": "archive-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "dictionaries",
+          "title": "The Westminster accusation",
+          "prompt": "The ledger, warrant and receipts can be read together at last. Which conclusion can Vale sign?",
+          "requires": [
+            "repeated-claims",
+            "survey-payments",
+            "disbursement-record",
+            "tray-letter",
+            "stack-letter",
+            "register-letter"
+          ],
+          "hints": [
+            "The repeated codes tell you which slips to compare.",
+            "The warrant names the recipient. The receipts show actual payments.",
+            "Dallow’s order diverted relief to Tern’s office."
+          ],
+          "success": "Vale files the warrant under Dallow’s signature. A telegram is waiting from Limehouse.",
+          "feedback": "Check the names against the payment account and the signature on the order.",
+          "choices": [
+            { "id": "repeat-only", "text": "The repeated grant code proves Cress took the funds.", "feedback": "Compare the custodian of the catalogue with the name on the receiving account." },
+            { "id": "verified", "text": "Dallow’s signed order directed the duplicated relief payments to Tern’s office." },
+            { "id": "no-payment", "text": "The grants all went unclaimed, as the public account says.", "feedback": "The survey receipts show payments against the repeated slips." }
+          ],
+          "answer": "verified"
+        }
+      ],
+      "lock": "audit-disbursements",
+      "callingCard": {
+        "puzzle": "register-card",
+        "title": "A card tied to the register",
+        "message": "Check the source. I say this as someone newly suspected of tampering with a Limehouse warning register. Your inspector is about to receive a very neat accusation. I wonder whether it will survive an untidy question."
+      }
     }
-  ]
+  ],
+  "accusation": "archive-accusation",
+  "summary": "Case closed. You read lists in order, looked up dictionary values, filtered records, and kept a running total. The receipts and the warrant are on the same file. A fresh charge against Moriarty awaits in Limehouse."
 }

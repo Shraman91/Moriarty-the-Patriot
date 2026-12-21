@@ -80,3 +80,9 @@
 - The Clockmaker’s Cipher establishes the timing of the relief coach’s departure. The Forger’s Workshop separates the person who copied the warrant from the official who signed it. Both continue the forged-seal thread from The Locked Study.
 - Case Files still lets a learner open any published case. When an accusation closes an investigation, its last room links to the next published case in number order. Each case supplies the evidence needed for its own accusation so a learner can revisit a topic independently.
 - New room illustrations use the data-driven scene field. The campaign browser tests solve each room and exercise its Python solutions, cards, and bonus blackboard with an empty save.
+
+## Cases 5 and 6
+
+- The archive uses lists of payment records and dictionary lookups to investigate the relief accounts. The Limehouse case follows a genuine software error, a falsified attribution, and a signed revision.
+- The Limehouse briefing includes an intentional NameError for learners to fix. Its challenges treat empty and missing authors as unidentified so the player can distinguish a gap in the evidence from a known attribution.
+- The scene art also appears in the new lesson briefings. Each lesson’s explanation and runnable examples stay in the case JSON.

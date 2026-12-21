@@ -5,6 +5,7 @@ import { BookOpen, Play } from "lucide-react";
 import type { PlayableCase } from "@/engine/schema";
 import { execute } from "@/runner/sandbox";
 import { inspectorNote, timeoutNote, unavailableNote } from "@/runner/notes";
+import { SceneIllustration } from "./scene-illustration";
 
 type Snippet = PlayableCase["briefing"]["snippets"][number];
 
@@ -57,6 +58,7 @@ export function LessonBriefing({ file, begin }: { file: PlayableCase; begin: () 
   return (
     <section className="lesson-briefing">
       <p className="title-kicker"><BookOpen size={19} /> Lesson briefing</p>
+      <SceneIllustration scene={file.rooms[0].scene} briefing />
       {file.briefing.passages.map((passage) => <p key={passage}>{passage}</p>)}
       {file.briefing.snippets.map((snippet) => <Example key={snippet.id} snippet={snippet} />)}
       <details><summary>Persons of interest</summary><dl>{file.suspects.map((suspect) => (

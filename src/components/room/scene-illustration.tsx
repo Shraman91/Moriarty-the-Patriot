@@ -1,6 +1,6 @@
 import type { Room } from "@/engine/schema";
 
-export function SceneIllustration({ scene }: { scene: Room["scene"] }) {
+function sceneArt(scene: Room["scene"]) {
   switch (scene) {
     case "clockworks":
       return (
@@ -69,4 +69,10 @@ export function SceneIllustration({ scene }: { scene: Room["scene"] }) {
     default:
       return null;
   }
+}
+
+export function SceneIllustration({ scene, briefing = false }: { scene: Room["scene"]; briefing?: boolean }) {
+  const art = sceneArt(scene);
+  if (!briefing || !art) return art;
+  return <svg viewBox="280 26 236 174" className="briefing-illustration" aria-hidden="true">{art}</svg>;
 }

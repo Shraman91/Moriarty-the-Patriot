@@ -77,7 +77,8 @@ const files = Object.keys(campaignSolutions).map(loadCase);
 
 for (const [index, file] of files.entries()) {
   test(`@campaign closes ${file.title} from a fresh save`, async ({ page }) => {
-    test.setTimeout(360_000);
+    test.setTimeout(540_000);
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const solutions = campaignSolutions[file.id];
     await page.goto("/cases");
     await page.getByRole("link", { name: new RegExp(file.title) }).click();
@@ -96,13 +97,18 @@ for (const [index, file] of files.entries()) {
 
       for (const puzzle of [...ordinary, ...(room.blackboard ? [getPuzzle(room.blackboard)] : []), getPuzzle(room.lock)]) {
         const dossier = await open(page, labelFor(puzzle.id));
+        if (puzzle.id === "repair-the-template") {
+          await dossier.getByRole("button", { name: "Run tests" }).click();
+          const report = dossier.getByRole("region", { name: "Lab report" });
+          await expect(report.getByText(/A name appeared before it was defined/)).toBeVisible({ timeout: 70_000 });
+        }
         await submitPuzzle(dossier, puzzle, solutions);
         await close(dossier);
       }
 
       const card = await open(page, room.callingCard.title);
       await submitPuzzle(card, getPuzzle(room.callingCard.puzzle), solutions);
-      await expect(card.getByText(room.callingCard.message, { exact: true })).toBeVisible();
+      await expect(card.getByRole("blockquote")).toContainText(room.callingCard.message);
       await close(card);
 
       if (roomIndex < file.rooms.length - 1) {

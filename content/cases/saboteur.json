@@ -1,44 +1,572 @@
 {
   "id": "saboteur",
   "number": 6,
-  "status": "draft",
+  "status": "playable",
   "title": "The Saboteur",
   "location": "Limehouse",
-  "introduction": "A faulty device implicates Moriarty. Watson.js notices that someone rewrote the failure log.",
+  "introduction": "The warning register printed Moriarty’s name after a malfunction. The raw page has a blank where a name should be.",
   "curriculum": [
+    { "id": "reading-errors", "title": "Reading errors", "note": "Start with the last line of a Python error to identify its type and message. Follow the reported line in your code." },
+    { "id": "debugging", "title": "Debugging", "note": "Reproduce the bad behavior with a small input. Change the suspect instruction, then retest both the failing and ordinary inputs." },
+    { "id": "tracing", "title": "Tracing", "note": "Track key values from one line or loop pass to the next. Compare what the program does with the rule it should follow." },
+    { "id": "edge-cases", "title": "Edge cases", "note": "Test boundaries such as a value equal to the cutoff, an empty list, or a missing key. Decide what each case should produce." }
+  ],
+  "briefing": {
+    "title": "An inspector’s notes on errors",
+    "passages": [
+      "Iona Beck lays the untouched printout beside the official one. “The device failed. The report, however, succeeded beautifully.” Start with the last line of an error message. It names the problem. Then read the line number and check the value or the spelling there.",
+      "A useful test gives you a small way to reproduce a fault. The first example contains a deliberate NameError. Run it, read the inspector’s note, then make readng match reading and run it again.",
+      "An edge case can be an empty list, a missing key or a reading exactly at a threshold. Decide what a correct result looks like and test it. The second example begins with an empty list. Give it one entry and see why the empty check protects the last-position lookup."
+    ],
+    "snippets": [
+      { "id": "a-missing-name", "title": "Fix a deliberate spelling error", "language": "python", "code": "reading = 5\nprint(readng)" },
+      { "id": "detail-at-the-edge", "title": "Run the register with and without entries", "language": "python", "code": "events = []\nif len(events) == 0:\n    print(\"no entry\")\nelse:\n    print(events[len(events) - 1])" }
+    ]
+  },
+  "suspects": [
+    { "id": "beck", "name": "Iona Beck", "description": "Signal clerk. Saved the raw error and the first printed report before anyone sent for a replacement." },
+    { "id": "pike", "name": "Owen Pike", "description": "Porter. Delivered the original and the edited report on separate rounds." },
+    { "id": "dallow", "name": "Commissioner Abel Dallow", "description": "His office supplied the revised report, which names Moriarty as the author of an unmarked entry." }
+  ],
+  "evidence": [
     {
-      "id": "reading-errors",
-      "title": "Reading errors",
-      "note": "Lesson material is in preparation."
+      "id": "raw-error",
+      "title": "Unedited error print",
+      "body": "The original device failed while spelling a variable name. Beck saved the traceback before any suspect was named.",
+      "links": ["template-proof"]
     },
     {
-      "id": "debugging",
-      "title": "Debugging",
-      "note": "Lesson material is in preparation."
+      "id": "template-proof",
+      "title": "Original label template",
+      "body": "The status printer is supposed to read the author field from the record. It has a separate routine that retrieves the last raw entry.",
+      "links": ["original-strip"]
     },
     {
-      "id": "tracing",
-      "title": "Tracing",
-      "note": "Lesson material is in preparation."
+      "id": "original-strip",
+      "title": "Original register strip",
+      "body": "The last surviving entry has a recorded time and an empty author field. The official report assigns a name to the same entry.",
+      "links": ["inclusive-mark", "report-copies"]
     },
     {
-      "id": "edge-cases",
-      "title": "Edge cases",
-      "note": "Lesson material is in preparation."
+      "id": "inclusive-mark",
+      "title": "Warning cutoff plate",
+      "body": "The clerk’s rule includes readings exactly equal to the cutoff. The plate shows when a warning should first appear.",
+      "links": ["boundary-report"]
+    },
+    {
+      "id": "boundary-report",
+      "title": "Corrected warning tally",
+      "body": "The original strip includes one warning at equality. When the counter agrees, its corrected timeline can be read against the official report.",
+      "links": ["first-warning"]
+    },
+    {
+      "id": "first-warning",
+      "title": "First warning in order",
+      "body": "The first true warning occurred before the official accusation was filed. Its paper copy came from Beck’s printer and carried no author’s name.",
+      "links": ["report-copies", "provenance-slip"]
+    },
+    {
+      "id": "report-copies",
+      "title": "Two delivery copies",
+      "body": "Beck kept the raw printout, Pike carried the envelope, and Dallow signed the replacement report on the delivery docket.",
+      "links": ["unattributed-row", "provenance-slip"]
+    },
+    {
+      "id": "unattributed-row",
+      "title": "Blank author row",
+      "body": "The signed replacement routine inserts MORIARTY whenever the author field is empty. The source records no identification for those rows.",
+      "links": ["provenance-slip"]
+    },
+    {
+      "id": "provenance-slip",
+      "title": "Signed revision and source copy",
+      "body": "Dallow’s office placed the fallback instruction in the signed revision and filed it as if it named an eyewitness. Beck preserved the unchanged source.",
+      "links": []
+    },
+    {
+      "id": "boiler-letter",
+      "title": "Moriarty’s unwritten name",
+      "body": "KEEP ORIGINAL. An empty field deserves to remain empty until you can support a name.",
+      "links": ["original-strip"]
+    },
+    {
+      "id": "circuit-letter",
+      "title": "Moriarty’s cutoff note",
+      "body": "FIND THE FIRST. Place the first actual warning before the accusation.",
+      "links": ["first-warning"]
+    },
+    {
+      "id": "control-letter",
+      "title": "Moriarty’s corrected report",
+      "body": "TAKE THE ORIGINAL. Copies of the campaign evidence wait at Tower Hill.",
+      "links": ["provenance-slip"]
     }
   ],
   "rooms": [
     {
       "id": "the-boiler-house",
-      "title": "The Boiler House"
+      "title": "The Boiler House",
+      "description": "The old boiler is cold. The municipal warning register still sits beside it, and someone has clipped a revised report to its case.",
+      "scene": "signal-house",
+      "hotspots": [
+        { "id": "read-the-error-spot", "label": "Beck’s traceback", "object": "desk", "x": 36, "y": 78, "puzzle": "read-the-error" },
+        { "id": "repair-the-template-spot", "label": "Label template", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "repair-the-template" },
+        { "id": "last-known-entry-spot", "label": "Raw register drawer", "object": "safe", "x": 67, "y": 63, "puzzle": "last-known-entry" },
+        { "id": "empty-slate-spot", "label": "Moriarty’s blackboard", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "empty-slate" }
+      ],
+      "puzzles": [
+        {
+          "id": "read-the-error",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "reading-errors",
+          "title": "The last line of the error",
+          "prompt": "Beck’s sheet reads NameError: name 'readng' is not defined. The first instruction was reading = 5. Which part would you check first?",
+          "awards": ["raw-error"],
+          "hints": [
+            "Compare the two spellings carefully.",
+            "NameError means Python could not find a name it was asked to use.",
+            "Change readng on the failing line to reading."
+          ],
+          "success": "Beck folds the actual error into your file.",
+          "feedback": "Watson.js places the assignment beside the error and examines every letter.",
+          "choices": [
+            { "id": "spelling", "text": "Check the spelling of readng against reading." },
+            { "id": "value", "text": "Change the value from 5 to 10.", "feedback": "The error identifies the name. Both numbers would still be assigned to reading." },
+            { "id": "position", "text": "Find the last position in a list.", "feedback": "A position outside a list would normally produce an IndexError. This message names an undefined variable." }
+          ],
+          "answer": "spelling"
+        },
+        {
+          "id": "repair-the-template",
+          "type": "debug",
+          "layer": 2,
+          "concept": "debugging",
+          "title": "Repair the author label",
+          "prompt": "The printer supplies label_author(record) with a dictionary that always contains an author key. Repair the NameError so the function returns the author from that dictionary. For {\"author\": \"Beck\"}, return Beck.",
+          "requires": ["raw-error"],
+          "awards": ["template-proof"],
+          "hints": [
+            "Find the spelling used in the function header.",
+            "The parameter supplies the dictionary every time the function runs.",
+            "Return record[\"author\"] with record spelled as it is in the header."
+          ],
+          "success": "The printer shows the name drawn from the raw record.",
+          "feedback": "The inspector’s note points to the dictionary’s variable name.",
+          "language": "python",
+          "starter": "def label_author(record):\n    return recrod[\"author\"]",
+          "target": { "mode": "function", "name": "label_author" },
+          "tests": [
+            { "id": "known", "label": "Beck’s label", "args": [{"author":"Beck"}], "expected": "Beck" },
+            { "id": "changed", "label": "A different author", "args": [{"author":"Pike"}], "expected": "Pike", "hidden": true },
+            { "id": "blank", "label": "A blank field", "args": [{"author":""}], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "last-known-entry",
+          "type": "debug",
+          "layer": 3,
+          "concept": "edge-cases",
+          "title": "Read the last raw entry",
+          "prompt": "Repair last_event(events) to return the last string in the list or the text no entry for an empty list. The old drawer reads the position equal to the length of the list and fails.",
+          "requires": ["template-proof"],
+          "awards": ["original-strip"],
+          "hints": [
+            "Try a list with one entry. It has length 1 and its only position is 0.",
+            "The last ordinary position is len(events) - 1. An empty list has no position to read.",
+            "Return \"no entry\" if len(events) == 0; otherwise return events[len(events) - 1]."
+          ],
+          "success": "The drawer yields the raw strip. Someone has filled in a name on the official copy.",
+          "feedback": "Watson.js tests one entry, then removes it. Give both inputs a result.",
+          "language": "python",
+          "starter": "def last_event(events):\n    return events[len(events)]",
+          "target": { "mode": "function", "name": "last_event" },
+          "tests": [
+            { "id": "two", "label": "Two register entries", "args": [["trace","warning"]], "expected": "warning" },
+            { "id": "empty", "label": "The untouched page", "args": [[]], "expected": "no entry", "hidden": true },
+            { "id": "single", "label": "A one-entry register", "args": [["first"]], "expected": "first", "hidden": true }
+          ]
+        },
+        {
+          "id": "boiler-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "edge-cases",
+          "title": "A card in the raw register",
+          "prompt": "Complete decode(tokens) to keep the nonempty strings in order and return them joined with single spaces. For [\"KEEP\", \"\", \"PROOF\"], return KEEP PROOF. An all-blank list gives empty text.",
+          "awards": ["boiler-letter"],
+          "hints": [
+            "The empty strings are separators left in the tray.",
+            "Build a list containing only the strings whose value differs from \"\".",
+            "Under for token in tokens:, append only if token != \"\". Return \" \".join(parts)."
+          ],
+          "success": "The printout leaves an honest gap and a readable message.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "KEEP / [blank] / ORIGINAL",
+          "language": "python",
+          "starter": "def decode(tokens):\n    parts = []\n    # Keep the words written on the strip.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "example", "label": "Words with one gap", "args": [["KEEP","","PROOF"]], "expected": "KEEP PROOF" },
+            { "id": "full", "label": "The card’s gaps", "args": [["KEEP","","","ORIGINAL",""]], "expected": "KEEP ORIGINAL", "hidden": true },
+            { "id": "blank", "label": "Only gaps", "args": [["",""]], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "empty-slate",
+          "type": "trace",
+          "layer": 2,
+          "concept": "edge-cases",
+          "title": "The missing field",
+          "prompt": "A machine is only as honest as its fallback. Moriarty has erased the printed lines. Trace the author lookup for each record.",
+          "requires": ["raw-error"],
+          "hints": [
+            "First see whether the key is present.",
+            ".get uses its default for a missing key. A present value comes straight from the record.",
+            "The first lookup prints Beck. The second prints unknown."
+          ],
+          "success": "Chalk dust collects in the gap beneath unknown.",
+          "feedback": "Check each record for the author key before using its fallback.",
+          "language": "python",
+          "snippet": "print({\"author\": \"Beck\"}.get(\"author\", \"unknown\"))\nprint({}.get(\"author\", \"unknown\"))",
+          "answer": "Beck\nunknown"
+        }
+      ],
+      "lock": "last-known-entry",
+      "callingCard": { "puzzle": "boiler-card", "title": "A card in the raw register", "message": "The report assures me I was there. I assure the report it was absent from my evening. Let us ask the original while it is still willing to testify." },
+      "blackboard": "empty-slate"
     },
     {
       "id": "circuit-gallery",
-      "title": "Circuit Gallery"
+      "title": "Circuit Gallery",
+      "description": "A paper roll sags beneath three dead indicator lamps. Beck wrote the intended warning threshold in the margin.",
+      "scene": "office",
+      "hotspots": [
+        { "id": "follow-the-tally-spot", "label": "Cutoff plate", "object": "globe", "x": 47, "y": 73, "puzzle": "follow-the-tally" },
+        { "id": "repair-the-threshold-spot", "label": "Warning tally", "object": "desk", "x": 36, "y": 78, "puzzle": "repair-the-threshold" },
+        { "id": "find-first-warning-spot", "label": "Timeline cabinet", "object": "safe", "x": 67, "y": 63, "puzzle": "find-first-warning" }
+      ],
+      "puzzles": [
+        {
+          "id": "follow-the-tally",
+          "type": "trace",
+          "layer": 1,
+          "concept": "tracing",
+          "title": "Follow the tally",
+          "prompt": "The raw strip carries readings of 2, 4 and 5. The cutoff is 4. Trace the running count after each reading and enter the three printed lines.",
+          "requires": ["original-strip"],
+          "awards": ["inclusive-mark"],
+          "hints": [
+            "The count begins at zero.",
+            "Add one for each reading that meets or exceeds 4. The print runs every time.",
+            "The numbers are 0, 1 and 2, one per line."
+          ],
+          "success": "The plate confirms that equality counts as a warning.",
+          "feedback": "At each reading, update the count only if the condition is true. Then write that pass’s printed value.",
+          "language": "python",
+          "snippet": "warnings = 0\nfor reading in [2, 4, 5]:\n    if reading >= 4:\n        warnings += 1\n    print(warnings)",
+          "answer": "0\n1\n2"
+        },
+        {
+          "id": "repair-the-threshold",
+          "type": "debug",
+          "layer": 2,
+          "concept": "edge-cases",
+          "title": "Restore the boundary",
+          "prompt": "alarm_count(readings, cutoff) should return how many readings are at least cutoff. The lab misses the warning exactly on the line. Repair the comparison.",
+          "requires": ["inclusive-mark"],
+          "awards": ["boundary-report"],
+          "hints": [
+            "Test a reading equal to cutoff.",
+            "Strictly greater excludes equality. At least includes it.",
+            "Change reading > cutoff to reading >= cutoff."
+          ],
+          "success": "The warning at the boundary reappears in the corrected tally.",
+          "feedback": "Run a sample containing a value exactly at the cutoff.",
+          "language": "python",
+          "starter": "def alarm_count(readings, cutoff):\n    total = 0\n    for reading in readings:\n        if reading > cutoff:\n            total += 1\n    return total",
+          "target": { "mode": "function", "name": "alarm_count" },
+          "tests": [
+            { "id": "boundary", "label": "Below, at and above", "args": [[3,4,5],4], "expected": 2 },
+            { "id": "empty", "label": "No readings", "args": [[],4], "expected": 0, "hidden": true },
+            { "id": "equal", "label": "Three at the limit", "args": [[8,8,8],8], "expected": 3, "hidden": true }
+          ]
+        },
+        {
+          "id": "find-first-warning",
+          "type": "write",
+          "layer": 3,
+          "concept": "tracing",
+          "title": "Locate the first warning",
+          "prompt": "Complete first_warning(records, cutoff). Each record has keys name and reading. In list order, return the name of the first record whose reading is at least cutoff. If no record qualifies, return clear. For [{\"name\": \"Bell\", \"reading\": 4}] and 4, return Bell.",
+          "requires": ["original-strip", "boundary-report"],
+          "awards": ["first-warning"],
+          "hints": [
+            "Read the records from the beginning of the strip.",
+            "A return inside the successful if ends the search. Put the fallback after the loop.",
+            "For each record, if record[\"reading\"] >= cutoff, return record[\"name\"]. Return \"clear\" after the loop."
+          ],
+          "success": "The timeline cabinet places the first warning before the official accusation.",
+          "feedback": "Trace two matching records, then trace a list with none. Take the first qualifying name.",
+          "language": "python",
+          "starter": "def first_warning(records, cutoff):\n    # Search in the order printed.\n    return \"clear\"",
+          "target": { "mode": "function", "name": "first_warning" },
+          "tests": [
+            { "id": "first", "label": "An exact match at the boundary", "args": [[{"name":"Bell","reading":4},{"name":"Desk","reading":6}],4], "expected": "Bell" },
+            { "id": "later", "label": "A quiet reading before the warning", "args": [[{"name":"Quiet","reading":2},{"name":"Signal","reading":5}],4], "expected": "Signal", "hidden": true },
+            { "id": "none", "label": "No warning", "args": [[{"name":"Quiet","reading":3}],4], "expected": "clear", "hidden": true },
+            { "id": "empty", "label": "A fresh roll", "args": [[],4], "expected": "clear", "hidden": true }
+          ]
+        },
+        {
+          "id": "circuit-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "tracing",
+          "title": "A card under the paper roll",
+          "prompt": "Complete decode(rows, tag). Each row contains keys tag and text. Return the text from the first row with the requested tag. When no row matches, return empty text.",
+          "awards": ["circuit-letter"],
+          "hints": [
+            "Read the rows from the top of the roll.",
+            "Return when a row’s tag equals your tag.",
+            "Return row[\"text\"] at the first match. Return \"\" at the end if you have found none."
+          ],
+          "success": "Watson.js clips the decoded card to the start of the timeline.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "Tag: reading",
+          "language": "python",
+          "starter": "def decode(rows, tag):\n    # Find the first matching row.\n    return \"\"",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "sample", "label": "Two matching notes", "args": [[{"tag":"note","text":"READ THIS"},{"tag":"note","text":"LATER NOTE"}],"note"], "expected": "READ THIS" },
+            { "id": "full", "label": "The tag on the card", "args": [[{"tag":"record","text":"WAIT"},{"tag":"reading","text":"FIND THE FIRST"}],"reading"], "expected": "FIND THE FIRST", "hidden": true },
+            { "id": "none", "label": "A tag that never appears", "args": [[{"tag":"first","text":"PRINT"}],"other"], "expected": "", "hidden": true }
+          ]
+        }
+      ],
+      "lock": "find-first-warning",
+      "callingCard": {
+        "puzzle": "circuit-card",
+        "title": "A card under the paper roll",
+        "message": "The commissioner’s account begins at the end. It is a convenience available to a man deciding which result he intends to obtain. Your timeline is somewhat less obliging."
+      }
     },
     {
       "id": "the-false-control",
-      "title": "The False Control"
+      "title": "The False Control",
+      "description": "Two reports lie beneath the glass. Their first pages agree, which is precisely where a hurried reader would stop.",
+      "scene": "signal-house",
+      "hotspots": [
+        { "id": "deliveries-spot", "label": "Delivery docket", "object": "portrait", "x": 77, "y": 26, "puzzle": "deliveries" },
+        { "id": "repair-attribution-spot", "label": "Replacement routine", "object": "desk", "x": 36, "y": 78, "puzzle": "repair-attribution" },
+        { "id": "compare-the-reports-spot", "label": "Glass report case", "object": "safe", "x": 67, "y": 63, "puzzle": "compare-the-reports" },
+        { "id": "saboteur-accusation-spot", "label": "Present your accusation", "object": "door", "x": 88, "y": 45, "puzzle": "saboteur-accusation" }
+      ],
+      "puzzles": [
+        {
+          "id": "deliveries",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "tracing",
+          "title": "Trace the two deliveries",
+          "prompt": "Match each person to the item they left behind. Compare the first warning time with the time on the delivery docket.",
+          "requires": ["first-warning", "original-strip"],
+          "awards": ["report-copies"],
+          "hints": [
+            "Place the clerk at the device when it first printed.",
+            "The porter’s entry records transport. The commissioner signed the replacement.",
+            "Beck kept the raw strip, Pike handled the envelope, Dallow signed the replacement."
+          ],
+          "success": "Vale marks the two reports as separate exhibits.",
+          "feedback": "Check the timeline. Record the job each witness carried out.",
+          "rows": [
+            { "id": "beck", "text": "Beck" },
+            { "id": "pike", "text": "Pike" },
+            { "id": "dallow", "text": "Dallow" }
+          ],
+          "columns": [
+            { "id": "raw", "text": "Raw strip" },
+            { "id": "bag", "text": "Envelope" },
+            { "id": "revised", "text": "Replacement" }
+          ],
+          "observations": [
+            "The clerk kept the narrow strip that printed at the first warning.",
+            "Pike’s docket records a sealed envelope picked up on the later delivery.",
+            "Each person handled one of the three exhibits. The replacement was signed at the commissioner’s office."
+          ],
+          "answer": { "beck": "raw", "pike": "bag", "dallow": "revised" }
+        },
+        {
+          "id": "repair-attribution",
+          "type": "debug",
+          "layer": 2,
+          "concept": "debugging",
+          "title": "The inserted name",
+          "prompt": "Repair label_source(record) so it returns the author when the author key holds a nonempty name and unidentified when the key is missing or its string is empty. The starter substitutes a person’s name for a gap.",
+          "requires": ["report-copies"],
+          "awards": ["unattributed-row"],
+          "hints": [
+            "Look for the branch that handles an empty author.",
+            "An empty string is false in a condition. .get can give you that string if the key is missing.",
+            "Keep the known author and replace the fallback with return \"unidentified\"."
+          ],
+          "success": "The same raw row now prints as unidentified. Vale initials the repaired rule.",
+          "feedback": "Run the missing key and the empty string cases. Both should print the same unknown status in the report.",
+          "language": "python",
+          "starter": "def label_source(record):\n    author = record.get(\"author\", \"\")\n    if not author:\n        return \"MORIARTY\"\n    return author",
+          "target": { "mode": "function", "name": "label_source" },
+          "tests": [
+            { "id": "known", "label": "A named entry", "args": [{"author":"Beck"}], "expected": "Beck" },
+            { "id": "blank", "label": "A blank author field", "args": [{"author":""}], "expected": "unidentified", "hidden": true },
+            { "id": "missing", "label": "No author field", "args": [{}], "expected": "unidentified", "hidden": true }
+          ]
+        },
+        {
+          "id": "compare-the-reports",
+          "type": "write",
+          "layer": 3,
+          "concept": "edge-cases",
+          "title": "Find changed attributions",
+          "prompt": "Complete changed_rows(records). Each row has an id and the official claimed name. The original author may be missing or empty. Return, in order, a list of ids for rows with a known original author different from the claimed name. Leave rows with no known original author for separate review. For [{\"id\": \"T1\", \"author\": \"Beck\", \"claimed\": \"Pike\"}], return [\"T1\"].",
+          "requires": ["first-warning", "report-copies", "unattributed-row"],
+          "awards": ["provenance-slip"],
+          "hints": [
+            "Compare a known pair of names before recording a changed row.",
+            "Look up author with a default of empty text. Require that it is nonempty and different from row[\"claimed\"].",
+            "Append row[\"id\"] when author != \"\" and author != row[\"claimed\"]. Return the list after the loop."
+          ],
+          "success": "The discrepancies lead to one signed revision. Beck puts the matching original beside it.",
+          "feedback": "Keep two questions separate. Was an author recorded, and did the official copy change that author?",
+          "language": "python",
+          "starter": "def changed_rows(records):\n    changed = []\n    # Compare each known author with the official claim.\n    return changed",
+          "target": { "mode": "function", "name": "changed_rows" },
+          "tests": [
+            { "id": "changed", "label": "A named author changed", "args": [[{"id":"T1","author":"Beck","claimed":"Pike"}]], "expected": ["T1"] },
+            {
+              "id": "mixed",
+              "label": "Named, missing and unchanged attributions",
+              "args": [
+                [
+                  {
+                    "id": "A",
+                    "author": "",
+                    "claimed": "Moriarty"
+                  },
+                  {
+                    "id": "B",
+                    "author": "Pike",
+                    "claimed": "Beck"
+                  },
+                  {
+                    "id": "C",
+                    "author": "Beck",
+                    "claimed": "Beck"
+                  },
+                  {
+                    "id": "D",
+                    "claimed": "Moriarty"
+                  },
+                  {
+                    "id": "E",
+                    "author": "Beck",
+                    "claimed": "Dallow"
+                  }
+                ]
+              ],
+              "expected": ["B", "E"],
+              "hidden": true
+            },
+            { "id": "empty", "label": "No rows", "args": [[]], "expected": [], "hidden": true }
+          ]
+        },
+        {
+          "id": "control-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "debugging",
+          "title": "A card in the unedited copy",
+          "prompt": "Complete decode(records) to return the words from rows with status equal to original, joined by single spaces in list order. Each row has status and word keys. With no original rows, return empty text.",
+          "awards": ["control-letter"],
+          "hints": [
+            "The status is written on the back of each word.",
+            "Append row[\"word\"] only when row[\"status\"] == \"original\".",
+            "Collect the words during the loop and return \" \".join(parts) afterwards."
+          ],
+          "success": "The back of the card gives the address at Tower Hill.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "TAKE / STOP / THE / ORIGINAL",
+          "language": "python",
+          "starter": "def decode(records):\n    parts = []\n    # Keep the words from the original.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "sample", "label": "A single original word", "args": [[{"status":"copy","word":"STOP"},{"status":"original","word":"GO"}]], "expected": "GO" },
+            {
+              "id": "full",
+              "label": "The words from the card",
+              "args": [
+                [
+                  {
+                    "status": "original",
+                    "word": "TAKE"
+                  },
+                  {
+                    "status": "copy",
+                    "word": "STOP"
+                  },
+                  {
+                    "status": "original",
+                    "word": "THE"
+                  },
+                  {
+                    "status": "original",
+                    "word": "ORIGINAL"
+                  }
+                ]
+              ],
+              "expected": "TAKE THE ORIGINAL",
+              "hidden": true
+            },
+            { "id": "empty", "label": "Copies only", "args": [[{"status":"copy","word":"GO"}]], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "saboteur-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "debugging",
+          "title": "The Limehouse accusation",
+          "prompt": "Vale puts the traceback, warning timeline and signed revision on the table. What can the Yard say about the report that named Moriarty?",
+          "requires": [
+            "original-strip",
+            "first-warning",
+            "provenance-slip",
+            "boiler-letter",
+            "circuit-letter",
+            "control-letter"
+          ],
+          "hints": [
+            "The raw error explains why the device stopped printing.",
+            "Check when a name first appears and who signed that version.",
+            "Dallow’s signed revision attached Moriarty’s name to records that did not establish an author."
+          ],
+          "success": "Vale withdraws the Limehouse accusation. The signed revision stays in the evidence folder.",
+          "feedback": "The report needs to account for the blank fields and the revision that filled them.",
+          "choices": [
+            { "id": "nameerror", "text": "The NameError shows Moriarty wrote the code.", "feedback": "The error identifies a misspelled variable. Look for a name in the raw record itself." },
+            { "id": "revision", "text": "Dallow signed a revision that substituted Moriarty for unknown authors." },
+            { "id": "porter", "text": "Pike signed both reports during the first warning.", "feedback": "Pike’s docket records a sealed delivery. The report itself was signed by Dallow on the later copy." }
+          ],
+          "answer": "revision"
+        }
+      ],
+      "lock": "compare-the-reports",
+      "callingCard": {
+        "puzzle": "control-card",
+        "title": "A card in the unedited copy",
+        "message": "Take the original to Tower Hill. I have put the other papers where the law and the press may both reach them. Which of those deserves your first knock is an experiment I leave to you."
+      }
     }
-  ]
+  ],
+  "accusation": "saboteur-accusation",
+  "summary": "Case closed. You read an error message, traced a tally, repaired a comparison, and tested empty and missing records. The false accusation has been withdrawn. Vale asks you to take the signed source and revision to Tower Hill."
 }

@@ -16,5 +16,25 @@ export const campaignSolutions: Record<string, Record<string, string>> = {
     "ink-store-card": "def decode(strip, length):\n    return strip[:length]",
     "compare-impressions": "def normalize(label):\n    return label.strip().upper()\n\ndef compare_labels(first, second):\n    if normalize(first) == normalize(second):\n        return \"same\"\n    return \"different\"",
     "press-letter-card": "def headline(left, right):\n    return left + \" \" + right\n\ndef decode(first, second):\n    return headline(second, first)"
+  },
+  "archive-of-shadows": {
+    "count-the-claims": "def count_claims(codes, target):\n    count = 0\n    for code in codes:\n        if code == target:\n            count += 1\n    return count",
+    "catalogue-card": "def decode(parts):\n    return \" \".join(parts)",
+    "repair-the-index": "def lookup_ward(wards, code):\n    return wards.get(code, \"unknown\")",
+    "add-the-ward": "def total_for(entries, ward):\n    total = 0\n    for entry in entries:\n        if entry[\"ward\"] == ward:\n            total += entry[\"amount\"]\n    return total",
+    "stack-room-card": "def decode(phrases, tag):\n    return phrases.get(tag, \"\")",
+    "audit-disbursements": "def audit_grants(codes, payees, recipient):\n    matches = []\n    for code in codes:\n        if payees.get(code, \"\") == recipient:\n            matches.append(code)\n    return matches",
+    "register-card": "def decode(words, keys):\n    parts = []\n    for key in keys:\n        parts.append(words[key])\n    return \" \".join(parts)"
+  },
+  "saboteur": {
+    "repair-the-template": "def label_author(record):\n    return record[\"author\"]",
+    "last-known-entry": "def last_event(events):\n    if len(events) == 0:\n        return \"no entry\"\n    return events[len(events) - 1]",
+    "boiler-card": "def decode(tokens):\n    parts = []\n    for token in tokens:\n        if token != \"\":\n            parts.append(token)\n    return \" \".join(parts)",
+    "repair-the-threshold": "def alarm_count(readings, cutoff):\n    total = 0\n    for reading in readings:\n        if reading >= cutoff:\n            total += 1\n    return total",
+    "find-first-warning": "def first_warning(records, cutoff):\n    for record in records:\n        if record[\"reading\"] >= cutoff:\n            return record[\"name\"]\n    return \"clear\"",
+    "circuit-card": "def decode(rows, tag):\n    for row in rows:\n        if row[\"tag\"] == tag:\n            return row[\"text\"]\n    return \"\"",
+    "repair-attribution": "def label_source(record):\n    author = record.get(\"author\", \"\")\n    if not author:\n        return \"unidentified\"\n    return author",
+    "compare-the-reports": "def changed_rows(records):\n    changed = []\n    for row in records:\n        author = row.get(\"author\", \"\")\n        if author != \"\" and author != row[\"claimed\"]:\n            changed.append(row[\"id\"])\n    return changed",
+    "control-card": "def decode(records):\n    parts = []\n    for row in records:\n        if row[\"status\"] == \"original\":\n            parts.append(row[\"word\"])\n    return \" \".join(parts)"
   }
 };
