@@ -69,3 +69,8 @@
 ## Title screen animation
 
 - The London scene uses two independently timed layers of falling rain and a slower layer of droplets that slide down the glass. Fog, gaslight, and puddle rings animate with CSS. Reduced-motion settings keep the water on the pane still and hide the falling streaks.
+
+## Evidence board and interface polish
+
+- The evidence board pairs a hand-drawn London schematic with pinned exhibits and red threads. Hover or focus traces the links already discovered by the player. The layout takes inspiration from pinned maps and paper evidence in Pinterest image previews. [Map and red thread](https://www.pinterest.com/pin/227924431134418126/) · [Evidence tags and focused lighting](https://www.pinterest.com/pin/295267319337755873/)
+- Manrope is used for navigation and labels, while Playfair Display and IM Fell carry titles and story text. The game marks ready, locked, and solved objects in the room scene, and the evidence board can be opened from the title menu.

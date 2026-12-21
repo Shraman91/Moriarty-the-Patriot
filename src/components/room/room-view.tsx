@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, KeyRound, LockKeyhole, Network } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, KeyRound, LockKeyhole, Network, Sparkle } from "lucide-react";
 import { AudioToggle } from "@/components/preferences";
-import { emptyProgress, hasSolved, roomOpen } from "@/engine/room";
+import { emptyProgress, hasSolved, puzzleBlock, roomOpen } from "@/engine/room";
 import type { PlayableCase, Room } from "@/engine/schema";
 import { rankFor } from "@/engine/scoring";
 import { useGame } from "@/engine/store";
 import { usePreferences } from "@/lib/preferences";
 import { Dossier } from "./dossier";
 import { Inventory } from "./inventory";
-import { RoomScene } from "./room-scene";
+import { RoomScene, type HotspotState } from "./room-scene";
 import { PuzzleDossier } from "./puzzle-dossier";
 import { LessonBriefing } from "./lesson-briefing";
 import { RoomTimer } from "./room-timer";
@@ -36,6 +36,9 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
   const next = file.rooms[file.rooms.findIndex(({ id }) => id === room.id) + 1];
   const rank = rankFor(xp);
   const inspect = (id: string) => setExamining({ type: "puzzle", id });
+  const states: Record<string, HotspotState> = Object.fromEntries(room.puzzles.map((puzzle) => [
+    puzzle.id, hasSolved(progress, puzzle.id) ? "solved" : puzzleBlock(file, room, puzzle, progress) ? "locked" : "open",
+  ]));
 
   useEffect(() => {
     if (ready && !closed) visit(file, room.id);
@@ -47,7 +50,7 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
         <Link href="/cases" className="back-link"><ArrowLeft size={17} /> Case Files</Link>
         <nav aria-label="Investigation tools">
           <Link href="/notebook"><BookOpen size={17} /> Notebook</Link>
-          <Link href="/board">Case Board</Link>
+          <Link href="/board"><Network size={17} /> Case Board</Link>
           <Link href="/progress"><Network size={17} /> Progress</Link>
           <button type="button" className="small-brass" onClick={() => setBriefing(true)}>Briefing</button>
         </nav>
@@ -66,20 +69,26 @@ export function RoomView({ file, room }: { file: PlayableCase; room: Room }) {
             <div><strong>{rank.current.name}</strong><span>{xp} XP</span></div>
             <meter value={xp} max={rank.next?.xp ?? xp} min={0} aria-label="Experience towards next rank" />
             {timer && <RoomTimer key={replay?.started ?? room.id} id={`${file.id}/${room.id}`} solvedAt={replay ? replay.solved : progress.solved[room.lock]} />}
-            <span>{insight} Insight</span>
+            <span className="insight-count"><Sparkle size={15} aria-hidden="true" /> {insight} Insight</span>
           </div>
-          <RoomScene scene={room.scene} hotspots={room.hotspots} inspect={inspect} />
-          <div className="room-actions">
-            <div className="object-index" role="group" aria-label="Examine room objects">
-              {room.hotspots.map((spot) => <button key={spot.id} className="small-brass" type="button" onClick={() => inspect(spot.puzzle)}>{spot.label}</button>)}
-            </div>
-            {masterOpen && <button className="small-brass" type="button" onClick={() => inspect(room.callingCard.puzzle)}>
-              <KeyRound size={15} /> {room.callingCard.title}
-            </button>}
-            {masterOpen && next && <Link className="small-brass" href={`/play/${file.id}/${next.id}`}>Next room <ArrowRight size={16} /></Link>}
-            {masterOpen && <button className="small-brass" type="button" onClick={() => setReplay(replay ? undefined : { started: Date.now() })}>{replay ? "Leave replay" : "Replay this room"}</button>}
+          <div className="room-workspace">
+            <RoomScene scene={room.scene} hotspots={room.hotspots} states={states} inspect={inspect} />
+            <aside className="room-evidence-rail" aria-label="Room objects and evidence">
+              <section className="room-actions">
+                <h2>Room objects</h2>
+                <div className="object-index" role="group" aria-label="Examine room objects">
+                  {room.hotspots.map((spot) => <button key={spot.id} className="small-brass object-entry" type="button"
+                    data-state={states[spot.puzzle]} aria-describedby={`hotspot-state-${spot.id}`} onClick={() => inspect(spot.puzzle)}>{spot.label}</button>)}
+                </div>
+                {masterOpen && <button className="small-brass" type="button" onClick={() => inspect(room.callingCard.puzzle)}>
+                  <KeyRound size={15} /> {room.callingCard.title}
+                </button>}
+                {masterOpen && next && <Link className="small-brass" href={`/play/${file.id}/${next.id}`}>Next room <ArrowRight size={16} /></Link>}
+                {masterOpen && <button className="small-brass" type="button" onClick={() => setReplay(replay ? undefined : { started: Date.now() })}>{replay ? "Leave replay" : "Replay this room"}</button>}
+              </section>
+              <Inventory evidence={file.evidence} collected={progress.evidence} onRead={(id) => setExamining({ type: "evidence", id })} />
+            </aside>
           </div>
-          <Inventory evidence={file.evidence} collected={progress.evidence} onRead={(id) => setExamining({ type: "evidence", id })} />
         </>
       )}
       {selected && (

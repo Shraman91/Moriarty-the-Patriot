@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Search } from "lucide-react";
+import { Check, LockKeyhole, Search } from "lucide-react";
 import type { Room } from "@/engine/schema";
 import { DoorTransition } from "./door-transition";
 
@@ -10,9 +10,15 @@ const shades: Record<Room["scene"], string> = {
 
 const spines = ["#794f3c", "#7a6948", "#435960", "#684749", "#93815a", "#455b50"];
 
-export function RoomScene({ scene, hotspots, inspect }: {
+export type HotspotState = "open" | "locked" | "solved";
+
+const hotspotIcons = { open: Search, locked: LockKeyhole, solved: Check };
+const hotspotLabels = { open: "Ready to examine", locked: "Locked", solved: "Solved" };
+
+export function RoomScene({ scene, hotspots, states, inspect }: {
   scene: Room["scene"];
   hotspots: Room["hotspots"];
+  states: Record<string, HotspotState>;
   inspect: (puzzle: string) => void;
 }) {
   const id = useId();
@@ -76,12 +82,19 @@ export function RoomScene({ scene, hotspots, inspect }: {
         <path d="M144 450q10-5 11-28l-11-23-24 11q15 16 25 17" fill="#bc8f4b" stroke="#563b26" strokeWidth="3" />
         <path fill={`url(#${id}-shade)`} d="M0 0h1000v550H0z" />
       </svg>
-      {hotspots.map((spot) => (
-        <button key={spot.id} className="hotspot" type="button" onClick={() => inspect(spot.puzzle)}
-          style={{ left: `${spot.x}%`, top: `${spot.y}%` }} aria-label={`Examine ${spot.label}`}>
-          <Search size={19} /><span aria-hidden="true">{spot.label}</span>
-        </button>
-      ))}
+      {hotspots.map((spot) => {
+        const state = states[spot.puzzle] ?? "open";
+        const Icon = hotspotIcons[state];
+        const hintId = `hotspot-state-${spot.id}`;
+        return (
+          <button key={spot.id} className="hotspot" data-state={state} type="button" onClick={() => inspect(spot.puzzle)}
+            style={{ left: `${spot.x}%`, top: `${spot.y}%` }} aria-label={`Examine ${spot.label}`} aria-describedby={hintId}>
+            <Icon size={18} aria-hidden="true" />
+            <span className="sr-only" id={hintId}>{hotspotLabels[state]}</span>
+            <span className="hotspot-label" aria-hidden="true">{spot.label}<small>{hotspotLabels[state]}</small></span>
+          </button>
+        );
+      })}
       <DoorTransition />
     </div>
   );

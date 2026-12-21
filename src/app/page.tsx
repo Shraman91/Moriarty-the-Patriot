@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowDownRight, BookOpen, ChevronRight, Files, Fingerprint, FlaskConical, Settings } from "lucide-react";
+import { ArrowDownRight, BookOpen, ChevronRight, Files, Fingerprint, FlaskConical, Network, Settings } from "lucide-react";
 import { LondonScene } from "@/components/london-scene";
 import { AudioToggle, ContinueInvestigation } from "@/components/preferences";
 import { loadCaseFiles } from "@/engine/content";
 
 const menu = [
   { label: "Case Files", href: "/cases", icon: Files },
+  { label: "Case Board", href: "/board", icon: Network },
   { label: "Study", href: "/study", icon: BookOpen },
   { label: "Settings", href: "/settings", icon: Settings },
 ];

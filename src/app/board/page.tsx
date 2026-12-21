@@ -4,5 +4,5 @@ import { loadCaseFiles } from "@/engine/content";
 
 export default async function BoardPage() {
   const files = await loadCaseFiles();
-  return <PageShell label="Evidence map" title="Case Board"><CaseBoard files={files} /></PageShell>;
+  return <PageShell label="Scotland Yard archives" title="Case Board" wide><CaseBoard files={files} /></PageShell>;
 }
