@@ -24,6 +24,7 @@ export function RoomView({ file, room, nextInvestigation }: {
 }) {
   const ready = useGameReady();
   const progress = useGame((state) => state.cases[file.id] ?? emptyProgress);
+  const endingId = useGame((state) => state.endings[file.id]);
   const insight = useGame((state) => state.insight);
   const xp = useGame((state) => state.xp);
   const visit = useGame((state) => state.visit);
@@ -88,7 +89,7 @@ export function RoomView({ file, room, nextInvestigation }: {
                   <KeyRound size={15} /> {room.callingCard.title}
                 </button>}
                 {masterOpen && next && <Link className="small-brass" href={`/play/${file.id}/${next.id}`}>Next room <ArrowRight size={16} /></Link>}
-                {!next && nextInvestigation && caseFinished(file, progress) && (
+                {!next && nextInvestigation && caseFinished(file, progress, endingId) && (
                   <Link className="small-brass" href={nextInvestigation.href}>Next case · {nextInvestigation.title} <ArrowRight size={16} /></Link>
                 )}
                 {masterOpen && <button className="small-brass" type="button" onClick={() => setReplay(replay ? undefined : { started: Date.now() })}>{replay ? "Leave replay" : "Replay this room"}</button>}

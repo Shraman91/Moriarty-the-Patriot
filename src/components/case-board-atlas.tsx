@@ -1,3 +1,13 @@
+const districts = [
+  { name: "Bloomsbury", x: 343, y: 152 },
+  { name: "Aldgate", x: 660, y: 213 },
+  { name: "Clerkenwell", x: 506, y: 101 },
+  { name: "Southwark", x: 497, y: 444 },
+  { name: "Westminster", x: 161, y: 316 },
+  { name: "Limehouse", x: 768, y: 253 },
+  { name: "Tower Hill", x: 631, y: 256 },
+];
+
 export function CaseBoardAtlas() {
   return (
     <svg className="board-atlas" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -9,10 +19,13 @@ export function CaseBoardAtlas() {
       <path className="atlas-river" d="M-24 385c83 49 158 56 230 7s105-120 183-101c70 17 90 96 164 90s66-100 137-106c64-5 121 65 234 26" fill="none" />
       <path className="atlas-bank" d="M-24 385c83 49 158 56 230 7s105-120 183-101c70 17 90 96 164 90s66-100 137-106c64-5 121 65 234 26" fill="none" />
       <g className="atlas-locality">
-        <circle className="atlas-beacon" cx="343" cy="152" r="4" />
-        <circle className="atlas-beacon" cx="660" cy="213" r="4" style={{ animationDelay: "-2s" }} />
-        <circle cx="343" cy="152" r="4" /><text x="355" y="156">BLOOMSBURY</text>
-        <circle cx="660" cy="213" r="4" /><text x="672" y="217">ALDGATE</text>
+        {districts.map(({ name, x, y }, index) => (
+          <g key={name} transform={`translate(${x} ${y})`}>
+            <circle className="atlas-beacon" r="4" style={{ animationDelay: `${-index * .7}s` }} />
+            <circle r="4" />
+            <text x="12" y="4">{name.toUpperCase()}</text>
+          </g>
+        ))}
         <text x="366" y="331" className="atlas-water-label" transform="rotate(30 366 331)">THAMES</text>
       </g>
     </svg>

@@ -121,6 +121,111 @@
         "snippet": "level = 7\nif level >= 9:\n    print(\"red\")\nelif level >= 7 and level <= 8:\n    print(\"brass\")\nelse:\n    print(\"grey\")",
         "answer": "brass"
       }
+    },
+    {
+      "caseId": "clockmakers-cipher",
+      "puzzle": {
+        "id": "cold-delayed-chimes",
+        "type": "trace",
+        "layer": 2,
+        "concept": "loops",
+        "title": "The delayed chimes",
+        "prompt": "The loft sends ticks 1 through 4. A second clock accepts only ticks after 2 and adds them to its log. What total prints?",
+        "hints": [
+          "List the values from the range.",
+          "Only 3 and 4 satisfy the check.",
+          "Add 3 and 4. The final line reads 7."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "total = 0\nfor tick in range(1, 5):\n    if tick > 2:\n        total += tick\nprint(total)",
+        "answer": "7"
+      }
+    },
+    {
+      "caseId": "forgers-workshop",
+      "puzzle": {
+        "id": "cold-press-proof",
+        "type": "trace",
+        "layer": 2,
+        "concept": "scope",
+        "title": "The night edition",
+        "prompt": "Rennet gives the press a new label. Follow the value inside the function and then the one printed outside.",
+        "hints": [
+          "Read each print on its own.",
+          "proof uses the caller’s argument. The outside label stays day.",
+          "Enter NIGHT! and then day on a new line."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "label = \"day\"\ndef proof(label):\n    label = label.upper()\n    return label + \"!\"\n\nprint(proof(\"night\"))\nprint(label)",
+        "answer": "NIGHT!\nday"
+      }
+    },
+    {
+      "caseId": "archive-of-shadows",
+      "puzzle": {
+        "id": "cold-loose-payments",
+        "type": "trace",
+        "layer": 2,
+        "concept": "data-lookup",
+        "title": "The duplicate remittance",
+        "prompt": "The loose slip X9 has no entry in the amounts index. Predict the total for the four slips in their given order.",
+        "hints": [
+          "Keep both copies of A1 in the trace.",
+          "Use zero as the amount for X9.",
+          "The sum is 5 + 0 + 5 + 4."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "amounts = {\"A1\": 5, \"B2\": 4}\ntotal = 0\nfor code in [\"A1\", \"X9\", \"A1\", \"B2\"]:\n    total += amounts.get(code, 0)\nprint(total)",
+        "answer": "14"
+      }
+    },
+    {
+      "caseId": "saboteur",
+      "puzzle": {
+        "id": "cold-two-boundaries",
+        "type": "trace",
+        "layer": 2,
+        "concept": "edge-cases",
+        "title": "A cold register test",
+        "prompt": "Trace the count at the exact boundary and then with all readings missing. Enter the two printed lines.",
+        "hints": [
+          "Read the two calls separately.",
+          "The comparison includes exact matches. An empty loop leaves the total at zero.",
+          "The first line is 2. The second is 0."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "def warnings(readings, cutoff):\n    total = 0\n    for reading in readings:\n        if reading >= cutoff:\n            total += 1\n    return total\n\nprint(warnings([3, 4, 4], 4))\nprint(warnings([], 4))",
+        "answer": "2\n0"
+      }
+    },
+    {
+      "caseId": "moriartys-loop",
+      "puzzle": {
+        "id": "cold-docket-reprint",
+        "type": "trace",
+        "layer": 2,
+        "concept": "multi-stage-reasoning",
+        "title": "The docket reprint",
+        "prompt": "A copy of A arrives before it is verified. Follow the accepted IDs and predict the docket fragment printed at the end.",
+        "hints": [
+          "Identify the first row that passes both checks.",
+          "The first acceptable row is B. The later verified A qualifies once.",
+          "The last B is a duplicate. The printed fragment is B A."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "accepted = []\nfor code, verified in [(\"A\", False), (\"B\", True), (\"A\", True), (\"B\", True)]:\n    if verified and code not in accepted:\n        accepted.append(code)\nprint(\" \".join(accepted))",
+        "answer": "B A"
+      }
     }
   ],
   "review": [
@@ -162,6 +267,123 @@
         "feedback": "Read each instruction in order. Trace the values before trying again.",
         "snippet": "seal = 6\nif seal >= 5:\n    print(\"first\")\nelif seal == 6:\n    print(\"second\")",
         "answer": "first"
+      }
+    },
+    {
+      "caseId": "clockmakers-cipher",
+      "puzzle": {
+        "id": "review-range-wheel",
+        "type": "trace",
+        "layer": 2,
+        "concept": "range",
+        "title": "Recheck a winding wheel",
+        "prompt": "Two ticks fit before the stop mark. What appears on each line?",
+        "hints": [
+          "Begin at 2.",
+          "range leaves out the stop.",
+          "Print 2, then 3 on the next line."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "for tick in range(2, 4):\n    print(tick)",
+        "answer": "2\n3"
+      }
+    },
+    {
+      "caseId": "forgers-workshop",
+      "puzzle": {
+        "id": "review-proof-return",
+        "type": "trace",
+        "layer": 2,
+        "concept": "return-values",
+        "title": "Recheck a proof mark",
+        "prompt": "Predict the output when Watson.js saves the function’s returned label and then prints it.",
+        "hints": [
+          "The period is part of the returned text.",
+          "The variable mark receives the function’s return value.",
+          "The output reads YARD."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "def seal(name):\n    return name + \".\"\n\nmark = seal(\"YARD\")\nprint(mark)",
+        "answer": "YARD."
+      }
+    },
+    {
+      "caseId": "archive-of-shadows",
+      "puzzle": {
+        "id": "review-ward-index",
+        "type": "trace",
+        "layer": 2,
+        "concept": "dictionaries",
+        "title": "Recheck the ward index",
+        "prompt": "One entry is filed and one is missing. Read the two results.",
+        "hints": [
+          "Look for each grant ID in the dictionary.",
+          "The .get call uses its default when the key is missing.",
+          "Enter Bridge and unknown on separate lines."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "wards = {\"H03\": \"Bridge\"}\nprint(wards[\"H03\"])\nprint(wards.get(\"G08\", \"unknown\"))",
+        "answer": "Bridge\nunknown"
+      }
+    },
+    {
+      "caseId": "saboteur",
+      "puzzle": {
+        "id": "review-error-types",
+        "type": "interrogation",
+        "layer": 2,
+        "concept": "reading-errors",
+        "title": "Recheck an unfiled grant",
+        "prompt": "The inspector’s note ends with KeyError: 'G08'. What should you inspect first?",
+        "hints": [
+          "The word key names a part of a dictionary.",
+          "A bracket lookup can fail when the dictionary lacks that key.",
+          "Check whether the dictionary contains G08."
+        ],
+        "success": "Watson.js clips the error beside the relevant catalogue.",
+        "feedback": "Follow the key named in the error to the lookup that tried to use it.",
+        "choices": [
+          {
+            "id": "dictionary",
+            "text": "Whether the dictionary contains a G08 key."
+          },
+          {
+            "id": "spelling",
+            "text": "Whether the function’s variable was ever defined."
+          },
+          {
+            "id": "loop",
+            "text": "Whether a loop had time to finish."
+          }
+        ],
+        "answer": "dictionary"
+      }
+    },
+    {
+      "caseId": "moriartys-loop",
+      "puzzle": {
+        "id": "review-verified-docket",
+        "type": "trace",
+        "layer": 2,
+        "concept": "mixed-practice",
+        "title": "Recheck a verified label",
+        "prompt": "A verified line enters the docket only if its title is known. Which label prints?",
+        "hints": [
+          "Read codes in the order supplied.",
+          "The first code lacks a title. The second has one.",
+          "Only B produces a line. It prints Receipt."
+        ],
+        "success": "Watson.js files the revised worksheet.",
+        "feedback": "Try a small trace through each instruction and compare it with what you entered.",
+        "language": "python",
+        "snippet": "titles = {\"A\": \"Order\", \"B\": \"Receipt\"}\nfor code in [\"C\", \"B\"]:\n    if code in titles:\n        print(titles[code])",
+        "answer": "Receipt"
       }
     }
   ]

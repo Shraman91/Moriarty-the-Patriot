@@ -36,5 +36,16 @@ export const campaignSolutions: Record<string, Record<string, string>> = {
     "repair-attribution": "def label_source(record):\n    author = record.get(\"author\", \"\")\n    if not author:\n        return \"unidentified\"\n    return author",
     "compare-the-reports": "def changed_rows(records):\n    changed = []\n    for row in records:\n        author = row.get(\"author\", \"\")\n        if author != \"\" and author != row[\"claimed\"]:\n            changed.append(row[\"id\"])\n    return changed",
     "control-card": "def decode(records):\n    parts = []\n    for row in records:\n        if row[\"status\"] == \"original\":\n            parts.append(row[\"word\"])\n    return \" \".join(parts)"
+  },
+  "moriartys-loop": {
+    "open-dispatch-routes": "def open_routes(routes, deadline):\n    open_names = []\n    for route in routes:\n        if route.get(\"cleared\", False) and route[\"minutes\"] <= deadline:\n            open_names.append(route[\"name\"])\n    return open_names",
+    "roof-card": "def decode(words, positions):\n    parts = []\n    for position in positions:\n        parts.append(words[position])\n    return \" \".join(parts)",
+    "repair-relief-total": "def verified_total(entries):\n    total = 0\n    for entry in entries:\n        if entry.get(\"verified\", False):\n            total += entry[\"amount\"]\n    return total",
+    "build-ward-tallies": "def ward_totals(entries):\n    totals = {}\n    for entry in entries:\n        if entry.get(\"verified\", False):\n            ward = entry[\"ward\"]\n            totals[ward] = totals.get(ward, 0) + entry[\"amount\"]\n    return totals",
+    "vault-letter-card": "def decode(words, tags):\n    parts = []\n    for tag in tags:\n        if tag in words:\n            parts.append(words[tag])\n    return \" \".join(parts)",
+    "verified-exhibits": "def verified_ids(rows):\n    accepted = []\n    for row in rows:\n        code = row[\"id\"]\n        if row.get(\"verified\", False) and code not in accepted:\n            accepted.append(code)\n    return accepted",
+    "format-the-caption": "def docket_line(code, title):\n    return code + \": \" + title",
+    "assemble-docket": "def docket_line(code, title):\n    return code + \": \" + title\n\ndef assemble_docket(rows, titles):\n    seen = []\n    lines = []\n    for row in rows:\n        code = row[\"id\"]\n        if row.get(\"verified\", False) and code in titles and code not in seen:\n            seen.append(code)\n            lines.append(docket_line(code, titles[code]))\n    return \"\\n\".join(lines)",
+    "last-card": "def decode(panels, order):\n    parts = []\n    for key in order:\n        if key in panels:\n            parts.append(panels[key])\n    return \" \".join(parts)"
   }
 };

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { caseSchema, type PlayableCase, type Puzzle } from "../src/engine/schema";
+import { practiceSchema } from "../src/engine/practice";
 import { campaignSolutions } from "./campaign-solutions";
 
 function loadCase(id: string): PlayableCase {
@@ -73,10 +74,36 @@ async function submitPuzzle(dossier: Locator, puzzle: Puzzle, solutions: Record<
   await expect(dossier.getByText(puzzle.success, { exact: true })).toBeVisible();
 }
 
+async function verifyEnding(page: Page, dossier: Locator, accusationLabel: string, ending: NonNullable<PlayableCase["endings"]>[number]) {
+  await dossier.getByRole("button", { name: ending.title, exact: true }).click();
+  await expect(dossier.getByRole("region", { name: "Case outcome" }).getByText(ending.outcome)).toBeVisible();
+  await page.reload();
+  const saved = await open(page, accusationLabel);
+  await expect(saved.getByRole("region", { name: "Case outcome" }).getByText(ending.outcome)).toBeVisible();
+  await expect(saved.getByRole("region", { name: "Choose an ending" })).toBeHidden();
+  await close(saved);
+}
+
 const files = Object.keys(campaignSolutions).map(loadCase);
+const practice = practiceSchema.parse(JSON.parse(readFileSync(join("content", "practice.json"), "utf8")));
+
+test("@campaign-mobile the Tower Hill room and its dossiers fit a phone viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/play/moriartys-loop/rooftop-approach");
+  const briefing = page.getByRole("dialog", { name: "The docket before dawn" });
+  await expect(briefing).toBeVisible();
+
+  const horizontalOverflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await expect.poll(horizontalOverflow).toBe(0);
+  await briefing.getByRole("button", { name: "Begin examining the room" }).click();
+  const dossier = await open(page, "Lookout map");
+  await expect(dossier.getByRole("radio", { name: "Vale, Bridge" })).toBeVisible();
+  await expect.poll(horizontalOverflow).toBe(0);
+});
 
 for (const [index, file] of files.entries()) {
-  test(`@campaign closes ${file.title} from a fresh save`, async ({ page }) => {
+  test(`@campaign closes ${file.title} from a fresh save`, async ({ page, browser }) => {
     test.setTimeout(540_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     const solutions = campaignSolutions[file.id];
@@ -114,10 +141,28 @@ for (const [index, file] of files.entries()) {
       if (roomIndex < file.rooms.length - 1) {
         await page.getByRole("link", { name: "Next room" }).click();
       } else {
-        const accusation = await open(page, labelFor(file.accusation));
+        const accusationLabel = labelFor(file.accusation);
+        const accusation = await open(page, accusationLabel);
         await submitPuzzle(accusation, getPuzzle(file.accusation), solutions);
         await expect(accusation.getByText(file.summary, { exact: true })).toBeVisible();
-        await close(accusation);
+        if (file.endings) {
+          const [first, ...alternates] = file.endings;
+          const url = page.url();
+          const checkpoint = await page.context().storageState();
+          await verifyEnding(page, accusation, accusationLabel, first);
+          for (const alternate of alternates) {
+            const context = await browser.newContext({ storageState: checkpoint, reducedMotion: "reduce" });
+            try {
+              const other = await context.newPage();
+              await other.goto(url);
+              await verifyEnding(other, await open(other, accusationLabel), accusationLabel, alternate);
+            } finally {
+              await context.close();
+            }
+          }
+        } else {
+          await close(accusation);
+        }
       }
     }
 
@@ -130,5 +175,7 @@ for (const [index, file] of files.entries()) {
     for (const { callingCard } of file.rooms) {
       await expect(page.getByText(callingCard.message, { exact: true })).toBeVisible();
     }
+    const coldCase = practice.cold.find(({ caseId }) => caseId === file.id);
+    if (coldCase) await expect(page.getByRole("button", { name: coldCase.puzzle.title, exact: true })).toBeVisible();
   });
 }

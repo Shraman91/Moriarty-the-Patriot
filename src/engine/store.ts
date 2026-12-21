@@ -114,8 +114,9 @@ export const useGame = create<GameStore>()(
       return { bestTimes: { ...state.bestTimes, [key]: elapsed } };
     }),
     chooseEnding: (file, id) => set((state) => {
-      if (state.endings[file.id] || !caseFinished(file, state.cases[file.id] ?? emptyProgress)
-        || !file.endings?.some((ending) => ending.id === id)) return state;
+      const progress = state.cases[file.id] ?? emptyProgress;
+      if (!file.endings?.some((ending) => ending.id === id) || !hasSolved(progress, file.accusation)
+        || caseFinished(file, progress, state.endings[file.id])) return state;
       return { endings: { ...state.endings, [file.id]: id } };
     }),
   }), {

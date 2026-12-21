@@ -2,7 +2,7 @@
 
 *Every lock is a lesson. Every lesson is a clue.*
 
-Investigate impossible crimes in Victorian London, follow the evidence, and learn to program by opening locks with Python. The first six cases are playable, from **The Missing Ledger** through **The Saboteur**. Each has three rooms, a runnable briefing, calling cards, and a final accusation. The Tower Hill finale is in preparation.
+Investigate impossible crimes in Victorian London, follow the evidence, and learn to program by opening locks with Python. Seven investigations take you from **The Missing Ledger** to **Moriarty’s Loop**. Each has three rooms, a runnable briefing, calling cards, and a final accusation. At Tower Hill, complete a three-stage docket challenge and decide whether to arrest Moriarty or send the evidence to press.
 
 ## Run locally
 
@@ -36,11 +36,11 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The suite builds and starts the app, plays through The Missing Ledger, and checks that Study recovers after interrupting an infinite loop in both languages. The Python tests need access to the CDN or a local Pyodide distribution. Run `npm run test:e2e -- --grep @javascript` for the JavaScript check or `npm run test:e2e -- --grep @paper` to check the first room's clues without Python.
+The suite builds and starts the app, plays through The Missing Ledger and Cases 3–7, and checks that both endings persist and that Study recovers after an infinite loop in either language. The Python tests need access to the CDN or a local Pyodide distribution. Run `npm run test:e2e -- --grep @campaign` for the later cases, `--grep @javascript` for the JavaScript check, or `--grep @paper` to verify the first room's clues without Python.
 
 ## Add a case
 
-Create a JSON file in [content/cases](content/cases) with a unique case ID and case number. Start with one of the draft files or use [The Missing Ledger](content/cases/missing-ledger.json) as a reference for a playable investigation. Run the validator whenever you add a room or a clue dependency. See [CONTRIBUTING](CONTRIBUTING.md) for the fields, puzzle formats, and progression rules.
+Create a JSON file in [content/cases](content/cases) with a unique case ID and case number. Use [The Missing Ledger](content/cases/missing-ledger.json) as a reference for a playable investigation or [Moriarty’s Loop](content/cases/moriartys-loop.json) for a case with multiple endings. Run the validator whenever you add a room or a clue dependency. See [CONTRIBUTING](CONTRIBUTING.md) for the fields, puzzle formats, and progression rules.
 
 ## Capture screenshots
 

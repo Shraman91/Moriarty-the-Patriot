@@ -86,3 +86,10 @@
 - The archive uses lists of payment records and dictionary lookups to investigate the relief accounts. The Limehouse case follows a genuine software error, a falsified attribution, and a signed revision.
 - The Limehouse briefing includes an intentional NameError for learners to fix. Its challenges treat empty and missing authors as unidentified so the player can distinguish a gap in the evidence from a known attribution.
 - The scene art also appears in the new lesson briefings. Each lesson’s explanation and runnable examples stay in the case JSON.
+
+## Campaign finale
+
+- Tower Hill gives both endings the same prerequisites. The player verifies exhibit IDs, writes a caption formatter, then assembles a checked docket. The accusation establishes what the papers support, and the ending records the player’s decision in their save.
+- Closing the finale requires a valid ending choice. The save retains the first choice and shows it when the final dossier reopens. The browser check takes both paths from a saved copy of the same completed accusation.
+- Cases 3–7 each add a Cold Case and a spaced-review question. The atlas marks the seven case districts. The dated Daily Case pool retains its existing rotation.
+- Room and dossier grid tracks can shrink to the device width. A 390 px regression check covers the illustrated briefing and the first deduction at Tower Hill.

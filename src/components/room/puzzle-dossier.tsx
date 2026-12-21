@@ -72,11 +72,17 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
         </div>
       )}
       {solved && !practice && puzzle.id === file.accusation && file.endings && (
-        ending ? <p className="calling-letter">{ending.outcome}</p> :
-          <section className="choice-list" aria-label="Choose an ending">
-            {file.endings.map(({ id, title }) => <button className="small-brass" type="button" key={id}
-              onClick={() => chooseEnding(file, id)}>{title}</button>)}
-          </section>
+        <div aria-live="polite">
+          {ending ? <section className="calling-letter" aria-label="Case outcome">
+            <h3>{ending.title}</h3>
+            <p>{ending.outcome}</p>
+          </section> : (
+            <section className="choice-list" aria-label="Choose an ending">
+              {file.endings.map(({ id, title }) => <button className="small-brass" type="button" key={id}
+                onClick={() => chooseEnding(file, id)}>{title}</button>)}
+            </section>
+          )}
+        </div>
       )}
       {!solved && !barrier && !practice && <WatsonHelper file={file} puzzle={puzzle} />}
     </Dossier>

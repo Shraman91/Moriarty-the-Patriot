@@ -25,7 +25,8 @@ export function ProgressMap({ files, practice }: { files: Case[]; practice: Prac
   const [feedback, setFeedback] = useState("");
   if (!ready) return <p role="status">Retrieving your records…</p>;
   const now = new Date();
-  const finished = files.filter((file) => file.status === "playable" && caseFinished(file, state.cases[file.id] ?? emptyProgress));
+  const finished = files.filter((file) => file.status === "playable"
+    && caseFinished(file, state.cases[file.id] ?? emptyProgress, state.endings[file.id]));
   const hasNoHints = finished.some((file) => Object.values(state.cases[file.id]?.hints ?? {}).every((count) => count === 0));
   const solvedByKind = (predicate: (puzzle: Puzzle) => boolean) => files.reduce((total, file) =>
     total + (file.status === "playable" ? file.rooms.flatMap(({ puzzles }) => puzzles)

@@ -50,6 +50,6 @@ export function solve(progress: Progress, puzzle: Puzzle, now: number): Progress
   };
 }
 
-export function caseFinished(file: PlayableCase, progress: Progress) {
-  return hasSolved(progress, file.accusation);
+export function caseFinished(file: PlayableCase, progress: Progress, endingId?: string) {
+  return hasSolved(progress, file.accusation) && (!file.endings || file.endings.some(({ id }) => id === endingId));
 }

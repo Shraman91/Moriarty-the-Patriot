@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { emptyProgress, puzzleBlock, roomOpen, solve } from "./room";
+import { caseFinished, emptyProgress, puzzleBlock, roomOpen, solve } from "./room";
 import type { PlayableCase, Puzzle, Room } from "./schema";
 import { startingInsight } from "./scoring";
 import { useGame } from "./store";
@@ -72,7 +72,7 @@ describe("room dependencies", () => {
 
 describe("scoring and saves", () => {
   beforeEach(() => {
-    useGame.setState({ cases: {}, xp: 0, insight: startingInsight, streak: 0, lastRoom: null });
+    useGame.setState({ cases: {}, xp: 0, insight: startingInsight, streak: 0, lastRoom: null, endings: {} });
   });
 
   it("charges hints once and does not award experience for replayed answers", () => {
@@ -89,5 +89,28 @@ describe("scoring and saves", () => {
     expect(streak).toBe(1);
     expect(actions.submit(file, id, "7")).toBe("solved");
     expect(useGame.getState().xp).toBe(xp);
+  });
+
+  it("closes a branching case after the player chooses a valid ending", () => {
+    const file = fullCase();
+    file.endings = [
+      { id: "arrest", title: "Arrest", outcome: "The warrant is served." },
+      { id: "publish", title: "Publish", outcome: "The morning edition goes to press." },
+    ];
+    const { chooseEnding } = useGame.getState();
+    chooseEnding(file, "publish");
+    expect(useGame.getState().endings[file.id]).toBeUndefined();
+
+    const accusation = file.rooms.at(-1)!.puzzles.find(({ id }) => id === file.accusation)!;
+    const progress = solve(emptyProgress, accusation, 1);
+    useGame.setState({ cases: { [file.id]: progress } });
+    chooseEnding(file, "unknown");
+    expect(caseFinished(file, progress, useGame.getState().endings[file.id])).toBe(false);
+
+    chooseEnding(file, "publish");
+    chooseEnding(file, "arrest");
+    const endingId = useGame.getState().endings[file.id];
+    expect(endingId).toBe("publish");
+    expect(caseFinished(file, progress, endingId)).toBe(true);
   });
 });

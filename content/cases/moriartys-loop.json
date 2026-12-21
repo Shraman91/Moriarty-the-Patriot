@@ -1,34 +1,656 @@
 {
   "id": "moriartys-loop",
   "number": 7,
-  "status": "draft",
+  "status": "playable",
   "title": "Moriarty’s Loop",
   "location": "Tower Hill",
-  "introduction": "Moriarty has assembled an evidence file. The final test will open it, and then the Yard must decide what to do with it.",
+  "introduction": "Moriarty is waiting above the river with one final docket. The signed proof of the relief fraud needs a verified index before either the Yard or the press can use it.",
   "curriculum": [
+    { "id": "mixed-practice", "title": "Mixed practice", "note": "Combine loops, conditions, lists, and dictionaries to inspect records. Use a function to repeat a check with new data." },
+    { "id": "multi-stage-reasoning", "title": "Multi-stage reasoning", "note": "Break a large job into smaller steps. Test selection, formatting, and assembly separately, then check how they work together." }
+  ],
+  "briefing": {
+    "title": "The docket before dawn",
+    "passages": [
+      "The Professor has left three trays under the window. “One for what you received. One for what you verified. One for what you are prepared to sign.” Start with one small input. Run the sample and try setting verified to False for every row.",
+      "Use a loop to visit the rows in order and a condition to accept only verified rows. A dictionary lookup with .get(\"verified\", False) treats a missing mark as false. For this docket, each accepted ID gets one line. Keep an accepted list and use code not in accepted to prevent repeats.",
+      "Once the selected IDs are sound, format one line at a time. A function can return the line for the next step to use. \"\\n\".join(lines) joins a list of lines with a newline between them. Try adding a second ID and see what changes.",
+      "Watson.js checks his pocket watch. “We need evidence that holds up in daylight. A late headline beats a false one.” Test an empty docket, an unverified entry and a duplicate before you trust the full result."
+    ],
+    "snippets": [
+      {
+        "id": "verified-tray",
+        "title": "Filter a tray of marked records",
+        "language": "python",
+        "code": "rows = [{\"id\": \"G08\", \"verified\": True},\n        {\"id\": \"P12\", \"verified\": False},\n        {\"id\": \"G08\", \"verified\": True}]\naccepted = []\nfor row in rows:\n    code = row[\"id\"]\n    if row.get(\"verified\", False) and code not in accepted:\n        accepted.append(code)\nprint(accepted)"
+      },
+      {
+        "id": "type-one-line",
+        "title": "Assemble lines from a helper",
+        "language": "python",
+        "code": "def docket_line(code, title):\n    return code + \": \" + title\n\nlines = [docket_line(\"G08\", \"Relief receipts\")]\nprint(\"\\n\".join(lines))"
+      }
+    ]
+  },
+  "suspects": [
+    { "id": "moriarty", "name": "Professor James Moriarty", "description": "Assembled the evidence and engineered its discovery. Waiting in the tower with his coat already on." },
+    { "id": "dallow", "name": "Commissioner Abel Dallow", "description": "Signed the relief diversion and the report naming Moriarty. Affected witnesses now have original papers to compare." },
+    { "id": "vale", "name": "Inspector Elspeth Vale", "description": "Holds a warrant from the Yard and has secured a copy for the magistrate. She will put your name to whatever decision you make." }
+  ],
+  "evidence": [
     {
-      "id": "mixed-practice",
-      "title": "Mixed practice",
-      "note": "Lesson material is in preparation."
+      "id": "lookout-map",
+      "title": "Tower lookout map",
+      "body": "The lamp marks three stops: the bridge, the roof, and the print landing. Each has one observer.",
+      "links": ["route-window"]
     },
     {
-      "id": "multi-stage-reasoning",
-      "title": "Multi-stage reasoning",
-      "note": "Lesson material is in preparation."
+      "id": "route-window",
+      "title": "Dispatch time card",
+      "body": "A route is eligible when the lookout has cleared it and its time is at most the deadline. The boundary minute is allowed.",
+      "links": ["dispatch-protocol"]
+    },
+    {
+      "id": "dispatch-protocol",
+      "title": "Verified dispatch routes",
+      "body": "Vale’s messenger and the newspaper runner both have a cleared route. Either can carry the same checked docket.",
+      "links": ["vault-catalogue", "final-docket"]
+    },
+    {
+      "id": "vault-catalogue",
+      "title": "Evidence vault catalogue",
+      "body": "The vault holds original material from the counting house, study, clock shop, printer, archive, and warning register. Each claim is marked verified once its source is attached.",
+      "links": ["proven-sum"]
+    },
+    {
+      "id": "proven-sum",
+      "title": "Verified relief total",
+      "body": "The receipts balance only when every verified amount is added. Unverified quotes are kept on separate paper.",
+      "links": ["ward-tallies"]
+    },
+    {
+      "id": "ward-tallies",
+      "title": "Ward tallies and source bundle",
+      "body": "The payment index matches the red warrant. Beck’s signed source and the revision also agree on who ordered the attribution.",
+      "links": ["sealed-rules", "final-docket"]
+    },
+    {
+      "id": "sealed-rules",
+      "title": "Docket selection rules",
+      "body": "Keep verified identifiers once, in the order they first qualify. In the finished docket, each included ID also needs a known title.",
+      "links": ["verified-index", "caption-rule"]
+    },
+    {
+      "id": "verified-index",
+      "title": "Accepted exhibit index",
+      "body": "The index excludes unverified copies. The first verified occurrence determines each exhibit’s place in the finished file.",
+      "links": ["caption-rule", "final-docket"]
+    },
+    {
+      "id": "caption-rule",
+      "title": "Dispatch caption proof",
+      "body": "Write one line per exhibit as its ID, a colon, a space, then the catalogued title. A docket with no verified named exhibits is empty.",
+      "links": ["final-docket"]
+    },
+    {
+      "id": "final-docket",
+      "title": "The checked Tower Hill docket",
+      "body": "The originals connect Dallow to the diverted payments and manipulated report. Moriarty admits staging the challenges and withholding the papers while the inquiry ran.",
+      "links": []
+    },
+    {
+      "id": "roof-letter",
+      "title": "Moriarty’s rooftop card",
+      "body": "READ THE RECORDS. Take the checked originals downstairs before deciding who carries them away.",
+      "links": ["dispatch-protocol"]
+    },
+    {
+      "id": "vault-letter",
+      "title": "Moriarty’s vault card",
+      "body": "KEEP THE ORIGINAL. Read each claim beside the record that supports it.",
+      "links": ["ward-tallies"]
+    },
+    {
+      "id": "tower-letter",
+      "title": "Moriarty’s last card",
+      "body": "ARREST OR PUBLISH. The same verified docket supports either route.",
+      "links": ["final-docket"]
     }
   ],
   "rooms": [
     {
       "id": "rooftop-approach",
-      "title": "Rooftop Approach"
+      "title": "Rooftop Approach",
+      "description": "The rain has lifted. From the roof, two lit paths descend toward the newspaper landing and the Yard’s carriage.",
+      "scene": "tower",
+      "hotspots": [
+        { "id": "place-the-lookouts-spot", "label": "Lookout map", "object": "portrait", "x": 77, "y": 26, "puzzle": "place-the-lookouts" },
+        { "id": "trace-the-dispatch-spot", "label": "Dispatch time card", "object": "desk", "x": 36, "y": 78, "puzzle": "trace-the-dispatch" },
+        { "id": "open-dispatch-routes-spot", "label": "Stair door", "object": "door", "x": 88, "y": 45, "puzzle": "open-dispatch-routes" },
+        { "id": "tower-blackboard-spot", "label": "Moriarty’s blackboard", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "tower-blackboard" }
+      ],
+      "puzzles": [
+        {
+          "id": "place-the-lookouts",
+          "type": "deduction",
+          "layer": 1,
+          "concept": "mixed-practice",
+          "title": "The three lookout positions",
+          "prompt": "Match the three observers to their stations. Vale needs someone who can see the messenger arrive at the bridge and someone who can open the print landing.",
+          "awards": ["lookout-map"],
+          "hints": [
+            "Place the person with the printer’s key at the print landing.",
+            "Each observer held one station. Vale is the remaining one who can meet the messenger.",
+            "Vale is at the bridge, Rennet at the print landing, and Watson.js on the roof."
+          ],
+          "success": "The whereabouts of both messengers are accounted for.",
+          "feedback": "Read the notes as conditions that each placement has to satisfy.",
+          "rows": [
+            { "id": "vale", "text": "Vale" },
+            { "id": "rennet", "text": "Rennet" },
+            { "id": "watson", "text": "Watson.js" }
+          ],
+          "columns": [
+            { "id": "bridge", "text": "Bridge" },
+            { "id": "print", "text": "Print landing" },
+            { "id": "roof", "text": "Roof" }
+          ],
+          "observations": [
+            "Rennet took the printer’s key to the landing.",
+            "Watson.js kept watch beside the roof lamp.",
+            "Each station had one observer. The inspector waited at the remaining station for the Yard’s messenger."
+          ],
+          "answer": { "vale": "bridge", "rennet": "print", "watson": "roof" }
+        },
+        {
+          "id": "trace-the-dispatch",
+          "type": "trace",
+          "layer": 2,
+          "concept": "mixed-practice",
+          "title": "The last permitted minute",
+          "prompt": "The lookout cleared Bridge, and the deadline is 5 minutes. Follow the two checks and give the same two output lines as the time card.",
+          "requires": ["lookout-map"],
+          "awards": ["route-window"],
+          "hints": [
+            "Check the comparison at 5 before reading the second print.",
+            "The deadline allows equality. and needs both checks to be true.",
+            "The first line is True, and False and True gives False on the second line."
+          ],
+          "success": "The time card permits dispatch right at the deadline.",
+          "feedback": "Evaluate the comparison first, then combine it with the clearance mark.",
+          "language": "python",
+          "snippet": "minutes = 5\nprint(minutes <= 5)\nprint(False and minutes <= 5)",
+          "answer": "True\nFalse"
+        },
+        {
+          "id": "open-dispatch-routes",
+          "type": "write",
+          "layer": 3,
+          "concept": "mixed-practice",
+          "title": "Open the verified routes",
+          "prompt": "Complete open_routes(routes, deadline). Each route has a name, a minutes number, and possibly a cleared boolean. Return names in list order when cleared is true and minutes is at most deadline. A missing cleared field means false. With [{\"name\": \"Bridge\", \"minutes\": 5, \"cleared\": True}] and 5, return [\"Bridge\"].",
+          "requires": ["route-window"],
+          "awards": ["dispatch-protocol"],
+          "hints": [
+            "Carry both requirements from the time card into the loop.",
+            "Use route.get(\"cleared\", False) for the flag and <= for the time comparison.",
+            "Append route[\"name\"] only if route.get(\"cleared\", False) and route[\"minutes\"] <= deadline."
+          ],
+          "success": "You have confirmed a route for each possible dispatch. The stair door opens.",
+          "feedback": "Watson.js checks a route that is on time without clearance and one that arrives exactly at the deadline.",
+          "language": "python",
+          "starter": "def open_routes(routes, deadline):\n    open_names = []\n    # Check each route from the lookout map.\n    return open_names",
+          "target": { "mode": "function", "name": "open_routes" },
+          "tests": [
+            { "id": "edge", "label": "The last permitted minute", "args": [[{"name":"Bridge","minutes":5,"cleared":true}],5], "expected": ["Bridge"] },
+            {
+              "id": "several",
+              "label": "Two clear paths and one late",
+              "args": [
+                [
+                  {
+                    "name": "Bridge",
+                    "minutes": 2,
+                    "cleared": true
+                  },
+                  {
+                    "name": "Roof",
+                    "minutes": 8,
+                    "cleared": true
+                  },
+                  {
+                    "name": "Print",
+                    "minutes": 4,
+                    "cleared": true
+                  }
+                ],
+                5
+              ],
+              "expected": ["Bridge", "Print"],
+              "hidden": true
+            },
+            { "id": "closed", "label": "No clearances", "args": [[{"name":"Bridge","minutes":2},{"name":"Print","minutes":1,"cleared":false}],5], "expected": [], "hidden": true },
+            { "id": "empty", "label": "No routes", "args": [[],5], "expected": [], "hidden": true }
+          ]
+        },
+        {
+          "id": "roof-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "mixed-practice",
+          "title": "A card under the roof lamp",
+          "prompt": "Complete decode(words, positions) to read words at the supplied list positions, in the order given, and return one line with single spaces between them. Each position exists and starts counting at 0.",
+          "awards": ["roof-letter"],
+          "hints": [
+            "The position list tells you the reading order.",
+            "Use words[position] to pick each word.",
+            "Append words[position] to parts for each position, then return \" \".join(parts)."
+          ],
+          "success": "The lamp shines through the card and shows the vault stairs on the reverse.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "RECORDS / READ / THE · 1 / 2 / 0",
+          "language": "python",
+          "starter": "def decode(words, positions):\n    parts = []\n    # Read the positions from left to right.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "sample", "label": "Swap the two roof signs", "args": [["MAP","READ"],[1,0]], "expected": "READ MAP" },
+            { "id": "full", "label": "The lamp’s message", "args": [["RECORDS","READ","THE"],[1,2,0]], "expected": "READ THE RECORDS", "hidden": true },
+            { "id": "empty", "label": "An empty reading order", "args": [["READ"],[]], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "tower-blackboard",
+          "type": "trace",
+          "layer": 2,
+          "concept": "multi-stage-reasoning",
+          "title": "Three versions of one line",
+          "prompt": "The Professor marks copies of a receipt with a verification flag. Trace the accepted codes after the loop.",
+          "requires": ["lookout-map"],
+          "hints": [
+            "Track the accepted list as each flag arrives.",
+            "An entry must be verified and its code must be absent from accepted to be appended.",
+            "The first A fails. The second A is added. The third A is skipped, so the output is ['A']."
+          ],
+          "success": "Watson.js leaves a clean column for the final docket.",
+          "feedback": "Follow the flag first, then check whether the code has already been accepted.",
+          "language": "python",
+          "snippet": "accepted = []\nfor verified in [False, True, True]:\n    if verified and \"A\" not in accepted:\n        accepted.append(\"A\")\nprint(accepted)",
+          "answer": "['A']"
+        }
+      ],
+      "lock": "open-dispatch-routes",
+      "callingCard": { "puzzle": "roof-card", "title": "A card under the roof lamp", "message": "Your routes are open. I have taken the liberty of securing two messengers. They will wait until you have something worth carrying." },
+      "blackboard": "tower-blackboard"
     },
     {
       "id": "the-evidence-vault",
-      "title": "The Evidence Vault"
+      "title": "The Evidence Vault",
+      "description": "The counting-house ledger, the watch roster and the warning strip lie together under glass. Each has a place in the vault’s index.",
+      "scene": "registry",
+      "hotspots": [
+        { "id": "choose-eligible-spot", "label": "Vault catalogue", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "choose-eligible" },
+        { "id": "repair-relief-total-spot", "label": "Relief proof", "object": "desk", "x": 36, "y": 78, "puzzle": "repair-relief-total" },
+        { "id": "build-ward-tallies-spot", "label": "Evidence vault", "object": "safe", "x": 67, "y": 63, "puzzle": "build-ward-tallies" }
+      ],
+      "puzzles": [
+        {
+          "id": "choose-eligible",
+          "type": "fill",
+          "layer": 1,
+          "concept": "mixed-practice",
+          "title": "The two conditions on a receipt",
+          "prompt": "The catalogue marks a receipt eligible when it is verified and its amount is positive. Complete the condition so both checks must be true.",
+          "requires": ["dispatch-protocol"],
+          "awards": ["vault-catalogue"],
+          "hints": [
+            "A verified receipt with zero value fails this particular check.",
+            "Use an operator that requires both sides to be true.",
+            "Put and between the verification flag and the comparison."
+          ],
+          "success": "You locate the papers whose amounts can be used in the vault total.",
+          "feedback": "Test a verified receipt whose amount is zero. Only the operator that requires both conditions will reject it.",
+          "template": "if receipt.get(\"verified\", False) ___ receipt[\"amount\"] > 0:\n    print(\"eligible\")",
+          "tokens": [
+            { "id": "either", "text": "or" },
+            { "id": "both", "text": "and" },
+            { "id": "same", "text": "==" }
+          ],
+          "answer": ["both"]
+        },
+        {
+          "id": "repair-relief-total",
+          "type": "debug",
+          "layer": 2,
+          "concept": "mixed-practice",
+          "title": "The overwritten total",
+          "prompt": "Repair verified_total(entries) to return the sum of amount across all verified entries. A missing verified field means false. The current loop replaces the running total every time a verified entry arrives.",
+          "requires": ["vault-catalogue"],
+          "awards": ["proven-sum"],
+          "hints": [
+            "Try two verified entries and inspect the number after each.",
+            "The amount belongs on top of the accumulated sum.",
+            "Inside the if, use total += entry[\"amount\"]."
+          ],
+          "success": "The total agrees with the receipts filed against the red warrant.",
+          "feedback": "Check that another valid entry adds to the result from the previous one.",
+          "language": "python",
+          "starter": "def verified_total(entries):\n    total = 0\n    for entry in entries:\n        if entry.get(\"verified\", False):\n            total = entry[\"amount\"]\n    return total",
+          "target": { "mode": "function", "name": "verified_total" },
+          "tests": [
+            { "id": "repeated", "label": "Two verified receipts", "args": [[{"amount":4,"verified":true},{"amount":6,"verified":true}]], "expected": 10 },
+            { "id": "mixed", "label": "Verified and unverified", "args": [[{"amount":7,"verified":true},{"amount":11,"verified":false},{"amount":15}]], "expected": 7, "hidden": true },
+            { "id": "empty", "label": "No entries", "args": [[]], "expected": 0, "hidden": true }
+          ]
+        },
+        {
+          "id": "build-ward-tallies",
+          "type": "write",
+          "layer": 3,
+          "concept": "multi-stage-reasoning",
+          "title": "Group verified payments by ward",
+          "prompt": "Complete ward_totals(entries) to return a dictionary mapping each ward with a verified entry to the sum of its verified amounts. Each entry has ward and amount. Treat a missing verified field as false. Two verified Market entries of 3 and 2 produce {\"Market\": 5}; with no verified entries, return {}.",
+          "requires": ["vault-catalogue", "proven-sum"],
+          "awards": ["ward-tallies"],
+          "hints": [
+            "The vault needs one running total per ward.",
+            "Use totals.get(ward, 0) to read the previous amount or start that ward at zero.",
+            "For each verified entry, set ward = entry[\"ward\"] and totals[ward] = totals.get(ward, 0) + entry[\"amount\"]."
+          ],
+          "success": "The ward totals open the vault. A relief bundle and the signed revision line up side by side.",
+          "feedback": "Check two payments for one ward and an unverified receipt for another. Each ward needs its own sum.",
+          "language": "python",
+          "starter": "def ward_totals(entries):\n    totals = {}\n    # Add verified amounts to the correct ward.\n    return totals",
+          "target": { "mode": "function", "name": "ward_totals" },
+          "tests": [
+            { "id": "market", "label": "Two verified Market entries", "args": [[{"ward":"Market","amount":3,"verified":true},{"ward":"Market","amount":2,"verified":true}]], "expected": {"Market":5} },
+            {
+              "id": "multiple",
+              "label": "Several wards and missing marks",
+              "args": [
+                [
+                  {
+                    "ward": "Market",
+                    "amount": 5,
+                    "verified": true
+                  },
+                  {
+                    "ward": "Bridge",
+                    "amount": 2,
+                    "verified": true
+                  },
+                  {
+                    "ward": "Market",
+                    "amount": 1,
+                    "verified": true
+                  },
+                  {
+                    "ward": "Hill",
+                    "amount": 8,
+                    "verified": false
+                  },
+                  {
+                    "ward": "Hill",
+                    "amount": 1
+                  }
+                ]
+              ],
+              "expected": {
+                "Market": 6,
+                "Bridge": 2
+              },
+              "hidden": true
+            },
+            { "id": "zero", "label": "A verified zero entry", "args": [[{"ward":"Hill","amount":0,"verified":true}]], "expected": {"Hill":0}, "hidden": true },
+            { "id": "none", "label": "No verified entries", "args": [[{"ward":"Hill","amount":5}]], "expected": {}, "hidden": true }
+          ]
+        },
+        {
+          "id": "vault-letter-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "mixed-practice",
+          "title": "A card between the originals",
+          "prompt": "Complete decode(words, tags) to collect words for the given tags and join them with single spaces. Skip any tag that lacks a dictionary entry. For {\"A\": \"KEEP\"} and [\"X\", \"A\"], return KEEP.",
+          "awards": ["vault-letter"],
+          "hints": [
+            "Read one tag at a time in the order provided.",
+            "Check tag in words before using words[tag].",
+            "Append words[tag] only for a known tag. Return \" \".join(parts)."
+          ],
+          "success": "One empty tag slides out of the arrangement. The remaining line is legible.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "A / X / C / B",
+          "language": "python",
+          "starter": "def decode(words, tags):\n    parts = []\n    # Read only tags in the catalogue.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "sample", "label": "A missing tag beside a known one", "args": [{"A":"KEEP"},["X","A"]], "expected": "KEEP" },
+            { "id": "full", "label": "The vault card", "args": [{"A":"KEEP","B":"ORIGINAL","C":"THE"},["A","X","C","B"]], "expected": "KEEP THE ORIGINAL", "hidden": true },
+            { "id": "unknown", "label": "Only an unknown reference", "args": [{"A":"PROOF"},["B"]], "expected": "", "hidden": true }
+          ]
+        }
+      ],
+      "lock": "build-ward-tallies",
+      "callingCard": {
+        "puzzle": "vault-letter-card",
+        "title": "A card between the originals",
+        "message": "There are two signatures worth comparing. One sent the money away. The other put my name where the source put silence. You know what to ask of a dictionary now. Ask the same of a man."
+      }
     },
     {
       "id": "the-last-decision",
-      "title": "The Last Decision"
+      "title": "The Last Decision",
+      "description": "Moriarty waits at the window. On the table are a sealed warrant envelope, a printer’s case, and an empty tray for your verified docket.",
+      "scene": "tower",
+      "hotspots": [
+        { "id": "verify-the-rules-spot", "label": "Docket rules", "object": "chalkboard", "x": 63, "y": 20, "puzzle": "verify-the-rules" },
+        { "id": "verified-exhibits-spot", "label": "Stage I · Verify the exhibits", "object": "bookshelf", "x": 14, "y": 35, "puzzle": "verified-exhibits" },
+        { "id": "format-the-caption-spot", "label": "Stage II · Set the caption", "object": "desk", "x": 36, "y": 78, "puzzle": "format-the-caption" },
+        { "id": "assemble-docket-spot", "label": "Stage III · Assemble the docket", "object": "safe", "x": 67, "y": 63, "puzzle": "assemble-docket" },
+        { "id": "last-accusation-spot", "label": "Present your accusation", "object": "door", "x": 88, "y": 45, "puzzle": "last-accusation" }
+      ],
+      "puzzles": [
+        {
+          "id": "verify-the-rules",
+          "type": "interrogation",
+          "layer": 1,
+          "concept": "multi-stage-reasoning",
+          "title": "What counts as the first exhibit?",
+          "prompt": "Suppose the records arrive as K1 unverified, G08 verified, then K1 verified. The titles are all available. One line goes into the docket for each ID, in the order it first qualifies. Which order belongs in the docket?",
+          "requires": ["ward-tallies"],
+          "awards": ["sealed-rules"],
+          "hints": [
+            "The early K1 arrived with no verification.",
+            "Track the first row that qualifies for each ID.",
+            "G08 qualifies first. K1 qualifies on its later row, so the order is G08 then K1."
+          ],
+          "success": "Vale crosses out the unchecked copy. The order of the checked exhibits stands.",
+          "feedback": "Trace when the verification first becomes true for each identifier.",
+          "choices": [
+            { "id": "unfiltered", "text": "K1, G08, K1", "feedback": "Only verified rows can enter the docket, and each accepted ID gets one line." },
+            { "id": "early", "text": "K1, G08", "feedback": "The first appearance of K1 has no verification, so it gets no place in the docket yet." },
+            { "id": "verified", "text": "G08, K1" }
+          ],
+          "answer": "verified"
+        },
+        {
+          "id": "verified-exhibits",
+          "type": "write",
+          "layer": 2,
+          "concept": "multi-stage-reasoning",
+          "title": "Stage I · Verify the exhibits",
+          "prompt": "Complete verified_ids(rows). Each row has id and may have verified. Return one ID for each verified exhibit, in the order its first verified row appears. Treat a missing verified mark as false. For unverified K1, verified G08 and verified K1, return [\"G08\", \"K1\"].",
+          "requires": ["sealed-rules", "dispatch-protocol"],
+          "awards": ["verified-index"],
+          "hints": [
+            "Keep the IDs you have accepted so far in a fresh list.",
+            "Require the verification mark and check code not in accepted before you append it.",
+            "For each row, set code = row[\"id\"]. If row.get(\"verified\", False) and code not in accepted, append code."
+          ],
+          "success": "Stage I opens a tray of verified exhibit IDs in reading order.",
+          "feedback": "Try a duplicate and an ID that only becomes verified later.",
+          "language": "python",
+          "starter": "def verified_ids(rows):\n    accepted = []\n    # Keep each verified ID at its first verified position.\n    return accepted",
+          "target": { "mode": "function", "name": "verified_ids" },
+          "tests": [
+            { "id": "passes", "label": "An exhibit qualifies later", "args": [[{"id":"K1","verified":false},{"id":"G08","verified":true},{"id":"K1","verified":true}]], "expected": ["G08","K1"] },
+            { "id": "duplicate", "label": "Repeated verified exhibits", "args": [[{"id":"A","verified":true},{"id":"A","verified":true},{"id":"B","verified":true}]], "expected": ["A","B"], "hidden": true },
+            { "id": "missing", "label": "Missing marks", "args": [[{"id":"A"},{"id":"B","verified":false}]], "expected": [], "hidden": true },
+            { "id": "empty", "label": "No exhibits", "args": [[]], "expected": [], "hidden": true }
+          ]
+        },
+        {
+          "id": "format-the-caption",
+          "type": "write",
+          "layer": 2,
+          "concept": "multi-stage-reasoning",
+          "title": "Stage II · Set the caption",
+          "prompt": "Complete docket_line(code, title). Return the code, a colon, a single space, and the title as one string. For G08 and Relief receipts, return G08: Relief receipts. This little function will format each line of the final docket.",
+          "requires": ["verified-index", "ward-tallies"],
+          "awards": ["caption-rule"],
+          "hints": [
+            "The code and title are already strings.",
+            "Join the two values with the literal text \": \" between them.",
+            "Return code + \": \" + title."
+          ],
+          "success": "Stage II locks the type into place. Now the two trays can work together.",
+          "feedback": "Examine the exact space after the colon. The same function should format every exhibit.",
+          "language": "python",
+          "starter": "def docket_line(code, title):\n    # Set the type for a single line.\n    pass",
+          "target": { "mode": "function", "name": "docket_line" },
+          "tests": [
+            { "id": "receipts", "label": "The relief exhibit", "args": ["G08","Relief receipts"], "expected": "G08: Relief receipts" },
+            { "id": "order", "label": "The original order", "args": ["W04","Signed order"], "expected": "W04: Signed order", "hidden": true },
+            { "id": "zero", "label": "The first marker", "args": ["0","Index"], "expected": "0: Index", "hidden": true }
+          ]
+        },
+        {
+          "id": "assemble-docket",
+          "type": "write",
+          "layer": 3,
+          "concept": "multi-stage-reasoning",
+          "title": "Stage III · Assemble the docket",
+          "prompt": "Complete assemble_docket(rows, titles) using the same verification rule as Stage I and the supplied docket_line helper. Skip unverified rows and IDs missing from the titles dictionary. Keep the first qualifying occurrence of each ID. Return the lines joined by newlines, with no trailing newline. An empty docket is empty text.",
+          "requires": ["caption-rule", "verified-index", "ward-tallies", "dispatch-protocol"],
+          "awards": ["final-docket"],
+          "hints": [
+            "Start with one row. Ask whether it can go into the docket before you use its title.",
+            "A row qualifies when it is verified, its code is in titles, and it is absent from seen.",
+            "For a qualifying code, append code to seen and docket_line(code, titles[code]) to lines. Return \"\\n\".join(lines) after the loop."
+          ],
+          "success": "Stage III releases a checked docket. The warrant and the press will receive the same account.",
+          "feedback": "Watson.js checks an absent title, a repeated ID and a row that gains verification later. Keep only the first qualifying copy.",
+          "language": "python",
+          "starter": "def docket_line(code, title):\n    return code + \": \" + title\n\ndef assemble_docket(rows, titles):\n    seen = []\n    lines = []\n    for row in rows:\n        code = row[\"id\"]\n        # Check the row, remember the ID, and add its caption.\n    return \"\\n\".join(lines)",
+          "target": { "mode": "function", "name": "assemble_docket" },
+          "tests": [
+            { "id": "two-lines", "label": "Two verified exhibits", "args": [[{"id":"G08","verified":true},{"id":"W04","verified":true}],{"G08":"Relief receipts","W04":"Signed order"}], "expected": "G08: Relief receipts\nW04: Signed order" },
+            {
+              "id": "checked-late",
+              "label": "A later verified copy and a missing title",
+              "args": [
+                [
+                  {
+                    "id": "A",
+                    "verified": false
+                  },
+                  {
+                    "id": "X",
+                    "verified": true
+                  },
+                  {
+                    "id": "K",
+                    "verified": true
+                  },
+                  {
+                    "id": "A",
+                    "verified": true
+                  },
+                  {
+                    "id": "K",
+                    "verified": true
+                  }
+                ],
+                {
+                  "A": "First",
+                  "K": "Second"
+                }
+              ],
+              "expected": "K: Second\nA: First",
+              "hidden": true
+            },
+            { "id": "none", "label": "Missing verification and titles", "args": [[{"id":"A"},{"id":"B","verified":true}],{"A":"A statement"}], "expected": "", "hidden": true },
+            { "id": "empty", "label": "An empty docket", "args": [[],{}], "expected": "", "hidden": true }
+          ]
+        },
+        {
+          "id": "last-card",
+          "type": "cipher",
+          "layer": 3,
+          "concept": "multi-stage-reasoning",
+          "title": "Moriarty’s last card",
+          "prompt": "Complete decode(panels, order) to read only the known keys from the supplied order and return their dictionary values joined by single spaces. A known key printed twice keeps both words. For {\"A\": \"TAKE\", \"B\": \"CARE\"} and [\"A\", \"X\", \"B\"], return TAKE CARE.",
+          "awards": ["tower-letter"],
+          "hints": [
+            "The docket checked whether a title existed before using it.",
+            "Follow order and collect panels[key] for known keys.",
+            "For each key in order, append panels[key] if key in panels. Return \" \".join(parts)."
+          ],
+          "success": "Moriarty tips his hat to the completed docket.",
+          "feedback": "Watson.js taps the sample. Compare what your function returns with the example, then check a different input.",
+          "ciphertext": "SEAL / GAP / CHOICE / INK",
+          "language": "python",
+          "starter": "def decode(panels, order):\n    parts = []\n    # Read the printed panels in order.\n    return \" \".join(parts)",
+          "target": { "mode": "function", "name": "decode" },
+          "tests": [
+            { "id": "sample", "label": "Read past a gap", "args": [{"A":"TAKE","B":"CARE"},["A","X","B"]], "expected": "TAKE CARE" },
+            { "id": "full", "label": "The panels from the card", "args": [{"SEAL":"ARREST","CHOICE":"OR","INK":"PUBLISH"},["SEAL","GAP","CHOICE","INK"]], "expected": "ARREST OR PUBLISH", "hidden": true },
+            { "id": "repeat", "label": "Repeating an acknowledged key", "args": [{"A":"READ"},["X","A","A"]], "expected": "READ READ", "hidden": true }
+          ]
+        },
+        {
+          "id": "last-accusation",
+          "type": "interrogation",
+          "layer": 3,
+          "concept": "multi-stage-reasoning",
+          "title": "The Tower Hill accusation",
+          "prompt": "Before choosing where to send the docket, give Vale a finding the sources can support. Which one accounts for the signed warrant, the receipts and the replacement report?",
+          "requires": ["final-docket", "ward-tallies", "roof-letter", "vault-letter", "tower-letter"],
+          "hints": [
+            "Read the money trail and the attribution trail next to each other.",
+            "The receipts support the original signed order. Beck’s source proves the report’s named attribution was supplied later.",
+            "Dallow signed the relief diversion and the false attribution; the original papers sustain the finding."
+          ],
+          "success": "Vale signs your findings. The warrant envelope and the printer’s case are both ready.",
+          "feedback": "The same accusation must follow from the receipts and the signed report revision.",
+          "choices": [
+            { "id": "letters", "text": "Moriarty’s letters alone prove he diverted the relief payments.", "feedback": "The receipts and the signed warrant establish who authorized the payments. The letters helped you locate them." },
+            { "id": "signed", "text": "Dallow signed the diversion and the false attribution. The original records support both findings." },
+            { "id": "error", "text": "A broken warning register proves the payments all went to the correct wards.", "feedback": "The warning register explains the attribution. The warrant and receipts establish where the money went." }
+          ],
+          "answer": "signed"
+        }
+      ],
+      "lock": "assemble-docket",
+      "callingCard": {
+        "puzzle": "last-card",
+        "title": "Moriarty’s last card",
+        "message": "I put a lock on each door, and enough facts on either side to open it. You have been most inconvenient to everyone who expected you to stop counting. The next door is yours."
+      }
+    }
+  ],
+  "accusation": "last-accusation",
+  "summary": "You traced the sources, tested the boundary cases, and assembled one verified docket. Its findings can go to the magistrate with Moriarty in custody, or to the press before the council can seal the file.",
+  "endings": [
+    {
+      "id": "arrest",
+      "title": "Arrest Moriarty",
+      "outcome": "Moriarty lays his gloves on the table and offers Vale his wrists. You hand the clerk the checked docket under a numbered receipt. By noon, the magistrate has called for Dallow’s files in open court. As the carriage turns, Moriarty asks Vale to tell you his last lock was something he had hoped would be opened."
+    },
+    {
+      "id": "publish",
+      "title": "Publish the evidence",
+      "outcome": "Rennet’s morning edition puts the signatures beside the receipts and withholds the claimants’ addresses. You send Vale the same checked docket. By noon, witnesses are waiting at the Yard with their own copies. The tower is empty. On the windowsill, a card reads: An answer will travel further when you show your work."
     }
   ]
 }
