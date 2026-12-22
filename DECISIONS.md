@@ -100,3 +100,7 @@
 - Instrument Serif is used for display type, Geist for controls, and JetBrains Mono for evidence labels and code. Geist is served locally. The other theme fonts have system fallbacks.
 - The home tiles, Case Files, and Case Board use a local adaptation of React Bits’ Spotlight Card built on shadcn/ui’s Card slots. Pointer lighting runs on mouse movement and respects the system and in-game reduced-motion preferences. [React Bits Spotlight Card](https://reactbits.dev/components/spotlight-card) · [shadcn/ui Card](https://ui.shadcn.com/docs/components/card)
 - Case Files gives the active investigation priority and provides filters for open work and closed cases. The map and exhibit index have separate views on narrow screens. Room objects share their highlight with the corresponding illustrated marker, including when an investigator reaches it with the keyboard.
+
+## Landing page restoration
+
+- Restored the full-window London street, animated title, and brass menu from the campaign release. The original landing colors and fonts apply only to that screen. Shared controls on the records, room, and Study screens keep their redesign styles.

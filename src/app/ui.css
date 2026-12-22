@@ -22,3 +22,33 @@
 @media (hover: hover) { .spotlight-card:hover::before { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .spotlight-card::before { background-position: center; background: radial-gradient(200px circle at 50% 12%, var(--spotlight-color, #eeb57a24), transparent 72%); } }
 :root[data-motion="reduced"] .spotlight-card::before { background: radial-gradient(200px circle at 50% 12%, var(--spotlight-color, #eeb57a24), transparent 72%); }
+
+.sound-button:where(:not(.menu-screen *)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .45rem .72rem;
+  border-radius: 4px;
+  border: 1px solid #a68a5950;
+  color: #eee2cf;
+  background: #17171b;
+  font: 550 .81rem/1 var(--font-ui);
+  white-space: nowrap;
+  transition: color .22s, background .22s, border-color .22s;
+}
+.sound-button:where(:not(.menu-screen *)) svg { color: #ddb67a; }
+.sound-button:where(:not(.menu-screen *)) b { font-weight: 650; }
+.sound-button:where(:not(.menu-screen *))[aria-pressed="true"], .sound-button:where(:not(.menu-screen *)):hover { color: #ffecd2; background: #2c221a; border-color: #c89c65; }
+
+.brass-primary:where(:not(.menu-screen *)) { display: inline-flex; position: relative; align-items: center; justify-content: center; gap: .65rem; min-height: 52px; padding: .64rem .92rem; border-radius: 4px; font: 650 .86rem/1.25 var(--font-ui); transition: background .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s; }
+.brass-primary:where(:not(.menu-screen *)) {
+  color: #20160e;
+  border: 1px solid #edc794;
+  background: linear-gradient(105deg, #f1ceb0, #dfab74);
+  box-shadow: inset 0 0 0 2px #69472b22, 0 8px 25px #0005;
+}
+.brass-primary:where(:not(.menu-screen *)):is(:hover, :focus-visible) { background: #ffdbad; box-shadow: 0 6px 30px #d9914e4b; transform: translateY(-2px); }
+.brass-primary:where(:not(.menu-screen *)) svg { flex-shrink: 0; transition: transform .25s; }
+.brass-primary:where(:not(.menu-screen *)):is(:hover, :focus-visible) svg { transform: translateX(3px); }

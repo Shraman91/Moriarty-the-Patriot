@@ -9,24 +9,13 @@ const puddles = [
   { x: 502, y: 889, radius: 37, delay: -2.8 },
 ];
 
-// Mortar joints widen with distance from the alley's vanishing point.
-const cobblestoneRows = [599, 610, 624, 640, 659, 681, 706, 734, 766, 803, 844, 891].map((y, row) => {
-  const left = 425 - (y - 580) * 1.2;
-  const width = 60 + (y - 580) * 2.38;
-  return Array.from({ length: 18 }, (_, column) => {
-    const x = left + width * (column + (row % 2) * 0.28) / 18;
-    const join = 5 + (y - 580) * 0.09;
-    return `M${x.toFixed(1)} ${y}l${(join * 0.32).toFixed(1)} ${join.toFixed(1)}`;
-  }).join("");
-});
-
 export function LondonScene() {
   return (
     <div className="london-scene" aria-hidden="true">
-      <svg viewBox="92 205 808 700" preserveAspectRatio="xMidYMid slice" className="london-art">
+      <svg viewBox="0 0 900 980" preserveAspectRatio="xMidYMid slice" className="london-art">
         <defs>
           <linearGradient id="alley-sky" x2=".5" y2="1">
-            <stop stopColor="#121a29" /><stop offset=".57" stopColor="#3b4a50" /><stop offset="1" stopColor="#302622" />
+            <stop stopColor="#151e24" /><stop offset=".57" stopColor="#394445" /><stop offset="1" stopColor="#312a21" />
           </linearGradient>
           <linearGradient id="alley-road" x2=".3" y2="1">
             <stop stopColor="#4c4540" /><stop offset=".7" stopColor="#231e19" /><stop offset="1" stopColor="#0e0d0d" />
@@ -35,15 +24,12 @@ export function LondonScene() {
             <stop stopColor="#0b0d0e" /><stop offset=".8" stopColor="#101113" /><stop offset="1" stopColor="#463126" />
           </linearGradient>
           <radialGradient id="alley-lamp">
-            <stop stopColor="#ffe3b0" stopOpacity=".82" /><stop offset=".39" stopColor="#efb162" stopOpacity=".43" />
-            <stop offset="1" stopColor="#d19055" stopOpacity="0" />
+            <stop stopColor="#ffd995" stopOpacity=".7" /><stop offset=".3" stopColor="#e5a544" stopOpacity=".38" />
+            <stop offset="1" stopColor="#d79137" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="alley-fog">
             <stop stopColor="#afa991" stopOpacity=".75" /><stop offset="1" stopColor="#88897b" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="alley-house-gloom">
-            <stop stopColor="#090f16" stopOpacity=".67" /><stop offset=".61" stopColor="#0b1119" stopOpacity="0" />
-          </linearGradient>
           <pattern id="alley-bricks" width="66" height="30" patternUnits="userSpaceOnUse">
             <path d="M0 0H66M0 15H66M20 0V15M50 15V30" fill="none" stroke="#828279" strokeOpacity=".23" />
           </pattern>
@@ -51,8 +37,6 @@ export function LondonScene() {
           <filter id="alley-grain"><feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch" /></filter>
         </defs>
         <path fill="url(#alley-sky)" d="M0 0h900v980H0z" />
-        <path fill="#3d4a54" opacity=".75" d="M271 507v-48h41v-69h20q5-40 37-48v-15h5v15q35 5 41 48h20v69h34v48z" />
-        <path fill="none" stroke="#b6b8a9" strokeOpacity=".23" d="M331 391h84m-80-8h76m-58-18 7-10 10-5m25 31-4-10-8-9M337 404v40m19-40v40m19-40v40m18-40v40m16-40v40" />
         <path fill="#272f32" d="M334 592V418h26v-30h11v30h16v-75h22v-19h13v19h24v-11h18v-41h10v41h14v-16h11v16h14v-49h8v-35h5v35h9v90h22v-36h10v-23h11v23h20v252z" />
         <path fill="#222a2d" d="M0 64 72 104 176 205 222 303l75 50v74l74 37v171L0 775Z" />
         <path fill="#2a2d2d" d="M900 22 788 104l-51 79-73 47-37 90-69 31-51 76v203l393 137Z" />
@@ -64,24 +48,11 @@ export function LondonScene() {
         <g stroke="#977350" strokeWidth="3" opacity=".62">
           <path d="m806 236 63-41m-35-2v111m-29 150 66-38m-35-41v127m-95-182 43-26m-19-33v96m-640 7 61 31m-30-74v55m59 32 44 20" />
         </g>
-        <g fill="#bb7851" opacity=".46">
-          <path d="m129 255 20-4v45l-20-10zm30-3 26 24v38l-26-13zm587 39 14-16v29l-14 11zm21-21 12-5v28l-12 6zm57 130 32-21v41l-32 19z" />
-          <path d="m745 320 15-10v35l-15 8z" fill="#532d29" />
-        </g>
-        <g fill="none" stroke="#949089" strokeWidth="1.5" opacity=".37">
-          <path d="M94 182 195 252m-75 148 92 47M792 162l97-83m-165 262 88-60m-94 152 82-47M111 583l99 26m-9 10 26 7m-113-40 91 20" />
-          <path d="M822 601v-73q17-55 67-66v111m-62 22v-65q13-46 54-54v102m-45-43 35-12m-36 36 36-12" />
-          <path d="M190 576v-58q-9-33-34-42l-37-16m61 124v-63q-7-31-39-42" />
-        </g>
-        <path fill="url(#alley-house-gloom)" d="M0 0h168l116 370v327L0 789Z" />
         <path fill="#1d2325" d="m0 654 397-75 96-3 407 94v310H0z" />
         <path fill="url(#alley-road)" d="m419 580 71 1L900 922v58H0v-77z" />
         <path fill="#777064" opacity=".31" d="M0 878l417-293L48 894zM493 585l407 282v35z" />
         <g fill="none" stroke="#8e8270" opacity=".28">
           <path d="m403 615 129 1m-169 19 196 2m-230 22 266 3m-315 26 353 4m-408 35 456 4m-537 44 589 4M89 827l713 10M23 908l864 15m-461-335L255 980m185-391-62 391m85-391 48 391m-27-391 189 391" />
-        </g>
-        <g fill="none" stroke="#a69787" strokeWidth="1.15" opacity=".28">
-          {cobblestoneRows.map((row) => <path key={row} d={row} />)}
         </g>
         <ellipse className="alley-mist" cx="474" cy="580" rx="405" ry="144" fill="url(#alley-fog)" />
         <ellipse className="alley-mist alley-mist--low" cx="700" cy="661" rx="315" ry="76" fill="url(#alley-fog)" />
@@ -121,7 +92,6 @@ export function LondonScene() {
           <path d="m527 499 29 8 9-9 11 18q20 6 31 24l15 90-16 38-10-8-4-28-2-34 1 54 12 66q-36 15-56-5-26 25-58 6l13-69 1-53-8 67-15 7-11-10 6-57 11-64q12-20 34-26z" />
         </g>
         <path d="m527 504 10 39 14 17 13-43 13 8-12 29-14 12-8 141m53-101 4 30 13 23m-94-137-15 30 13 21-12 54m43-194 19-4m-42-40q23-9 47-4" fill="none" stroke="#8b694b" strokeWidth="2" opacity=".53" />
-        <path d="M557 557q4 37-2 92m54-105c7 18 10 54 12 75m-72-82 7-5 8 4-7 7z" fill="none" stroke="#c49665" strokeWidth="1.2" opacity=".4" />
         <path d="m614 653 9 137q0 12-10 14" fill="none" stroke="#252019" strokeWidth="5" />
         <path fill="#a49a85" filter="url(#alley-grain)" opacity=".15" d="M0 0h900v980H0z" style={{ mixBlendMode: "soft-light" }} />
       </svg>
