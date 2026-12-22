@@ -24,7 +24,7 @@ export function ordinaryPuzzle(file: PlayableCase, room: Room, id: string) {
   return ![room.lock, room.callingCard.puzzle, room.blackboard, file.accusation].includes(id);
 }
 
-export function roomOpen(file: PlayableCase, roomId: string, progress: Progress) {
+export function roomOpen(file: { rooms: readonly Pick<Room, "id" | "lock">[] }, roomId: string, progress: Progress) {
   const index = file.rooms.findIndex(({ id }) => id === roomId);
   return index >= 0 && file.rooms.slice(0, index).every(({ lock }) => hasSolved(progress, lock));
 }
@@ -50,6 +50,6 @@ export function solve(progress: Progress, puzzle: Puzzle, now: number): Progress
   };
 }
 
-export function caseFinished(file: PlayableCase, progress: Progress, endingId?: string) {
+export function caseFinished(file: { accusation: string; endings?: readonly { id: string }[] }, progress: Progress, endingId?: string) {
   return hasSolved(progress, file.accusation) && (!file.endings || file.endings.some(({ id }) => id === endingId));
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Lightbulb } from "lucide-react";
+import { Lightbulb, Sparkle } from "lucide-react";
 import { insightCosts } from "@/engine/scoring";
 import { emptyProgress } from "@/engine/room";
 import type { PlayableCase, Puzzle } from "@/engine/schema";
@@ -15,12 +15,12 @@ export function WatsonHelper({ file, puzzle }: { file: PlayableCase; puzzle: Puz
   const cost: number | undefined = insightCosts[count];
   return (
     <aside className="watson-helper">
-      <h3><Lightbulb size={17} /> Watson.js</h3>
+      <h3><Lightbulb size={16} aria-hidden="true" /> Watson.js</h3>
       <div aria-live="polite">
         {puzzle.hints.slice(0, count).map((hint, index) => <p key={steps[index]}><strong>{steps[index]}.</strong> {hint}</p>)}
       </div>
       {cost !== undefined && <button type="button" className="small-brass" disabled={insight < cost} onClick={() => revealHint(file, puzzle.id)}>
-        {steps[count]} · {cost} Insight
+        <Sparkle size={14} aria-hidden="true" /> {steps[count]} · {cost} Insight
       </button>}
     </aside>
   );

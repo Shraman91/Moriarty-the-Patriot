@@ -93,3 +93,10 @@
 - Closing the finale requires a valid ending choice. The save retains the first choice and shows it when the final dossier reopens. The browser check takes both paths from a saved copy of the same completed accusation.
 - Cases 3–7 each add a Cold Case and a spaced-review question. The atlas marks the seven case districts. The dated Daily Case pool retains its existing rotation.
 - Room and dossier grid tracks can shrink to the device width. A 390 px regression check covers the illustrated briefing and the first deduction at Tower Hill.
+
+## Interface redesign
+
+- The title screen uses a large illustrated film still beside the title and three task tiles. The cinematic crop, restrained frame, and clear type hierarchy take inspiration from Pinterest’s editorial design guides. All scene art is original SVG. [Cinematic framing](https://guide.pinterest.com/design/frame-film-reel-frame/) · [Poster typography](https://guide.pinterest.com/design/new-creative-deformation/)
+- Instrument Serif is used for display type, Geist for controls, and JetBrains Mono for evidence labels and code. Geist is served locally. The other theme fonts have system fallbacks.
+- The home tiles, Case Files, and Case Board use a local adaptation of React Bits’ Spotlight Card built on shadcn/ui’s Card slots. Pointer lighting runs on mouse movement and respects the system and in-game reduced-motion preferences. [React Bits Spotlight Card](https://reactbits.dev/components/spotlight-card) · [shadcn/ui Card](https://ui.shadcn.com/docs/components/card)
+- Case Files gives the active investigation priority and provides filters for open work and closed cases. The map and exhibit index have separate views on narrow screens. Room objects share their highlight with the corresponding illustrated marker, including when an investigator reaches it with the keyboard.

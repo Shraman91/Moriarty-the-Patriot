@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { CircleAlert, CircleCheck, FlaskConical, LoaderCircle, Play } from "lucide-react";
 import { CodeEditor } from "@/components/code-editor";
 import type { CodingPuzzle } from "@/engine/schema";
 import { useGame } from "@/engine/store";
@@ -12,14 +12,18 @@ function display(value: unknown) {
 }
 
 function Report({ report }: { report: LabReport }) {
+  const passed = report.rows.filter((row) => row.passed).length;
   return (
-    <section className="study-output" aria-live="polite" aria-label="Lab report">
-      <h2>Lab report</h2>
+    <section className="study-output lab-report" aria-live="polite" aria-label="Lab report">
+      <header><h2><FlaskConical size={17} aria-hidden="true" /> Lab report</h2>
+        {report.rows.length > 0 && <span>{passed}/{report.rows.length} passed</span>}
+      </header>
       {report.note && <p>{report.note}</p>}
       <ul className="report-results">
         {report.rows.map((row) => (
-          <li key={row.id}>
-            <strong>{row.passed ? "Passed" : "Needs work"} · {row.label}</strong>
+          <li key={row.id} data-passed={row.passed}>
+            <strong>{row.passed ? <CircleCheck size={16} aria-hidden="true" /> : <CircleAlert size={16} aria-hidden="true" />}
+              {row.passed ? "Passed" : "Needs work"} · {row.label}</strong>
             {!row.hidden && !row.passed && <p>Expected <code>{display(row.expected)}</code>. Observed <code>{display(row.actual)}</code>.</p>}
             {row.note && <p>{row.note}</p>}
             {row.error && <pre>{row.error}</pre>}
@@ -62,7 +66,8 @@ export function CodeChallenge({ puzzle, caseId, submit }: {
       {puzzle.type === "cipher" && <p className="cipher-text">{puzzle.ciphertext}</p>}
       <CodeEditor value={source} language={puzzle.language} onChange={(value) => saveSnippet(key, value)} />
       <button className="small-brass submit-puzzle" type="button" disabled={busy} onClick={grade}>
-        <Play size={16} /> {busy ? "Running tests…" : "Run tests"}
+        {busy ? <LoaderCircle className="lab-spinner" size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        {busy ? "Running tests…" : "Run tests"}
       </button>
       {lab && <Report report={lab} />}
     </div>

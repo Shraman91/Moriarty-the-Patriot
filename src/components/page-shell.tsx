@@ -1,22 +1,26 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { AudioToggle } from "./preferences";
+import { DeskNav } from "./desk-nav";
 
-export function PageShell({ label, title, children, wide = false }: Readonly<{
+export function PageShell({ label, title, description, actions, children, wide = false, className = "" }: Readonly<{
   label: string;
   title: string;
+  description?: string;
+  actions?: React.ReactNode;
   children: React.ReactNode;
   wide?: boolean;
+  className?: string;
 }>) {
   return (
-    <main className="interior" id="main-content" tabIndex={-1}>
-      <header className="interior-header">
-        <Link href="/" className="back-link"><ArrowLeft size={17} /> Return to the Yard</Link>
-        <AudioToggle />
-      </header>
+    <main className={`interior records-shell ${className}`.trim()} id="main-content" tabIndex={-1}>
+      <DeskNav />
       <section className={wide ? "interior-content interior-content--wide" : "interior-content"}>
-        <p className="title-kicker"><span /> {label}</p>
-        <h1>{title}</h1>
+        <div className="records-heading">
+          <div>
+            <p className="records-kicker"><span aria-hidden="true" />{label}</p>
+            <h1>{title}</h1>
+            {description && <p className="records-description">{description}</p>}
+          </div>
+          {actions && <div className="records-heading-actions">{actions}</div>}
+        </div>
         {children}
       </section>
     </main>

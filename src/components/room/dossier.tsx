@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
-export function Dossier({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+export function Dossier({ title, label, close, children }: { title: string; label?: string; close: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
@@ -21,7 +21,13 @@ export function Dossier({ title, close, children }: { title: string; close: () =
   }, []);
   return (
     <dialog ref={dialog} className="dossier" aria-modal="true" aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); close(); }}>
-      <header><h2 ref={heading} id={titleId} tabIndex={-1}>{title}</h2><button type="button" onClick={close} aria-label="Close dossier"><X size={21} /></button></header>
+      <header className="dossier-heading">
+        <div>
+          {label && <p className="dossier-label">{label}</p>}
+          <h2 ref={heading} id={titleId} tabIndex={-1}>{title}</h2>
+        </div>
+        <button type="button" onClick={close} aria-label="Close dossier"><X size={20} aria-hidden="true" /><kbd aria-hidden="true">Esc</kbd></button>
+      </header>
       <div className="dossier-body">{children}</div>
     </dialog>
   );

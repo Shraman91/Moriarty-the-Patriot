@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen } from "lucide-react";
+import { BookOpen, PenLine } from "lucide-react";
 import { useGame } from "@/engine/store";
 import { emptyProgress, hasSolved } from "@/engine/room";
 import type { Case } from "@/engine/schema";
@@ -22,14 +22,29 @@ export function Notebook({ files }: { files: Case[] }) {
   }
 
   return (
-    <section className="paper-notice notebook">
-      <h2><BookOpen size={23} /> Lessons from the field</h2>
-      {concepts.size ? <dl>{Array.from(concepts, ([id, concept]) => (
-        <div key={id}><dt>{concept.title}</dt><dd>{concept.note}</dd></div>
-      ))}</dl> : <p>Solve a clue to record the programming concept you used.</p>}
-      <label>Your notes
-        <textarea value={notes} rows={8} onChange={(event) => writeNote(event.target.value)} />
-      </label>
-    </section>
+    <div className="notebook-workspace">
+      <section className="notes-sheet" aria-labelledby="field-notes-label">
+        <header className="notes-sheet-header">
+          <PenLine size={18} aria-hidden="true" />
+          <h2 id="field-notes-label">Your notes</h2>
+          <span>Saved on this device</span>
+        </header>
+        <textarea aria-labelledby="field-notes-label" value={notes} rows={12}
+          placeholder="What did the evidence reveal?"
+          onChange={(event) => writeNote(event.target.value)} />
+      </section>
+      <section className="learned-index" aria-labelledby="learned-index-label">
+        <header className="learned-index-header">
+          <BookOpen size={19} aria-hidden="true" />
+          <h2 id="learned-index-label">Lessons from the field</h2>
+          {!!concepts.size && <span>{concepts.size} recorded</span>}
+        </header>
+        <div className="learned-index-body">
+          {concepts.size ? <dl>{Array.from(concepts, ([id, concept]) => (
+            <div key={id}><dt>{concept.title}</dt><dd>{concept.note}</dd></div>
+          ))}</dl> : <p>Solve a clue to record the programming concept you used.</p>}
+        </div>
+      </section>
+    </div>
   );
 }

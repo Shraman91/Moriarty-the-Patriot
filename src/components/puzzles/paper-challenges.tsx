@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useId, useState } from "react";
-import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronRight, GripVertical } from "lucide-react";
 import type { PaperAnswer, PaperPuzzle } from "@/engine/answers";
 
 type Challenge<Type extends PaperPuzzle["type"]> = {
@@ -14,7 +14,9 @@ export function Interrogation({ puzzle, submit }: Challenge<"interrogation">) {
     <fieldset className="choice-list">
       <legend>Choose your reply</legend>
       {puzzle.choices.map((choice) => (
-        <button type="button" key={choice.id} className="small-brass" onClick={() => submit(choice.id)}>{choice.text}</button>
+        <button type="button" key={choice.id} className="small-brass" onClick={() => submit(choice.id)}>
+          <span>{choice.text}</span><ChevronRight size={16} aria-hidden="true" />
+        </button>
       ))}
     </fieldset>
   );

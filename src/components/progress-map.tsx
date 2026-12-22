@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Award, CheckCircle2, Circle, Hourglass, PencilLine } from "lucide-react";
+import { ArrowUpRight, Award, CalendarClock, Check, ChevronDown, Circle, Clock3, LockKeyhole, PencilLine, Shield, Sparkles } from "lucide-react";
 import type { Case, Puzzle } from "@/engine/schema";
 import { caseFinished, emptyProgress, hasSolved, roomOpen } from "@/engine/room";
 import { masteryFor, rankFor } from "@/engine/scoring";
@@ -49,6 +49,24 @@ export function ProgressMap({ files, practice }: { files: Case[]; practice: Prac
       .map(({ id }) => state.cases[caseId]?.solved[id] ?? 0)).filter(Boolean);
     return times.length > 0 && reviewDelay(now.getTime(), Math.min(...times), state.challenges[`review/${puzzle.id}`] ?? 0);
   });
+  const mastery = files.map((file) => {
+    const progress = state.cases[file.id] ?? emptyProgress;
+    const puzzles = file.status === "playable" ? file.rooms.flatMap(({ puzzles }) => puzzles) : [];
+    return {
+      id: file.id,
+      title: file.title,
+      concepts: file.curriculum.map((concept) => ({
+        ...concept,
+        level: masteryFor(progress, puzzles.filter((puzzle) => puzzle.concept === concept.id).map(({ id }) => id)),
+      })),
+    };
+  });
+  const replay = files.flatMap((file) => {
+    if (file.status !== "playable") return [];
+    const progress = state.cases[file.id] ?? emptyProgress;
+    const rooms = file.rooms.filter((room) => roomOpen(file, room.id, progress) && hasSolved(progress, room.lock));
+    return rooms.length ? [{ id: file.id, title: file.title, rooms }] : [];
+  });
   const pick = (key: string, puzzle: Puzzle, xp: number) => { setFeedback(""); setSelected({ key, puzzle, xp }); };
   function answer(value: PaperAnswer | boolean) {
     if (!selected) return;
@@ -61,44 +79,66 @@ export function ProgressMap({ files, practice }: { files: Case[]; practice: Prac
   return (
     <div className="progress-layout">
       <section className="progress-rank">
-        <Award size={25} /><div><h2>{rank.current.name}</h2><p>{state.xp} XP · {state.streak} consecutive solves</p></div>
-        {rank.next && <meter aria-label="Experience towards next rank" value={state.xp} max={rank.next.xp} />}
+        <div className="rank-identity">
+          <span className="rank-mark"><Shield size={32} strokeWidth={1.25} aria-hidden="true" /></span>
+          <div><p className="records-kicker">Field rank</p><h2>{rank.current.name}</h2></div>
+        </div>
+        <div className="rank-track">
+          <p><strong>{state.xp} XP</strong><span>{rank.next ? `${rank.next.xp} XP for ${rank.next.name}` : "Highest rank reached"}</span></p>
+          {rank.next && <meter aria-label="Experience towards next rank" min={rank.current.xp} value={state.xp} max={rank.next.xp} />}
+          <p className="rank-summary"><span>{finished.length} cases closed</span><span>{state.streak} consecutive solves</span></p>
+        </div>
       </section>
-      <section className="gallery">
-        <h2>Mastery map</h2>
-        <div className="mastery-map">{files.flatMap((file) => file.curriculum.map((concept) => {
-          const ids = file.status === "playable" ? file.rooms.flatMap(({ puzzles }) => puzzles.filter((puzzle) => puzzle.concept === concept.id).map(({ id }) => id)) : [];
-          const mastery = masteryFor(state.cases[file.id] ?? emptyProgress, ids);
-          return <div key={`${file.id}/${concept.id}`} data-mastery={mastery} title={concept.note}>
-            {mastery === "steady" ? <CheckCircle2 size={17} /> : mastery === "review" ? <PencilLine size={17} /> : <Circle size={17} />}
-            <span>{concept.title}<small>{mastery === "steady" ? "Learned" : mastery === "review" ? "Worth reviewing" : "Unseen"}</small></span>
-          </div>;
-        }))}</div>
-      </section>
-      <section className="gallery">
-        <h2>Achievements</h2>
-        <ul className="achievement-list">{badges.map(({ title, won }) => <li key={title}><Award size={17} /> {title}<small>{won ? "Earned" : "Locked"}</small></li>)}</ul>
-      </section>
-      <section className="gallery">
-        <h2>Daily Case</h2>
-        <button className="small-brass" type="button" onClick={() => pick(dailyKey, daily, 15)}>
-          {state.challenges[dailyKey] ? "Review today’s case" : daily.title}
-        </button>
-      </section>
-      <section className="gallery">
-        <h2>Case Replay</h2>
-        <div className="object-index">{files.flatMap((file) => file.status === "playable" ? file.rooms
-          .filter((room) => roomOpen(file, room.id, state.cases[file.id] ?? emptyProgress) && hasSolved(state.cases[file.id] ?? emptyProgress, room.lock))
-          .map((room) => <Link className="small-brass" key={`${file.id}/${room.id}`} href={`/play/${file.id}/${room.id}`}>{room.title}</Link>) : [])}</div>
-        <h3>Cold Cases</h3>
-        {cold.length ? cold.map(({ puzzle }) => <button className="small-brass" key={puzzle.id} type="button" onClick={() => pick(`cold/${puzzle.id}`, puzzle, 25)}>{puzzle.title}</button>)
-          : <p>Close an investigation to unlock its remixed challenge.</p>}
-      </section>
-      <section className="gallery">
-        <h2>Cold Case Review</h2>
-        {due.length ? due.map(({ puzzle }) => <button className="small-brass" key={puzzle.id} type="button" onClick={() => pick(`review/${puzzle.id}`, puzzle, 10)}>{puzzle.title}</button>)
-          : <p><Hourglass size={15} /> Review questions appear after you’ve had time away from a concept.</p>}
-      </section>
+      <div className="progress-columns">
+        <div className="progress-stack">
+          <section className="gallery">
+            <h2>Mastery map</h2>
+            <div className="mastery-map">{mastery.map(({ id, title, concepts }) => (
+              <section key={id} className="mastery-case">
+                <h3>{title}</h3>
+                <ul>{concepts.map(({ id: conceptId, title: name, note, level }) => (
+                  <li key={conceptId} data-mastery={level} title={note}>
+                    {level === "steady" ? <Check size={14} aria-hidden="true" /> : level === "review" ? <PencilLine size={14} aria-hidden="true" /> : <Circle size={14} aria-hidden="true" />}
+                    <span>{name}</span><small>{level === "steady" ? "Learned" : level === "review" ? "Review" : "Unseen"}</small>
+                  </li>
+                ))}</ul>
+              </section>
+            ))}</div>
+          </section>
+          <section className="gallery">
+            <h2>Achievements</h2>
+            <ul className="achievement-list">{badges.map(({ title, won }) => (
+              <li key={title} data-earned={won}>{won ? <Award size={21} aria-hidden="true" /> : <LockKeyhole size={18} aria-hidden="true" />}<div>{title}<small>{won ? "Earned" : "Locked"}</small></div></li>
+            ))}</ul>
+          </section>
+        </div>
+        <aside className="progress-stack" aria-label="Practice desk">
+          <section className="gallery daily-gallery">
+            <p className="records-kicker"><CalendarClock size={14} aria-hidden="true" /> {now.toLocaleDateString(undefined, { month: "long", day: "numeric" })}</p>
+            <h2>Daily Case</h2>
+            <button className="small-brass gallery-action" type="button" onClick={() => pick(dailyKey, daily, 15)}>
+              {state.challenges[dailyKey] ? "Review today’s case" : daily.title}<ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          </section>
+          <section className="gallery">
+            <h2>Case Replay</h2>
+            <div className="replay-files">{replay.length ? replay.map((file) => (
+              <details key={file.id}>
+                <summary>{file.title}<ChevronDown size={15} aria-hidden="true" /></summary>
+                <ul>{file.rooms.map((room) => <li key={room.id}><Link href={`/play/${file.id}/${room.id}`}>{room.title}<ArrowUpRight size={13} aria-hidden="true" /></Link></li>)}</ul>
+              </details>
+            )) : <p className="gallery-hint">Solved rooms appear here.</p>}</div>
+            <h3>Cold Cases</h3>
+            <div className="gallery-actions">{cold.length ? cold.map(({ puzzle }) => <button className="small-brass gallery-action" key={puzzle.id} type="button" onClick={() => pick(`cold/${puzzle.id}`, puzzle, 25)}>{puzzle.title}<Sparkles size={14} aria-hidden="true" /></button>)
+              : <p className="gallery-hint">Close an investigation to unlock its remixed challenge.</p>}</div>
+          </section>
+          <section className="gallery">
+            <h2>Cold Case Review</h2>
+            <div className="gallery-actions">{due.length ? due.map(({ puzzle }) => <button className="small-brass gallery-action" key={puzzle.id} type="button" onClick={() => pick(`review/${puzzle.id}`, puzzle, 10)}>{puzzle.title}<ArrowUpRight size={14} aria-hidden="true" /></button>)
+              : <p className="gallery-hint"><Clock3 size={15} aria-hidden="true" /> Review questions appear after you’ve had time away from a concept.</p>}</div>
+          </section>
+        </aside>
+      </div>
       <CallingCardGallery files={files} />
       {selected && (
         <Dossier title={selected.puzzle.title} close={() => setSelected(undefined)}>

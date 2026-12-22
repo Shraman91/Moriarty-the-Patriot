@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, Square } from "lucide-react";
+import { AlignLeft, Play, Square } from "lucide-react";
 import study from "../../content/study.json";
 import type { Language } from "@/engine/schema";
 import { useGame } from "@/engine/store";
@@ -49,34 +49,39 @@ export function StudyDesk() {
   }
 
   return (
-    <section className="study-desk">
-      <p>{study.intro}</p>
-      <div className="study-toolbar">
-        <label>Language <select value={language} disabled={busy} onChange={(event) => {
-          setLanguage(event.target.value === "javascript" ? "javascript" : "python");
-          setResult(undefined);
-        }}>
-          <option value="python">Python</option>
-          <option value="javascript">JavaScript</option>
-        </select></label>
-        <button type="button" className="brass-primary" onClick={busy ? stop : run}>
-          {busy ? <><Square size={15} /> Stop</> : <><Play size={15} /> Run code</>}
-        </button>
-      </div>
-      <CodeEditor language={language} value={source} onChange={(value) => saveSnippet(language, value)} />
-      <label className="study-field">Program input <small>One response per line.</small>
-        <textarea value={stdin} onChange={(event) => setStdin(event.target.value)} rows={2} spellCheck={false} />
-      </label>
-      <section className="study-output" aria-label="Workshop output" aria-live="polite" aria-busy={busy}>
-        <h2>Lab report</h2>
-        {stage === "loading" && <p>Preparing the workshop…</p>}
-        {stage === "running" && <p>Running your code…</p>}
-        {!busy && !result && <p>Your program’s output will appear here.</p>}
-        {result?.status === "timeout" && <p>{timeoutNote}</p>}
-        {result?.status === "unavailable" && <p>{unavailableNote(language)}</p>}
-        {sample?.error && <p><strong>Inspector’s notes.</strong> {inspectorNote(sample.error)}</p>}
-        {sample && <pre>{[sample.stdout, sample.stderr, sample.error].filter(Boolean).join("\n") || "The program returned no output."}</pre>}
+    <div className="workbench-grid">
+      <section className="workbench-editor" aria-label="Write a program">
+        <div className="study-toolbar">
+          <label>Language <select value={language} disabled={busy} onChange={(event) => {
+            setLanguage(event.target.value === "javascript" ? "javascript" : "python");
+            setResult(undefined);
+          }}>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+          </select></label>
+          <button type="button" className="brass-primary" onClick={busy ? stop : run}>
+            {busy ? <><Square size={15} aria-hidden="true" /> Stop</> : <><Play size={15} aria-hidden="true" /> Run code</>}
+          </button>
+        </div>
+        <CodeEditor language={language} value={source} onChange={(value) => saveSnippet(language, value)} />
       </section>
-    </section>
+      <aside className="workbench-terminal" aria-label="Input and results">
+        <header className="workbench-input-heading"><AlignLeft size={18} aria-hidden="true" /><h2>Program input</h2></header>
+        <label className="study-field">
+          <small>One response per line.</small>
+          <textarea aria-label="Program input" value={stdin} onChange={(event) => setStdin(event.target.value)} rows={3} spellCheck={false} />
+        </label>
+        <section className="study-output" aria-label="Workshop output" aria-live="polite" aria-busy={busy}>
+          <h2>Lab report</h2>
+          {stage === "loading" && <p>Preparing the workshop…</p>}
+          {stage === "running" && <p>Running your code…</p>}
+          {!busy && !result && <p>Your program’s output will appear here.</p>}
+          {result?.status === "timeout" && <p>{timeoutNote}</p>}
+          {result?.status === "unavailable" && <p>{unavailableNote(language)}</p>}
+          {sample?.error && <p><strong>Inspector’s notes.</strong> {inspectorNote(sample.error)}</p>}
+          {sample && <pre>{[sample.stdout, sample.stderr, sample.error].filter(Boolean).join("\n") || "The program returned no output."}</pre>}
+        </section>
+      </aside>
+    </div>
   );
 }

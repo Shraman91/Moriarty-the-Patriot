@@ -18,6 +18,11 @@ const blocks = {
   lock: "Open the master lock before examining this.",
 };
 
+const puzzleLabels: Record<Puzzle["type"], string> = {
+  interrogation: "Interrogation", fill: "Code fragments", parsons: "Code reconstruction",
+  trace: "Trace output", debug: "Debugging", write: "Programming", cipher: "Cipher", deduction: "Deduction",
+};
+
 export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLock }: {
   file: PlayableCase;
   room: Room;
@@ -38,6 +43,9 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
   const attempts = progress.attempted[puzzle.id] ?? 0;
   const card = room.callingCard.puzzle === puzzle.id;
   const ending = file.endings?.find(({ id }) => id === endingId);
+  const concept = file.curriculum.find(({ id }) => id === puzzle.concept);
+  const missing = barrier === "evidence"
+    ? file.evidence.filter(({ id }) => puzzle.requires.includes(id) && !progress.evidence.includes(id)) : [];
 
   function answer(value: PaperAnswer | boolean) {
     const correct = isCodingPuzzle(puzzle) ? value === true : typeof value !== "boolean" && checkAnswer(puzzle, value);
@@ -56,9 +64,17 @@ export function PuzzleDossier({ file, room, puzzle, close, practice, onReplayLoc
   }
 
   return (
-    <Dossier title={puzzle.title} close={close}>
-      <p>{puzzle.prompt}</p>
-      {barrier && !solved && <p className="room-barrier"><LockKeyhole size={17} /> {blocks[barrier]}</p>}
+    <Dossier title={puzzle.title} label={[puzzleLabels[puzzle.type], concept?.title].filter(Boolean).join(" / ")} close={close}>
+      <p className="puzzle-prompt">{puzzle.prompt}</p>
+      {barrier && !solved && (
+        <div className="room-barrier">
+          <LockKeyhole size={18} aria-hidden="true" />
+          <div>
+            <p>{blocks[barrier]}</p>
+            {missing.length > 0 && <ul aria-label="Required evidence">{missing.map(({ id, title }) => <li key={id}>{title}</li>)}</ul>}
+          </div>
+        </div>
+      )}
       {active && !barrier && <fieldset disabled={solved} className="challenge-container">
         <legend className="sr-only">Puzzle answer</legend>
         <PuzzleRenderer caseId={file.id} puzzle={puzzle} submit={answer} />

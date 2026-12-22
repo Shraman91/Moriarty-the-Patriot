@@ -84,6 +84,7 @@ test("@python a new investigator solves The Missing Ledger", async ({ page }) =>
   await close(dossier);
   await readCard(page, "A card in the hatch");
   await page.getByRole("link", { name: "Next room" }).click();
+  await expect(page).toHaveURL(/\/play\/missing-ledger\/dispatch-office$/);
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "The Dispatch Office" })).toBeVisible();

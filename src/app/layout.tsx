@@ -11,9 +11,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
+        <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* The system font stack also works when these web fonts are unavailable. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono&family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Special+Elite&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400..600&family=Special+Elite&display=swap" />
       </head>
       <body>
         <Preferences />

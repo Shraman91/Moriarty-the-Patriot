@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { ArrowRight, ArrowUpRight, FileText, Map as MapIcon, ScrollText, Stamp } from "lucide-react";
-import type { Case, PlayableCase } from "@/engine/schema";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, FileText, Link2, List, Map as MapIcon, ScrollText, Stamp } from "lucide-react";
+import type { PlayableCase } from "@/engine/schema";
 import { useGame } from "@/engine/store";
 import { CaseBoardAtlas } from "./case-board-atlas";
 import { Dossier } from "./room/dossier";
 import { useGameReady } from "./room/game-ready";
+import { SpotlightCard } from "./ui/spotlight-card";
 
 type Position = { x: number; y: number };
+type BoardFile = Pick<PlayableCase, "id" | "number" | "title" | "location" | "evidence">;
 type Card = PlayableCase["evidence"][number] & { key: string; caseId: string; number: string };
 type Drag = { key: string; pointer: number; start: Position; position: Position; offset: Position; moved: boolean };
 type Thread = { from: string; to: string };
@@ -34,7 +36,7 @@ function cardMaterial(id: string) {
   return { kind: "record", Icon: FileText };
 }
 
-export function CaseBoard({ files }: { files: Case[] }) {
+export function CaseBoard({ files }: { files: BoardFile[] }) {
   const board = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const suppressedClick = useRef<string | null>(null);
@@ -44,13 +46,14 @@ export function CaseBoard({ files }: { files: Case[] }) {
   const movePin = useGame((state) => state.movePin);
   const ready = useGameReady();
   const [filter, setFilter] = useState("");
+  const [view, setView] = useState<"map" | "index">("map");
   const [preview, setPreview] = useState<{ key: string; position: Position }>();
   const [hover, setHover] = useState<string>();
   const [focus, setFocus] = useState<string>();
   const [examining, setExamining] = useState<Card>();
 
-  const playable = files.filter((file) => file.status === "playable");
-  const clues: Card[] = playable
+  const selectedCase = files.find(({ id }) => id === filter);
+  const clues: Card[] = files
     .filter(({ id }) => !filter || id === filter)
     .flatMap((file) => file.evidence.flatMap((clue, index) => progress[file.id]?.evidence.includes(clue.id)
       ? [{ ...clue, key: `${file.id}/${clue.id}`, caseId: file.id, number: `${String(file.number).padStart(2, "0")}.${String(index + 1).padStart(2, "0")}` }]
@@ -64,8 +67,8 @@ export function CaseBoard({ files }: { files: Case[] }) {
   const points = new Map(clues.map(({ key }, index) => {
     const row = Math.floor(index / 3);
     const col = index % 3;
-    const shift = col === 1 ? 5 : col === 0 ? 0 : -3;
-    const initial = { x: 17 + col * 33, y: (row + 0.35) * 100 / rows + shift };
+    const shift = col === 1 ? 0.13 : col === 0 ? 0 : -0.08;
+    const initial = { x: 17 + col * 33, y: (row + 0.35 + shift) * 100 / rows };
     const saved = preview?.key === key ? preview.position : positions[key] ?? initial;
     return [key, constrain(saved)];
   }));
@@ -83,6 +86,8 @@ export function CaseBoard({ files }: { files: Case[] }) {
   const linkedKeys = examining ? new Set(related(examining.key)) : new Set<string>();
   const relatedClues = clues.filter(({ key }) => linkedKeys.has(key));
   const returnTo = lastRoom ? `/play/${lastRoom.caseId}/${lastRoom.roomId}` : "/cases";
+  const activeCaseId = clues.find(({ key }) => key === active)?.caseId;
+  const district = selectedCase?.location ?? files.find(({ id }) => id === activeCaseId)?.location;
 
   function startDrag(event: PointerEvent<HTMLButtonElement>, key: string, position: Position) {
     if (event.button !== 0 || !board.current) return;
@@ -134,21 +139,34 @@ export function CaseBoard({ files }: { files: Case[] }) {
       <div className="board-toolbar">
         <div className="board-filter">
           <label htmlFor="board-case-filter">Case</label>
-          <select id="board-case-filter" value={filter} disabled={!ready}
-            onChange={(event) => { setFilter(event.target.value); setHover(undefined); setFocus(undefined); }}>
-            <option value="">All cases</option>
-            {playable.map((file) => <option key={file.id} value={file.id}>{file.title}</option>)}
-          </select>
+          <div className="board-select">
+            <select id="board-case-filter" value={filter} disabled={!ready}
+              onChange={(event) => { setFilter(event.target.value); setHover(undefined); setFocus(undefined); }}>
+              <option value="">All cases</option>
+              {files.map((file) => <option key={file.id} value={file.id}>{file.title}</option>)}
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </div>
         </div>
         <p className="board-tally" aria-live="polite">
           <span className="signal-dot" aria-hidden="true" /> {clues.length} {clues.length === 1 ? "exhibit" : "exhibits"}
-          <span aria-hidden="true">/</span> {threads.size} {threads.size === 1 ? "connection" : "connections"}
+          <span aria-hidden="true">·</span> {threads.size} {threads.size === 1 ? "connection" : "connections"}
         </p>
+        {lastRoom && clues.length > 0 && <Link href={returnTo} className="board-return"><ArrowLeft size={15} aria-hidden="true" /> Return to investigation</Link>}
+        {clues.length > 0 && <div className="board-view-switch" role="group" aria-label="Board view">
+          <button type="button" aria-pressed={view === "map"} aria-controls="board-evidence-map" onClick={() => setView("map")}><MapIcon size={16} aria-hidden="true" /> Map</button>
+          <button type="button" aria-pressed={view === "index"} aria-controls="board-exhibit-index" onClick={() => setView("index")}><List size={16} aria-hidden="true" /> Exhibits</button>
+        </div>}
       </div>
-      <div className="board-layout" data-empty={clues.length === 0}>
-        <div className="board-frame">
-          <div className="case-board" ref={board} style={{ minHeight: height }} aria-label="Evidence canvas" role="group">
-            <CaseBoardAtlas />
+      <div className="board-layout" data-empty={clues.length === 0} data-view={view}>
+        <SpotlightCard id="board-evidence-map" className="board-frame">
+          <div className="board-map-heading">
+            <span><MapIcon size={15} aria-hidden="true" /> Evidence map</span>
+            <span>{selectedCase?.location ?? "London"}</span>
+          </div>
+          <div className="case-board" ref={board} style={{ minHeight: height }} aria-label="Evidence canvas" role="group"
+            aria-describedby={clues.length ? "board-pin-instructions" : undefined}>
+            <CaseBoardAtlas district={district} />
             <svg className="board-threads" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
               {Array.from(threads, ([key, { from, to }]) => {
                 const path = threadPath(points.get(from)!, points.get(to)!);
@@ -163,11 +181,11 @@ export function CaseBoard({ files }: { files: Case[] }) {
               })}
             </svg>
             {clues.length === 0 && <div className="board-empty">
-              <MapIcon className="board-empty-icon" aria-hidden="true" />
+              <ScrollText className="board-empty-icon" aria-hidden="true" />
               <h2>{ready ? "No evidence on the board" : "Opening the evidence files…"}</h2>
               {ready && <>
                 <p>Examine objects and solve puzzles to collect exhibits.</p>
-                <Link href={returnTo} className="small-brass">{lastRoom ? "Return to the investigation" : "Browse Case Files"} <ArrowRight size={15} /></Link>
+                <Link href={returnTo} className="board-empty-action">{lastRoom ? "Return to the investigation" : "Browse Case Files"} <ArrowRight size={16} aria-hidden="true" /></Link>
               </>}
             </div>}
             {clues.map((clue) => {
@@ -199,24 +217,33 @@ export function CaseBoard({ files }: { files: Case[] }) {
               );
             })}
           </div>
-          {clues.length > 0 && <p className="board-instructions">Drag pins or use the arrow keys to move them. Open a pin to read its evidence.</p>}
-        </div>
+          {clues.length > 0 && <p className="board-instructions" id="board-pin-instructions">Drag a pin or move it with the arrow keys. Select it to read the evidence.</p>}
+        </SpotlightCard>
         {clues.length > 0 && (
-          <aside className="evidence-index" aria-label="Exhibit index">
-            <h2>Exhibit index</h2>
-            <ul>{clues.map((clue) => (
-              <li key={clue.key}>
-                <button className="evidence-index-entry" type="button" data-highlight={highlight(clue.key)}
-                  onFocus={() => setFocus(clue.key)} onBlur={() => setFocus(undefined)}
-                  onPointerEnter={(event) => { if (event.pointerType === "mouse") setHover(clue.key); }}
-                  onPointerLeave={() => setHover(undefined)}
-                  onClick={() => setExamining(clue)}>
-                  <span className="evidence-index-number" aria-hidden="true">{clue.number}</span>
-                  <span>{clue.title}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </button>
-              </li>
-            ))}</ul>
+          <aside id="board-exhibit-index" className="evidence-index" aria-label="Exhibit index">
+            <h2><List size={18} aria-hidden="true" /> Exhibit index</h2>
+            <div className="evidence-index-groups">{files.map((file) => {
+              const caseClues = clues.filter(({ caseId }) => caseId === file.id);
+              if (!caseClues.length) return null;
+              return (
+                <div className="evidence-index-group" key={file.id}>
+                  {!selectedCase && <h3>{file.title}</h3>}
+                  <ul>{caseClues.map((clue) => (
+                    <li key={clue.key}>
+                      <button className="evidence-index-entry" type="button" data-highlight={highlight(clue.key)}
+                        onFocus={() => setFocus(clue.key)} onBlur={() => setFocus(undefined)}
+                        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHover(clue.key); }}
+                        onPointerLeave={() => setHover(undefined)}
+                        onClick={() => setExamining(clue)}>
+                        <span className="evidence-index-number" aria-hidden="true">{clue.number}</span>
+                        <span>{clue.title}</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}</ul>
+                </div>
+              );
+            })}</div>
           </aside>
         )}
       </div>
@@ -224,7 +251,7 @@ export function CaseBoard({ files }: { files: Case[] }) {
         <Dossier title={examining.title} close={() => setExamining(undefined)}>
           <p>{examining.body}</p>
           {relatedClues.length > 0 && <div className="dossier-connections">
-            <h3>Linked exhibits</h3>
+            <h3><Link2 size={16} aria-hidden="true" /> Linked exhibits</h3>
             <ul>{relatedClues.map((clue) => <li key={clue.key}>{clue.title}</li>)}</ul>
           </div>}
         </Dossier>

@@ -6,5 +6,5 @@ import practice from "../../../content/practice.json";
 
 export default async function ProgressPage() {
   const files = await loadCaseFiles();
-  return <PageShell label="Investigation record" title="Progress"><ProgressMap files={files} practice={practiceSchema.parse(practice)} /></PageShell>;
+  return <PageShell label="Investigation record" title="Progress" description="Track your rank, revisit a clue, or open today’s case." wide><ProgressMap files={files} practice={practiceSchema.parse(practice)} /></PageShell>;
 }

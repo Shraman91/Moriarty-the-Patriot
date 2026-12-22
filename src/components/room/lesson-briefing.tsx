@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import type { PlayableCase } from "@/engine/schema";
 import { execute } from "@/runner/sandbox";
 import { inspectorNote, timeoutNote, unavailableNote } from "@/runner/notes";
@@ -57,14 +57,15 @@ function Example({ snippet }: { snippet: Snippet }) {
 export function LessonBriefing({ file, begin }: { file: PlayableCase; begin: () => void }) {
   return (
     <section className="lesson-briefing">
-      <p className="title-kicker"><BookOpen size={19} /> Lesson briefing</p>
-      <SceneIllustration scene={file.rooms[0].scene} briefing />
-      {file.briefing.passages.map((passage) => <p key={passage}>{passage}</p>)}
+      <div className="lesson-opening">
+        <SceneIllustration scene={file.rooms[0].scene} briefing />
+        {file.briefing.passages.map((passage) => <p key={passage}>{passage}</p>)}
+      </div>
       {file.briefing.snippets.map((snippet) => <Example key={snippet.id} snippet={snippet} />)}
       <details><summary>Persons of interest</summary><dl>{file.suspects.map((suspect) => (
         <div key={suspect.id}><dt>{suspect.name}</dt><dd>{suspect.description}</dd></div>
       ))}</dl></details>
-      <button type="button" className="small-brass" onClick={begin}>Begin examining the room</button>
+      <button type="button" className="small-brass room-next" onClick={begin}>Begin examining the room <ArrowRight size={16} aria-hidden="true" /></button>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import { Terminal } from "lucide-react";
 import type { Language } from "@/engine/schema";
 
 const Monaco = dynamic(async () => {
@@ -18,9 +19,12 @@ export function CodeEditor({ language, value, onChange }: {
   const [plain, setPlain] = useState(false);
   return (
     <div className="code-editor">
-      <label className="editor-switch">
-        <input type="checkbox" checked={plain} onChange={(event) => setPlain(event.target.checked)} /> Plain text editor
-      </label>
+      <header className="editor-toolbar">
+        <span><Terminal size={16} aria-hidden="true" /> {language === "python" ? "Python" : "JavaScript"}</span>
+        <label className="editor-switch">
+          <input type="checkbox" checked={plain} onChange={(event) => setPlain(event.target.checked)} /> Plain text editor
+        </label>
+      </header>
       {plain ? (
         <textarea aria-label="Your code" value={value} rows={9} spellCheck={false} onChange={(event) => onChange(event.target.value)} />
       ) : (
@@ -28,17 +32,18 @@ export function CodeEditor({ language, value, onChange }: {
           height={240} theme="yard" loading={<p role="status">Opening the editor…</p>}
           beforeMount={(monaco) => monaco.editor.defineTheme("yard", {
             base: "vs-dark", inherit: true, rules: [
-              { token: "comment", foreground: "BBA587", fontStyle: "italic" },
-              { token: "keyword", foreground: "E4AE6C" },
-              { token: "string", foreground: "D4CC91" },
-              { token: "number", foreground: "A9C9CE" },
+              { token: "comment", foreground: "9EA8B8", fontStyle: "italic" },
+              { token: "keyword", foreground: "F3BF81" },
+              { token: "string", foreground: "BBD5A0" },
+              { token: "number", foreground: "9DD7DE" },
             ],
             colors: {
-              "editor.background": "#17120F",
-              "editor.foreground": "#F3E7CE",
-              "editorLineNumber.foreground": "#B59670",
-              "editorCursor.foreground": "#EDC478",
-              "editor.selectionBackground": "#604A36",
+              "editor.background": "#10131B",
+              "editor.foreground": "#EEE5D6",
+              "editorLineNumber.foreground": "#8E98AA",
+              "editorCursor.foreground": "#F0C692",
+              "editor.selectionBackground": "#504253",
+              "editor.lineHighlightBackground": "#1A202C",
             },
           })}
           options={{
@@ -46,6 +51,7 @@ export function CodeEditor({ language, value, onChange }: {
             automaticLayout: true,
             fontFamily: "JetBrains Mono, Consolas, monospace",
             fontSize: 14,
+            padding: { top: 11, bottom: 11 },
             minimap: { enabled: false },
             scrollBeyondLastLine: false,
             tabSize: 4,
